@@ -1,1 +1,2346 @@
 
+<!DOCTYPE html>
+<html lang="de" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HG Trades | Henry Gensheimer — XAU/USD Gold Trading, Ausbildung & HG App</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Archivo Black -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', 'sans-serif'],
+                        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                        display: ['"Archivo Black"', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#07080A',
+                        surface: '#0D0F12',
+                        surfaceElevated: '#12151B',
+                        hairline: 'rgba(255, 255, 255, 0.08)',
+                        hairlineStrong: 'rgba(255, 255, 255, 0.16)',
+                        gold: '#C6A87D',
+                        goldMuted: '#A88B60',
+                        goldSoft: '#E2C9A2',
+                        vtBlue: '#0A36C7',
+                        telegramBlue: '#26A5E4',
+                        discordIndigo: '#5865F2'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Ultraminimalistisches Fintech- & Editorial-Design (#07080A) -->
+    <style>
+        body {
+            background-color: #07080A;
+            color: #F4F4F6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        /* Editorial Card mit feiner 1px-Haarlinie */
+        .editorial-card {
+            background-color: #0D0F12;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .editorial-card:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+            background-color: #101318;
+        }
+
+        /* Exklusive Master Class & App Highlight-Card */
+        .vip-card {
+            background: linear-gradient(180deg, rgba(198, 168, 125, 0.06) 0%, #0D0F12 58%);
+            border: 1px solid rgba(198, 168, 125, 0.48);
+            box-shadow: 0 0 42px -15px rgba(198, 168, 125, 0.16);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .vip-card:hover {
+            border-color: rgba(198, 168, 125, 0.82);
+            box-shadow: 0 0 54px -12px rgba(198, 168, 125, 0.24);
+        }
+
+        /* Dezenter Gold-Textverlauf */
+        .text-gold-accent {
+            background: linear-gradient(135deg, #EAD5B5 0%, #C6A87D 55%, #9E8054 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Primärer Gold-CTA */
+        .btn-gold {
+            background-color: #C6A87D;
+            color: #07080A;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            background-color: #D6BA90;
+            transform: translateY(-1px);
+        }
+
+        /* Minimalistischer Sekundär-Button */
+        .btn-minimal {
+            background-color: #0D0F12;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            color: #F4F4F6;
+            font-weight: 500;
+            transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-minimal:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background-color: #14171D;
+            color: #FFFFFF;
+        }
+
+        /* Range-Slider für Rechner & Backtester */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(255, 255, 255, 0.10);
+            height: 4px;
+            border-radius: 9999px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #C6A87D;
+            cursor: pointer;
+            border: 2px solid #07080A;
+        }
+
+        /* Dezente Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C6A87D;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-[#F4F4F6] antialiased selection:bg-gold selection:text-canvas">
+
+    <!-- ==================== 1. HEADER & NAVIGATION (STICKY #07080A/85) ==================== -->
+    <header class="sticky top-0 z-50 bg-[#07080A]/85 backdrop-blur-xl border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+
+            <!-- Exaktes Inline-SVG-Logo für HG TRADES -->
+            <a href="#" class="flex items-center gap-3 focus:outline-none shrink-0" aria-label="HG Trades Startseite">
+                <svg class="h-9 sm:h-10 w-auto" viewBox="0 0 220 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- H: Linker abgerundeter Stamm -->
+                    <path d="M 16 40 C 16 20, 32 10, 52 10 L 52 74 C 52 94, 36 104, 16 104 Z" fill="#F4F4F6"/>
+                    <!-- H: Rechter abgerundeter Stamm + Verbindung zum G -->
+                    <path d="M 60 40 C 60 20, 76 10, 96 10 L 96 47 L 106 47 L 106 67 L 96 67 L 96 74 C 96 94, 80 104, 60 104 Z" fill="#F4F4F6"/>
+                    <!-- H: Mittelsteg -->
+                    <rect x="48" y="47" width="16" height="20" fill="#F4F4F6"/>
+                    <!-- G: Eckig-abgerundeter Block -->
+                    <path d="M 104 42 C 104 22, 120 10, 142 10 L 172 10 C 194 10, 208 24, 208 44 L 140 44 L 140 72 L 174 72 L 174 63 L 156 63 L 156 49 L 208 49 L 208 104 L 142 104 C 120 104, 104 90, 104 68 Z" fill="#F4F4F6"/>
+                    <!-- TRADES Schriftzug -->
+                    <text x="112" y="136" text-anchor="middle" fill="#F4F4F6" font-family="'Archivo Black', sans-serif" font-weight="900" font-size="27" letter-spacing="3.2">TRADES</text>
+                </svg>
+            </a>
+
+            <!-- Minimalistische Navigation -->
+            <nav class="hidden md:flex items-center space-x-5 text-[13px] font-medium text-[#8E929B]">
+                <a href="#werdegang" class="hover:text-white transition-colors">Werdegang</a>
+                <a href="#hg-app" class="text-goldSoft hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <span>HG App</span>
+                    <span class="px-1.5 py-0.5 rounded bg-gold/15 border border-gold/40 text-[10px] font-mono text-goldSoft">24h Test</span>
+                </a>
+                <a href="#live-strategie" class="hover:text-white transition-colors">Fokus &amp; Rechner</a>
+                <a href="#programme" class="hover:text-white transition-colors">Ausbildung</a>
+                <a href="#oekosystem" class="hover:text-white transition-colors">Ökosystem &amp; FAQ</a>
+            </nav>
+
+            <!-- Direkte Buttons: Instagram (@hg.trades) & Telegram -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-hairline hover:border-hairlineStrong text-xs text-[#8E929B] hover:text-white transition">
+                    <svg class="w-3.5 h-3.5 text-[#8E929B]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span>@hg.trades</span>
+                </a>
+
+                <button onclick="openModal('telegram')" class="btn-gold px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs inline-flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    <span>Telegram</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-toggle" class="md:hidden p-2 rounded-lg border border-hairline bg-surface text-[#8E929B] hover:text-white" aria-label="Menü öffnen">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-surface px-4 py-4 space-y-2.5 text-sm">
+            <a href="#werdegang" class="block py-1.5 text-[#8E929B] hover:text-white">Werdegang</a>
+            <a href="#hg-app" class="block py-1.5 text-goldSoft font-medium">HG App (24h Live-Test)</a>
+            <a href="#live-strategie" class="block py-1.5 text-[#8E929B] hover:text-white">Fokus &amp; Rechner</a>
+            <a href="#programme" class="block py-1.5 text-[#8E929B] hover:text-white">Ausbildung</a>
+            <a href="#oekosystem" class="block py-1.5 text-[#8E929B] hover:text-white">Ökosystem &amp; FAQ</a>
+            <div class="pt-2 border-t border-hairline flex items-center gap-4">
+                <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener noreferrer" class="text-xs text-[#8E929B] hover:text-white">@hg.trades (Instagram)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO & GRÜNDER-PROFIL DIREKT OBEN ==================== -->
+    <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Linke Spalte (7 Spalten): Story, Positionierung & CTAs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-hairline text-xs font-mono text-[#8E929B]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        <span>Henry Gensheimer · 18 Jahre · Gründer von HG Trades · Rheinland-Pfalz</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-[#F4F4F6] tracking-tight leading-[1.1]">
+                        Präzises <span class="text-gold-accent">XAU/USD</span> Gold-Trading. Ohne Hype.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Ich bin <strong class="text-white font-semibold">Henry Gensheimer</strong>, 18 Jahre alt, gehe noch in Rheinland-Pfalz zur Schule und handle seit <strong class="text-goldSoft font-medium">2 Jahren profitabel Gold (XAU/USD)</strong>. Schon früh war mir klar, dass ein klassisches 9-to-5-Leben nicht zu meiner Vorstellung von Freiheit passt – sondern ein Modell, das ich ruhig und allein skalieren kann, ohne ein schwerfälliges Business-Konstrukt aufbauen zu müssen.
+                    </p>
+
+                    <p class="text-sm sm:text-[15px] text-[#8E929B] leading-relaxed">
+                        Über ein Video bin ich auf das Trading gestoßen, habe in der Community von <strong class="text-slate-200 font-medium">Mika (MS Trades)</strong> das Fundament gelernt und daraus meine eigene, regelbasierte Gold-Strategie entwickelt – gehandelt über <strong class="text-slate-200 font-medium">VT Markets</strong> und den Funded-Anbieter <strong class="text-slate-200 font-medium">Pinnex Capital</strong>.
+                    </p>
+
+                    <!-- Kompakte Fakten-Chips -->
+                    <div class="grid grid-cols-3 gap-3 pt-1">
+                        <div class="editorial-card rounded-xl p-3.5">
+                            <span class="block text-[11px] font-mono text-[#8E929B]">Fokus-Asset</span>
+                            <span class="block text-sm font-semibold text-white mt-0.5">100 % XAU/USD</span>
+                        </div>
+                        <div class="editorial-card rounded-xl p-3.5">
+                            <span class="block text-[11px] font-mono text-[#8E929B]">Track Record</span>
+                            <span class="block text-sm font-semibold text-goldSoft mt-0.5">2 Jahre profitabel</span>
+                        </div>
+                        <div class="editorial-card rounded-xl p-3.5">
+                            <span class="block text-[11px] font-mono text-[#8E929B]">Neu · App Launch</span>
+                            <span class="block text-sm font-semibold text-white mt-0.5">24h Gratis-Test</span>
+                        </div>
+                    </div>
+
+                    <!-- Primäre & Sekundäre CTAs -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                        <a href="#hg-app" class="btn-gold px-6 py-3.5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                            <span>HG Trades App 24h kostenlos testen</span>
+                            <span>↓</span>
+                        </a>
+                        <button onclick="openModal('telegram')" class="btn-minimal px-6 py-3.5 rounded-xl text-xs sm:text-sm inline-flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 text-telegramBlue" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                            </svg>
+                            <span>Kostenlose Telegram-Gruppe</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte (5 Spalten): Glas- & Goldgerahmtes Gründer-Porträt -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl p-2 bg-gradient-to-b from-gold/40 via-white/15 to-white/5 shadow-2xl">
+                        <div class="rounded-xl overflow-hidden bg-surface relative aspect-[4/4.6]">
+                            <img
+                                src="0099F02B-1385-47DB-BB38-1CE576E4CDCC_1_105_c.jpeg"
+                                alt="Henry Gensheimer — Gründer von HG Trades"
+                                class="w-full h-full object-cover object-top"
+                                onerror="handleImageFallback(this)"
+                            >
+                            <!-- Glasiges Bottom-Overlay auf dem Porträt -->
+                            <div class="absolute inset-x-3 bottom-3 p-3.5 rounded-xl bg-[#07080A]/85 backdrop-blur-md border border-gold/30 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-semibold text-white">Henry Gensheimer (18)</div>
+                                    <div class="text-[11px] font-mono text-[#8E929B]">Rheinland-Pfalz · XAU/USD Trader</div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/40 text-[10px] font-mono text-goldSoft shrink-0">
+                                    2J+ Profitabel
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Partner-Leiste direkt unter dem Hero mit Inline-SVG-Logos für VT Markets & Pinnex Capital -->
+            <div class="mt-14 pt-8 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-6">
+                <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E929B]">
+                    Verifiziertes Trading-Setup
+                </span>
+
+                <div class="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+                    <!-- VT Markets Inline-SVG-Logo -->
+                    <div class="flex items-center gap-3">
+                        <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="48" height="48" rx="10" fill="#0A36C7"/>
+                            <path d="M11 15L19.5 34L25.5 20.5H20.8L19.5 24L16 15H11Z" fill="#FFFFFF"/>
+                            <path d="M24 15H37V19.2H32.7V34H28.1V19.2H24V15Z" fill="#FFFFFF"/>
+                            <path d="M20.5 15L23.2 21L26 15H20.5Z" fill="#60A5FA"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs font-semibold text-white">VT Markets</div>
+                            <div class="text-[10px] font-mono text-[#8E929B]">Regulierter ECN-Broker</div>
+                        </div>
+                    </div>
+
+                    <span class="hidden sm:inline-block h-6 w-px bg-hairline"></span>
+
+                    <!-- Pinnex Capital Inline-SVG-Logo -->
+                    <div class="flex items-center gap-3">
+                        <svg class="w-8 h-8 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="pinnexHeroGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#EAD5B5"/>
+                                    <stop offset="100%" stop-color="#9E8054"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="48" height="48" rx="10" fill="#101319" stroke="url(#pinnexHeroGrad)" stroke-width="1.4"/>
+                            <path d="M13 34V14H22.5C26.2 14 28.5 16.1 28.5 19.5C28.5 22.9 26.2 25 22.5 25H17.5V34H13ZM17.5 21.3H21.8C23.3 21.3 24.1 20.6 24.1 19.5C24.1 18.4 23.3 17.7 21.8 17.7H17.5V21.3Z" fill="#FFFFFF"/>
+                            <path d="M25.5 22L35 34H30.2L25.5 27.8L20.8 34H16L25.5 22Z" fill="url(#pinnexHeroGrad)"/>
+                            <path d="M28.5 14H34.5L29.5 20.5L26.5 17L28.5 14Z" fill="url(#pinnexHeroGrad)"/>
+                        </svg>
+                        <div>
+                            <div class="text-xs font-semibold text-white">Pinnex Capital</div>
+                            <div class="text-[10px] font-mono text-goldSoft">Funded-Anbieter · Prop Firm</div>
+                        </div>
+                    </div>
+
+                    <span class="hidden sm:inline-block h-6 w-px bg-hairline"></span>
+
+                    <!-- MS Trades Referenz -->
+                    <div class="text-center sm:text-left">
+                        <div class="text-xs font-semibold text-slate-200">Mika · MS Trades</div>
+                        <div class="text-[10px] font-mono text-[#8E929B]">Ausbildungs-Fundament</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. STRUKTURIERTER LEBENSLAUF & TRADING-PRINZIPIEN ==================== -->
+    <section id="werdegang" class="py-20 sm:py-28 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Linke Spalte (7 Spalten): Kompakte Meilenstein-Zeitachse -->
+                <div class="lg:col-span-7">
+                    <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold mb-3">Mein Werdegang</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white mb-10">Vom Klassenzimmer zum Gold-Chart</h2>
+
+                    <div class="relative border-l border-hairlineStrong pl-6 sm:pl-8 space-y-9 ml-2">
+
+                        <!-- Meilenstein 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-canvas border-2 border-gold"></span>
+                            <span class="block text-[11px] font-mono text-gold mb-1">01 · Ausgangspunkt</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Schule in Rheinland-Pfalz &amp; Ablehnung von 9-to-5</h3>
+                            <p class="text-sm text-[#8E929B] leading-relaxed">
+                                Während meiner Schulzeit in Rheinland-Pfalz habe ich früh erkannt, dass ein klassisches 9-to-5-Leben nicht zu meiner Vorstellung von Freiheit passt. Ich wollte ein Modell, mit dem ich ruhig und allein skalieren kann – ohne Mitarbeiter, Lager oder klassisches Agentur-Business.
+                            </p>
+                        </div>
+
+                        <!-- Meilenstein 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-canvas border-2 border-hairlineStrong"></span>
+                            <span class="block text-[11px] font-mono text-gold mb-1">02 · Der Einstieg</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Erstes Trading-Video entdeckt</h3>
+                            <p class="text-sm text-[#8E929B] leading-relaxed">
+                                Durch ein Video bin ich auf das Trading gestoßen. Die Kombination aus klaren Regeln, Disziplin und Risikomanagement hat mich sofort überzeugt.
+                            </p>
+                        </div>
+
+                        <!-- Meilenstein 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-canvas border-2 border-hairlineStrong"></span>
+                            <span class="block text-[11px] font-mono text-gold mb-1">03 · Fundament</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Ausbildung bei Mika (MS Trades)</h3>
+                            <p class="text-sm text-[#8E929B] leading-relaxed">
+                                In der Community von <strong class="text-slate-200 font-medium">Mika (MS Trades)</strong> habe ich das Handwerk sauber von Grund auf gelernt: Marktstruktur, Liquidität und professionelle Herangehensweise ohne unnötige Indikatoren.
+                            </p>
+                        </div>
+
+                        <!-- Meilenstein 4 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-canvas border-2 border-hairlineStrong"></span>
+                            <span class="block text-[11px] font-mono text-gold mb-1">04 · Spezialisierung</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">Eigene XAU/USD-Strategie &amp; 2 Jahre Profitabilität</h3>
+                            <p class="text-sm text-[#8E929B] leading-relaxed">
+                                Durch volle Konzentration auf ein einziges Asset – <strong class="text-slate-200 font-medium">Gold (XAU/USD)</strong> – habe ich meine eigene Strategie entwickelt und handle diese mittlerweile seit 2 Jahren konstant profitabel über <strong class="text-slate-200 font-medium">VT Markets</strong> und <strong class="text-slate-200 font-medium">Pinnex Capital</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Meilenstein 5 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-canvas border-2 border-gold"></span>
+                            <span class="block text-[11px] font-mono text-gold mb-1">05 · Heute &amp; App-Launch</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mb-1.5">HG Trades Akademie &amp; eigene Trading-App</h3>
+                            <p class="text-sm text-[#8E929B] leading-relaxed">
+                                Mit <strong class="text-slate-200 font-medium">HG Trades</strong> teile ich meine eigenen Trades kostenlos in Telegram, dokumentiere meinen Weg auf Instagram (<a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener noreferrer" class="text-slate-200 underline decoration-white/20 hover:decoration-gold">@hg.trades</a>) und veröffentliche in wenigen Wochen meine eigene All-in-One Trading-App.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Rechte Spalte (5 Spalten): 4 Verbindliche Trading-Prinzipien -->
+                <div class="lg:col-span-5">
+                    <div class="editorial-card rounded-2xl p-6 sm:p-7">
+                        <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold mb-2">Regelwerk &amp; Arbeitsweise</span>
+                        <h3 class="text-xl font-bold text-white mb-6">4 verbindliche Prinzipien</h3>
+
+                        <div class="space-y-5">
+                            <div class="pb-5 border-b border-hairline">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-white">01 · Striktes Risikomanagement</span>
+                                    <span class="text-[11px] font-mono text-goldSoft">0.5% – 1.0%</span>
+                                </div>
+                                <p class="text-xs text-[#8E929B] leading-relaxed">
+                                    Kapitalerhalt steht immer an erster Stelle. Kein Trade wird ohne festen Stop-Loss und exakt berechnete Lot-Größe eröffnet.
+                                </p>
+                            </div>
+
+                            <div class="pb-5 border-b border-hairline">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-white">02 · A-Setup-Selektion auf Gold</span>
+                                    <span class="text-[11px] font-mono text-[#8E929B]">Nur XAU/USD</span>
+                                </div>
+                                <p class="text-xs text-[#8E929B] leading-relaxed">
+                                    Statt 15 Märkte gleichzeitig zu beobachten, fokussiere ich mich ausschließlich auf Gold – und warte geduldig auf glasklare Bestätigungen.
+                                </p>
+                            </div>
+
+                            <div class="pb-5 border-b border-hairline">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-white">03 · Kein Overtrading</span>
+                                    <span class="text-[11px] font-mono text-[#8E929B]">Qualität &gt; Quantität</span>
+                                </div>
+                                <p class="text-xs text-[#8E929B] leading-relaxed">
+                                    Kein Erzwingen von Einstiegen und keine emotionalen Rache-Trades nach einem Verlust. Wenn der Markt nichts gibt, bleibe ich an der Seitenlinie.
+                                </p>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-sm font-semibold text-white">04 · Keine Schnell-reich-Versprechen</span>
+                                    <span class="text-[11px] font-mono text-[#8E929B]">Realismus</span>
+                                </div>
+                                <p class="text-xs text-[#8E929B] leading-relaxed">
+                                    Trading ist ein Handwerk, das Disziplin und Geduld erfordert – kein Glücksspiel über Nacht.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. NEUE SEKTION: HG TRADES APP (10 €/MONAT + 24H LIVE-TEST) ==================== -->
+    <section id="hg-app" class="py-20 sm:py-28 border-b border-hairline bg-gradient-to-b from-canvas via-[#0A0C10] to-canvas">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <!-- Header & Preismodell der HG Trades App -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+                <div class="space-y-4 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/35 text-[11px] font-mono text-goldSoft">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+                        <span>NEU · LAUNCH IN WENIGEN WOCHEN · 10 € / MONAT</span>
+                    </div>
+
+                    <div class="flex items-center gap-3.5">
+                        <!-- Kleines HG Logo Emblem -->
+                        <svg class="h-9 w-auto shrink-0" viewBox="0 0 220 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 16 40 C 16 20, 32 10, 52 10 L 52 74 C 52 94, 36 104, 16 104 Z" fill="#C6A87D"/>
+                            <path d="M 60 40 C 60 20, 76 10, 96 10 L 96 47 L 106 47 L 106 67 L 96 67 L 96 74 C 96 94, 80 104, 60 104 Z" fill="#C6A87D"/>
+                            <rect x="48" y="47" width="16" height="20" fill="#C6A87D"/>
+                            <path d="M 104 42 C 104 22, 120 10, 142 10 L 172 10 C 194 10, 208 24, 208 44 L 140 44 L 140 72 L 174 72 L 174 63 L 156 63 L 156 49 L 208 49 L 208 104 L 142 104 C 120 104, 104 90, 104 68 Z" fill="#C6A87D"/>
+                            <text x="112" y="136" text-anchor="middle" fill="#F4F4F6" font-family="'Archivo Black', sans-serif" font-weight="900" font-size="27" letter-spacing="3.2">APP</text>
+                        </svg>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white">Die HG Trades All-in-One App</h2>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-[#8E929B] leading-relaxed">
+                        In wenigen Wochen droppe ich meine eigene Trading-Plattform: Alle wichtigen Echtzeit-Finanznews, Backtesting über <strong class="text-slate-200 font-medium">500+ Märkte &amp; Krypto</strong>, ein strukturiertes <strong class="text-slate-200 font-medium">Journal-System</strong> sowie ein <strong class="text-slate-200 font-medium">Wall-Street KI-Analyse-Tool</strong> (basierend auf 15 NY-Finanzgruppen &amp; Marktverständnis) in einer einzigen App.
+                    </p>
+                </div>
+
+                <!-- Preis- & Inklusiv-Karte -->
+                <div class="vip-card rounded-2xl p-5 sm:p-6 lg:w-80 shrink-0">
+                    <div class="flex items-baseline justify-between mb-2">
+                        <span class="text-xs font-mono text-[#8E929B]">Regulärer Preis</span>
+                        <div>
+                            <span class="text-2xl font-extrabold text-white">10 €</span>
+                            <span class="text-xs font-mono text-[#8E929B]">/ Monat</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-[#8E929B] pb-3.5 mb-3.5 border-b border-hairline">
+                        Monatlich kündbar · Alle 4 Pro-Module inklusive.
+                    </p>
+                    <div class="flex items-start gap-2.5 text-xs text-goldSoft">
+                        <span class="font-mono font-bold mt-0.5">★</span>
+                        <span>
+                            <strong class="text-white font-semibold">100 % kostenlos inklusive</strong> für alle Teilnehmer der <strong class="underline decoration-gold/50">Master Class</strong> &amp; des <strong class="underline decoration-gold/50">1:1 Mentorings</strong>!
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Erklärungs-Karten für alle 4 Kernmodule -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+                <!-- Modul 1 -->
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-mono text-gold mb-2">01 · Makro-Radar</span>
+                        <h3 class="text-base font-bold text-white mb-2">Echtzeit-Finanznews</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Alle wichtigen Wirtschaftsnachrichten, Zinsentscheide (FED, EZB), CPI/NFP-Daten und Gold-Impulse gefiltert in Echtzeit – ohne unnötiges Markt-Rauschen.
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchAppTab('news')" class="mt-4 pt-3 border-t border-hairline text-left text-[11px] font-mono text-goldSoft hover:text-white transition">
+                        Im 24h-Test öffnen →
+                    </button>
+                </div>
+
+                <!-- Modul 2 -->
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-mono text-gold mb-2">02 · Simulation</span>
+                        <h3 class="text-base font-bold text-white mb-2">500+ Märkte Backtester</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Historisches Backtesting über mehr als 500 Finanzmärkte – von Gold (XAU/USD), Indizes (US30, NAS100, DAX) und Forex bis hin zu Krypto (BTC, ETH).
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchAppTab('backtest')" class="mt-4 pt-3 border-t border-hairline text-left text-[11px] font-mono text-goldSoft hover:text-white transition">
+                        Im 24h-Test öffnen →
+                    </button>
+                </div>
+
+                <!-- Modul 3 -->
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-mono text-gold mb-2">03 · Auswertung</span>
+                        <h3 class="text-base font-bold text-white mb-2">Trading-Journal System</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Strukturierte Dokumentation deiner Trades mit Setup-Tags, Emotionen-Tracking, Screenshot-Archiv sowie automatischer Winrate-, RRR- und Drawdown-Analyse.
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchAppTab('journal')" class="mt-4 pt-3 border-t border-hairline text-left text-[11px] font-mono text-goldSoft hover:text-white transition">
+                        Im 24h-Test öffnen →
+                    </button>
+                </div>
+
+                <!-- Modul 4 -->
+                <div class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block text-[11px] font-mono text-gold mb-2">04 · NY Wall Street KI</span>
+                        <h3 class="text-base font-bold text-white mb-2">15-Gruppen KI-Setup-Tool</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Analysiert 15 institutionelle Finanzgruppen aus der Wall Street (NY) plus Marktverständnis und Multi-Timeframe-Struktur für datenbasierte Setup-Szenarien.
+                        </p>
+                    </div>
+                    <button type="button" onclick="switchAppTab('ai')" class="mt-4 pt-3 border-t border-hairline text-left text-[11px] font-mono text-goldSoft hover:text-white transition">
+                        Im 24h-Test öffnen →
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== INTERAKTIVE 24-STUNDEN TEST-UMGEBUNG ==================== -->
+            <div class="vip-card rounded-2xl overflow-hidden">
+
+                <!-- Top-Bar der 24h-Test-Umgebung mit Aktivierung & Live-Countdown -->
+                <div class="px-5 sm:px-7 py-5 bg-[#090B0E] border-b border-hairline flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="trial-status-dot" class="w-2.5 h-2.5 rounded-full bg-gold shrink-0"></span>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-sm sm:text-base font-bold text-white">HG Trades App — Interaktives Live-Terminal</span>
+                                <span id="trial-badge" class="px-2 py-0.5 rounded bg-gold/15 border border-gold/40 text-[10px] font-mono text-goldSoft">
+                                    24h Testversion bereit
+                                </span>
+                            </div>
+                            <p id="trial-subtext" class="text-xs text-[#8E929B] mt-0.5">
+                                Teste jetzt alle 4 Funktionen der kommenden 10 €/Monat App 24 Stunden lang kostenlos direkt im Browser.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Countdown & Aktivierungs-Button -->
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div id="trial-timer-box" class="hidden px-3.5 py-2 rounded-xl bg-canvas border border-gold/40 text-right">
+                            <span class="block text-[9px] font-mono uppercase tracking-wider text-goldSoft">Verbleibende Testzeit</span>
+                            <span id="trial-countdown" class="block text-sm sm:text-base font-mono font-bold text-white">23:59:59</span>
+                        </div>
+
+                        <button type="button" id="activate-trial-btn" onclick="activate24hTrial()" class="btn-gold px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl text-xs whitespace-nowrap">
+                            Kostenlosen 24h-Testzugang jetzt aktivieren
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4-Tab Navigation im Live-Terminal -->
+                <div class="px-5 sm:px-7 pt-4 bg-surface border-b border-hairline flex items-center gap-2 overflow-x-auto">
+                    <button type="button" id="app-tab-news" onclick="switchAppTab('news')" class="px-4 py-2.5 rounded-t-xl text-xs font-semibold border-b-2 border-gold text-white bg-canvas/60 whitespace-nowrap transition">
+                        01 · Live-Finanznews
+                    </button>
+                    <button type="button" id="app-tab-backtest" onclick="switchAppTab('backtest')" class="px-4 py-2.5 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-[#8E929B] hover:text-white whitespace-nowrap transition">
+                        02 · 500+ Märkte Backtester
+                    </button>
+                    <button type="button" id="app-tab-journal" onclick="switchAppTab('journal')" class="px-4 py-2.5 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-[#8E929B] hover:text-white whitespace-nowrap transition">
+                        03 · Trading-Journal
+                    </button>
+                    <button type="button" id="app-tab-ai" onclick="switchAppTab('ai')" class="px-4 py-2.5 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-[#8E929B] hover:text-white whitespace-nowrap transition">
+                        04 · Wall Street KI-Setup (15 NY Gruppen)
+                    </button>
+                </div>
+
+                <!-- Terminal-Inhaltsbereich -->
+                <div class="p-5 sm:p-7 bg-surface">
+
+                    <!-- ==================== TAB 1: LIVE-FINANZNEWS FEED ==================== -->
+                    <div id="app-panel-news" class="space-y-6">
+                        <!-- Kompakte „So funktioniert's“-Erklärungsbox -->
+                        <div class="p-4 rounded-xl bg-canvas border border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] font-mono text-gold uppercase tracking-wider">So funktioniert's · Echtzeit-Finanznews</span>
+                                <p class="text-xs text-[#8E929B] mt-1 leading-relaxed">
+                                    Die App aggregiert sekundenschnell makroökonomische Daten (FED-Zinsen, US-Inflation, Arbeitsmarktdaten, Krypto-Regulierung) und bewertet automatisch die erwartete Volatilität auf <strong class="text-slate-200">XAU/USD (Gold)</strong>.
+                                </p>
+                            </div>
+                            <!-- Filter-Buttons -->
+                            <div class="flex flex-wrap gap-1.5 shrink-0">
+                                <button type="button" onclick="filterNews('all', this)" class="news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-gold text-canvas font-semibold">Alle</button>
+                                <button type="button" onclick="filterNews('gold', this)" class="news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">Gold &amp; Makro</button>
+                                <button type="button" onclick="filterNews('cb', this)" class="news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">Zentralbanken</button>
+                                <button type="button" onclick="filterNews('crypto', this)" class="news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">Krypto</button>
+                            </div>
+                        </div>
+
+                        <!-- Dynamische News-Liste -->
+                        <div id="news-feed-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- ==================== TAB 2: 500+ MÄRKTE BACKTESTER ==================== -->
+                    <div id="app-panel-backtest" class="hidden space-y-6">
+                        <!-- Kompakte „So funktioniert's“-Erklärungsbox -->
+                        <div class="p-4 rounded-xl bg-canvas border border-hairline">
+                            <span class="text-[11px] font-mono text-gold uppercase tracking-wider">So funktioniert's · 500+ Märkte Backtesting-Engine</span>
+                            <p class="text-xs text-[#8E929B] mt-1 leading-relaxed">
+                                Wähle einen von über 500 Märkten (Gold, Krypto, Indizes, Forex), deinen Testzeitraum, das Risiko pro Trade und ein Strategie-Preset. Die Engine simuliert historische Einstiege und zeigt dir sofort <strong class="text-slate-200">Netto-Rendite, Winrate, Profit-Faktor, Max Drawdown und Equity-Kurve</strong>.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <!-- Parameter-Steuerung (5 Spalten) -->
+                            <div class="lg:col-span-5 p-5 rounded-xl bg-canvas border border-hairline space-y-4">
+                                <div>
+                                    <label class="block text-[11px] font-mono text-[#8E929B] mb-1.5">Markt auswählen (500+ verfügbar)</label>
+                                    <select id="bt-market" onchange="runBacktestSim()" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-hairline focus:border-gold focus:outline-none text-xs text-white font-mono">
+                                        <option value="XAUUSD">XAU/USD · Spot Gold (Metals)</option>
+                                        <option value="BTCUSD">BTC/USD · Bitcoin (Krypto)</option>
+                                        <option value="NAS100">NAS100 · US Tech 100 (Index)</option>
+                                        <option value="EURUSD">EUR/USD · Euro / US-Dollar (Forex)</option>
+                                        <option value="ETHUSD">ETH/USD · Ethereum (Krypto)</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-mono text-[#8E929B] mb-1.5">Zeitraum</label>
+                                    <div class="grid grid-cols-4 gap-1.5">
+                                        <button type="button" onclick="setBtPeriod('1M', this)" class="bt-period-btn py-2 rounded-lg text-xs font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">1M</button>
+                                        <button type="button" onclick="setBtPeriod('3M', this)" class="bt-period-btn py-2 rounded-lg text-xs font-mono bg-gold text-canvas font-semibold">3M</button>
+                                        <button type="button" onclick="setBtPeriod('6M', this)" class="bt-period-btn py-2 rounded-lg text-xs font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">6M</button>
+                                        <button type="button" onclick="setBtPeriod('1J', this)" class="bt-period-btn py-2 rounded-lg text-xs font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white">1J</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-mono text-[#8E929B] mb-1.5">Strategie-Preset</label>
+                                    <select id="bt-strategy" onchange="runBacktestSim()" class="w-full px-3 py-2.5 rounded-xl bg-surface border border-hairline focus:border-gold focus:outline-none text-xs text-white">
+                                        <option value="hg_liquidity">HG Gold Liquidity Sweep + MSS (A-Setup)</option>
+                                        <option value="ny_breakout">NY Session Overlap Momentum</option>
+                                        <option value="htf_orderblock">H4 Orderblock + M15 Confirmation</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between items-center mb-1.5">
+                                        <label class="text-[11px] font-mono text-[#8E929B]">Risiko pro Trade</label>
+                                        <span id="bt-risk-label" class="text-xs font-mono text-goldSoft font-semibold">1.0%</span>
+                                    </div>
+                                    <input type="range" id="bt-risk" min="0.5" max="2.5" step="0.25" value="1.0" oninput="runBacktestSim()" class="w-full">
+                                </div>
+                            </div>
+
+                            <!-- Kennzahlen & SVG Equity-Kurve (7 Spalten) -->
+                            <div class="lg:col-span-7 p-5 rounded-xl bg-canvas border border-hairline space-y-5">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                    <div class="p-3 rounded-lg bg-surface border border-hairline">
+                                        <span class="block text-[10px] font-mono text-[#8E929B]">Gesamt-Rendite</span>
+                                        <span id="bt-res-return" class="block text-base font-bold font-mono text-emerald-400 mt-0.5">+18.4%</span>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-surface border border-hairline">
+                                        <span class="block text-[10px] font-mono text-[#8E929B]">Winrate</span>
+                                        <span id="bt-res-winrate" class="block text-base font-bold font-mono text-white mt-0.5">64.2%</span>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-surface border border-hairline">
+                                        <span class="block text-[10px] font-mono text-[#8E929B]">Profit-Faktor</span>
+                                        <span id="bt-res-pf" class="block text-base font-bold font-mono text-goldSoft mt-0.5">2.38</span>
+                                    </div>
+                                    <div class="p-3 rounded-lg bg-surface border border-hairline">
+                                        <span class="block text-[10px] font-mono text-[#8E929B]">Max Drawdown</span>
+                                        <span id="bt-res-dd" class="block text-base font-bold font-mono text-rose-400 mt-0.5">-3.1%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Echte SVG Equity-Kurve -->
+                                <div>
+                                    <div class="flex items-center justify-between text-[11px] font-mono text-[#8E929B] mb-2">
+                                        <span id="bt-chart-title">Equity-Kurve · XAU/USD (3M · 54 Trades)</span>
+                                        <span class="text-goldSoft">Startkapital: $10,000</span>
+                                    </div>
+                                    <div class="w-full h-44 rounded-xl bg-surface border border-hairline p-3 flex items-center justify-center">
+                                        <svg id="bt-equity-svg" class="w-full h-full overflow-visible" viewBox="0 0 500 140" preserveAspectRatio="none"></svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== TAB 3: TRADING-JOURNAL SYSTEM ==================== -->
+                    <div id="app-panel-journal" class="hidden space-y-6">
+                        <!-- Kompakte „So funktioniert's“-Erklärungsbox -->
+                        <div class="p-4 rounded-xl bg-canvas border border-hairline">
+                            <span class="text-[11px] font-mono text-gold uppercase tracking-wider">So funktioniert's · Professionelles Trading-Journal</span>
+                            <p class="text-xs text-[#8E929B] mt-1 leading-relaxed">
+                                Halte jeden Trade mit Setup-Typ, Richtung und R-Multiple fest. Das System berechnet sofort deine <strong class="text-slate-200">Gesamt-Performance in R, deine Trefferquote sowie dein profitabelstes Setup</strong> – teste es direkt, indem du unten einen eigenen Test-Trade einträgst.
+                            </p>
+                        </div>
+
+                        <!-- Live-Journal KPIs -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                                <span class="block text-[10px] font-mono text-[#8E929B]">Gesamt-Ergebnis</span>
+                                <span id="jn-total-r" class="block text-lg font-bold font-mono text-emerald-400 mt-0.5">+9.8 R</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                                <span class="block text-[10px] font-mono text-[#8E929B]">Winrate</span>
+                                <span id="jn-winrate" class="block text-lg font-bold font-mono text-white mt-0.5">75.0%</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                                <span class="block text-[10px] font-mono text-[#8E929B]">Erfasste Trades</span>
+                                <span id="jn-count" class="block text-lg font-bold font-mono text-white mt-0.5">4</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-canvas border border-hairline">
+                                <span class="block text-[10px] font-mono text-[#8E929B]">Bestes Setup</span>
+                                <span id="jn-best-setup" class="block text-sm font-bold font-mono text-goldSoft mt-1 truncate">Liquidity Sweep</span>
+                            </div>
+                        </div>
+
+                        <!-- Formular zum Hinzufügen eines eigenen Test-Trades -->
+                        <form onsubmit="addJournalTrade(event)" class="p-4 rounded-xl bg-canvas border border-hairline grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1">Asset</label>
+                                <select id="jn-asset" class="w-full px-2.5 py-2 rounded-lg bg-surface border border-hairline text-xs text-white font-mono">
+                                    <option value="XAU/USD">XAU/USD</option>
+                                    <option value="BTC/USD">BTC/USD</option>
+                                    <option value="NAS100">NAS100</option>
+                                    <option value="EUR/USD">EUR/USD</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1">Richtung</label>
+                                <select id="jn-dir" class="w-full px-2.5 py-2 rounded-lg bg-surface border border-hairline text-xs text-white font-mono">
+                                    <option value="LONG">LONG</option>
+                                    <option value="SHORT">SHORT</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-3">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1">Setup-Typ</label>
+                                <select id="jn-setup" class="w-full px-2.5 py-2 rounded-lg bg-surface border border-hairline text-xs text-white">
+                                    <option value="Liquidity Sweep">Liquidity Sweep</option>
+                                    <option value="NY Overlap OB">NY Overlap OB</option>
+                                    <option value="London Breakout">London Breakout</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1">Ergebnis (in R)</label>
+                                <input type="number" id="jn-r" step="0.1" value="2.8" required class="w-full px-2.5 py-2 rounded-lg bg-surface border border-hairline text-xs text-white font-mono">
+                            </div>
+                            <div class="sm:col-span-3">
+                                <button type="submit" class="w-full btn-gold py-2 px-3 rounded-lg text-xs">
+                                    + Test-Trade speichern
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Journal-Tabelle -->
+                        <div class="overflow-x-auto rounded-xl border border-hairline bg-canvas">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="border-b border-hairline font-mono text-[10px] text-[#8E929B]">
+                                        <th class="py-3 px-4">Datum</th>
+                                        <th class="py-3 px-4">Asset</th>
+                                        <th class="py-3 px-4">Richtung</th>
+                                        <th class="py-3 px-4">Setup-Tag</th>
+                                        <th class="py-3 px-4 text-right">Ergebnis (R)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="jn-table-body" class="divide-y divide-hairline font-mono"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ==================== TAB 4: WALL STREET KI-SETUP-TOOL (15 NY FINANZGRUPPEN) ==================== -->
+                    <div id="app-panel-ai" class="hidden space-y-6">
+                        <!-- Kompakte „So funktioniert's“-Erklärungsbox -->
+                        <div class="p-4 rounded-xl bg-canvas border border-hairline">
+                            <span class="text-[11px] font-mono text-gold uppercase tracking-wider">So funktioniert's · Wall Street 15-Gruppen KI-Engine</span>
+                            <p class="text-xs text-[#8E929B] mt-1 leading-relaxed">
+                                Das KI-Tool kombiniert die Positionierungs- und Flow-Modelle von <strong class="text-slate-200">15 institutionellen Finanzgruppen aus der Wall Street in New York</strong> (u. a. Bullion Desks, Macro Hedge Funds, Options-Gamma, Prime Brokerage &amp; Algorithmic Liquidity) mit echtem Marktverständnis (Struktur, Liquidität &amp; Session-Kontext), um strukturierte Setup-Szenarien abzuleiten.
+                            </p>
+                        </div>
+
+                        <!-- Steuerung für KI-Analyse -->
+                        <div class="p-4 rounded-xl bg-canvas border border-hairline flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
+                            <div class="flex-1">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1.5">Markt für KI-Auswertung</label>
+                                <select id="ai-market" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-hairline focus:border-gold focus:outline-none text-xs text-white font-mono">
+                                    <option value="XAU/USD">XAU/USD · Gold Spot (Hauptfokus)</option>
+                                    <option value="BTC/USD">BTC/USD · Bitcoin</option>
+                                    <option value="NAS100">NAS100 · US Tech 100</option>
+                                </select>
+                            </div>
+                            <div class="sm:w-44">
+                                <label class="block text-[10px] font-mono text-[#8E929B] mb-1.5">Zeiteinheit</label>
+                                <select id="ai-tf" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-hairline focus:border-gold focus:outline-none text-xs text-white font-mono">
+                                    <option value="M15">M15 · Intraday</option>
+                                    <option value="H1" selected>H1 · Session-Struktur</option>
+                                    <option value="H4">H4 · Swing / Macro</option>
+                                </select>
+                            </div>
+                            <button type="button" id="ai-run-btn" onclick="runWallStreetAI()" class="btn-gold px-5 py-2.5 rounded-xl text-xs whitespace-nowrap">
+                                KI-Analyse &amp; Wall-Street-Konsens starten
+                            </button>
+                        </div>
+
+                        <!-- Ergebnisbereich der 15 Wall-Street-Gruppen -->
+                        <div id="ai-output-container" class="space-y-5"></div>
+
+                        <!-- Transparenz-Hinweis zur KI -->
+                        <p class="text-[11px] text-[#8E929B] leading-relaxed">
+                            <strong class="text-slate-300 font-medium">Hinweis zur KI-Nutzung:</strong> Die Wall Street KI-Setup-Engine dient als analytische Entscheidungshilfe zur Strukturierung von Marktverständnis und Wahrscheinlichkeiten. Sie ersetzt kein eigenes Risikomanagement und stellt keine Anlageberatung dar.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 5. HG TRADES SWITCH, LIVE-SESSION & XAU/USD LOT-RECHNER ==================== -->
+    <section id="live-strategie" class="py-20 sm:py-28 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <!-- Sektionskopf + Live-Session-Anzeige (Berliner Zeit) -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold mb-3">Live &amp; Strategie</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white">HG Trades Switch &amp; Gold-Sessions</h2>
+                </div>
+
+                <!-- Echtzeit Gold-Session Badge -->
+                <div class="editorial-card rounded-xl px-4 py-3 flex items-center gap-3">
+                    <span id="session-dot" class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0"></span>
+                    <div>
+                        <div class="flex items-center gap-2 text-xs font-mono">
+                            <span id="session-name" class="text-white font-semibold">London / NY Session</span>
+                            <span class="text-slate-600">·</span>
+                            <span id="berlin-clock" class="text-goldSoft">--:-- CET</span>
+                        </div>
+                        <div id="session-desc" class="text-[11px] text-[#8E929B] mt-0.5">
+                            Lade aktuelle XAU/USD Marktphase...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interaktiver HG Trades Switch -->
+            <div class="editorial-card rounded-2xl p-6 sm:p-8 mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-hairline">
+                    <div class="inline-flex p-1 rounded-xl bg-canvas border border-hairline w-full sm:w-auto">
+                        <button type="button" id="switch-btn-strategy" onclick="setHgSwitch('strategy')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition bg-gold text-canvas">
+                            Strategie &amp; Setup-Logik (XAU/USD)
+                        </button>
+                        <button type="button" id="switch-btn-live" onclick="setHgSwitch('live')" class="flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-medium transition text-[#8E929B] hover:text-white">
+                            Live-Trading &amp; Discord-Ablauf
+                        </button>
+                    </div>
+                    <span class="text-[11px] font-mono text-[#8E929B]">Ansicht umschalten</span>
+                </div>
+
+                <!-- Panel 1: Strategie & Setup-Logik (XAU/USD) -->
+                <div id="switch-panel-strategy" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">01 · Marktstruktur</span>
+                        <h3 class="text-base font-bold text-white mb-2">Higher-Timeframe Richtung</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Analyse auf H4 und H1, um übergeordnete Liquiditätsziele und institutionelle Orderblöcke im Gold-Chart (XAU/USD) klar zu definieren.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">02 · Einstiegsmodell</span>
+                        <h3 class="text-base font-bold text-white mb-2">Bestätigung auf M15 / M5</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Kein blindes Limit-Setzen: Einstieg erst nach sauberem Liquidity-Sweep und Strukturbruch mit engem Stop-Loss über VT Markets.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">03 · Kapital-Skalierung</span>
+                        <h3 class="text-base font-bold text-white mb-2">Eigenkapital &amp; Pinnex Capital</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Konstante Umsetzung mit festem Risiko pro Setup zur nachhaltigen Skalierung auf Eigen- und Fremdkapitalkonten.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Live-Trading & Discord-Ablauf -->
+                <div id="switch-panel-live" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">Schritt 01 · Vorbereitung</span>
+                        <h3 class="text-base font-bold text-white mb-2">Pre-Session Briefing</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Vor Start der London- (09:00 Uhr) und New-York-Session (14:00 Uhr) teile ich meine relevanten Gold-Zonen und Szenarien.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">Schritt 02 · Live-Execution</span>
+                        <h3 class="text-base font-bold text-white mb-2">Discord &amp; Telegram Updates</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Sobald mein Setup triggert, poste ich Einstieg, Stop-Loss und Take-Profit transparent in der kostenlosen Telegram-Gruppe sowie im Discord.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-canvas border border-hairline">
+                        <span class="block text-[11px] font-mono text-gold mb-2">Schritt 03 · Nachbereitung</span>
+                        <h3 class="text-base font-bold text-white mb-2">Trade-Recaps &amp; Q&amp;A</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed">
+                            Jeder Trade – egal ob Gewinn oder Verlust – wird im Anschluss sauber ausgewertet, damit die Community die Logik dahinter versteht.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kompakte Übersicht der XAU/USD Handelszeiten -->
+                <div class="mt-6 pt-5 border-t border-hairline grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
+                    <div class="p-3 rounded-lg bg-canvas border border-hairline">
+                        <span class="block text-[#8E929B] text-[10px]">01:00 – 09:00 CET</span>
+                        <span class="text-slate-300">Asien-Konsolidierung</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-hairline">
+                        <span class="block text-gold text-[10px]">09:00 – 14:00 CET</span>
+                        <span class="text-white">London Session</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-hairline">
+                        <span class="block text-gold text-[10px]">14:00 – 17:30 CET</span>
+                        <span class="text-white">NY Overlap (Hauptfokus)</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-canvas border border-hairline">
+                        <span class="block text-[#8E929B] text-[10px]">17:30 – 22:00 CET</span>
+                        <span class="text-slate-300">US-Marktphase</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kompakter XAU/USD Positionsgrößen- & Lot-Rechner -->
+            <div class="editorial-card rounded-2xl p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 mb-6 border-b border-hairline">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-white">XAU/USD Positionsgrößen- &amp; Lot-Rechner</h3>
+                        <p class="text-xs text-[#8E929B]">Exakte Lot-Berechnung für dein Konto bei VT Markets oder Pinnex Capital.</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-[#8E929B]">1.00 Lot = 100 oz Gold · 10 Pips ($1) = $100</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="lot-capital" class="block text-xs font-mono text-[#8E929B] mb-2">Kontogröße ($ / €)</label>
+                            <input type="number" id="lot-capital" value="10000" min="100" step="100" oninput="calculateLots()" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none font-mono text-sm text-white">
+                            <div class="flex gap-1.5 mt-2">
+                                <button type="button" onclick="setCalcCapital(5000)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">5k</button>
+                                <button type="button" onclick="setCalcCapital(10000)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">10k</button>
+                                <button type="button" onclick="setCalcCapital(50000)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">50k</button>
+                                <button type="button" onclick="setCalcCapital(100000)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">100k</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="lot-sl" class="block text-xs font-mono text-[#8E929B] mb-2">Stop-Loss (Pips)</label>
+                            <input type="number" id="lot-sl" value="30" min="1" step="1" oninput="calculateLots()" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none font-mono text-sm text-white">
+                            <div class="flex gap-1.5 mt-2">
+                                <button type="button" onclick="setCalcSL(20)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">20 Pips</button>
+                                <button type="button" onclick="setCalcSL(30)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">30 Pips</button>
+                                <button type="button" onclick="setCalcSL(50)" class="text-[11px] font-mono px-2 py-0.5 rounded bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B]">50 Pips</button>
+                            </div>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="lot-risk" class="text-xs font-mono text-[#8E929B]">Risiko pro Trade</label>
+                                <span id="lot-risk-display" class="text-xs font-mono text-goldSoft font-medium">1.0%</span>
+                            </div>
+                            <input type="range" id="lot-risk" min="0.25" max="3.0" step="0.25" value="1.0" oninput="calculateLots()" class="w-full">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5 grid grid-cols-2 gap-3 p-4 rounded-xl bg-canvas border border-hairline">
+                        <div>
+                            <span class="block text-[11px] font-mono text-[#8E929B]">Empfohlene Lots</span>
+                            <span id="res-lots" class="block text-xl font-bold font-mono text-goldSoft mt-1">0.33 Lots</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] font-mono text-[#8E929B]">Risiko ($ / €)</span>
+                            <span id="res-risk-usd" class="block text-xl font-bold font-mono text-white mt-1">$100.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. DIE 4 AUSBILDUNGSPROGRAMME + VERGLEICHSTABELLE ==================== -->
+    <section id="programme" class="py-20 sm:py-28 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <div class="mb-14 space-y-4">
+                <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold">Ausbildung &amp; Mentoring</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white">Vier Stufen für deinen Weg auf Gold</h2>
+                <div class="flex flex-wrap items-center gap-3">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-surface border border-hairline text-xs text-slate-300">
+                        <svg class="w-4 h-4 text-discordIndigo shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                        </svg>
+                        <span>Alle Kurse inkl. Discord-Community</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gold/10 border border-gold/35 text-xs text-goldSoft">
+                        <span>★ Master Class &amp; 1:1 Mentoring inkl. HG Trades App (10 €/Monat) kostenlos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Programm-Karten -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+
+                <!-- 01 | Starter Kurs -->
+                <div onclick="openCourseModal('starter')" class="editorial-card rounded-2xl p-7 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="text-xs font-mono text-gold">01 | Starter Kurs</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-[11px] font-mono text-[#8E929B]">Grundlagen &amp; Basics</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-goldSoft transition-colors mb-3">Starter Kurs</h3>
+                        <p class="text-sm text-[#8E929B] leading-relaxed mb-6">
+                            Was ist Trading überhaupt? Marktmechanik, Kerzencharts, Zeitrahmen, Broker-Setup, Lot-Größen, Risikomanagement &amp; alle Basics verständlich erklärt. <strong class="text-slate-200 font-medium">Inklusive Discord-Zugang.</strong>
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-hairline flex items-center justify-between">
+                        <span class="text-xs font-mono text-[#8E929B]">+ Discord · App opt. 10 €/Mo.</span>
+                        <span class="text-xs font-medium text-white group-hover:text-goldSoft transition-colors">Inhalte &amp; Vormerken →</span>
+                    </div>
+                </div>
+
+                <!-- 02 | Elite Kurs -->
+                <div onclick="openCourseModal('elite')" class="editorial-card rounded-2xl p-7 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="text-xs font-mono text-gold">02 | Elite Kurs</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-[11px] font-mono text-[#8E929B]">XAU/USD Strategie</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-goldSoft transition-colors mb-3">Elite Kurs</h3>
+                        <p class="text-sm text-[#8E929B] leading-relaxed mb-6">
+                            Die komplette eigene Gold-Strategie (XAU/USD): Marktstruktur, Liquidität, Einstiege, Funded-Vorbereitung für <strong class="text-slate-200 font-medium">Pinnex Capital</strong> &amp; voller <strong class="text-slate-200 font-medium">Discord-Zugang</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-hairline flex items-center justify-between">
+                        <span class="text-xs font-mono text-[#8E929B]">+ Discord · App opt. 10 €/Mo.</span>
+                        <span class="text-xs font-medium text-white group-hover:text-goldSoft transition-colors">Inhalte &amp; Vormerken →</span>
+                    </div>
+                </div>
+
+                <!-- 03 | Master Class (Exklusiv hervorgehoben, Bald verfügbar + App kostenlos inklusive) -->
+                <div onclick="openCourseModal('masterclass')" class="vip-card rounded-2xl p-7 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="text-xs font-mono text-goldSoft font-semibold">03 | Master Class</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/45 text-[11px] font-mono text-goldSoft">Bald verfügbar · VIP</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-goldSoft transition-colors mb-3">Master Class</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Das höchste Level für maximale Skalierung, exklusive Setups, Live-Sessions, Discord-VIP-Zugang sowie die <strong class="text-goldSoft font-semibold">HG Trades App (10 €/Monat) dauerhaft KOSTENLOS inklusive</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-gold/25 flex items-center justify-between gap-3">
+                        <span class="text-xs font-mono text-goldSoft">+ VIP-Discord &amp; App gratis</span>
+                        <button type="button" onclick="event.stopPropagation(); openModal('waitlist', '03 | Master Class')" class="btn-gold px-4 py-2 rounded-lg text-xs">
+                            Auf Warteliste
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 04 | 1:1 Mentoring (+ App kostenlos inklusive) -->
+                <div onclick="openCourseModal('mentoring')" class="editorial-card rounded-2xl p-7 flex flex-col justify-between cursor-pointer group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-5">
+                            <span class="text-xs font-mono text-gold">04 | 1:1 Mentoring</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-canvas border border-hairline text-[11px] font-mono text-[#8E929B]">Direkte Begleitung</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white group-hover:text-goldSoft transition-colors mb-3">1:1 Mentoring</h3>
+                        <p class="text-sm text-[#8E929B] leading-relaxed mb-6">
+                            Direkte persönliche Zusammenarbeit mit Henry Gensheimer, individueller Plan, Trade-Reviews, Discord-VIP-Zugang sowie die <strong class="text-goldSoft font-semibold">HG Trades App (10 €/Monat) dauerhaft KOSTENLOS inklusive</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-5 border-t border-hairline flex items-center justify-between">
+                        <span class="text-xs font-mono text-goldSoft">+ VIP-Discord &amp; App gratis</span>
+                        <span class="text-xs font-medium text-white group-hover:text-goldSoft transition-colors">Ablauf &amp; Anfrage →</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Minimalistische Vergleichstabelle für alle 4 Programme inklusive HG Trades App Zeile -->
+            <div class="editorial-card rounded-2xl overflow-hidden">
+                <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+                    <h3 class="text-sm sm:text-base font-bold text-white">Programm-Vergleich auf einen Blick</h3>
+                    <span class="text-[11px] font-mono text-[#8E929B]">Alle 4 Stufen + HG App</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-hairline bg-canvas/60 font-mono text-[11px] text-[#8E929B]">
+                                <th class="py-3.5 px-5 font-medium">Bestandteil</th>
+                                <th class="py-3.5 px-4 font-medium text-white">01 · Starter</th>
+                                <th class="py-3.5 px-4 font-medium text-white">02 · Elite</th>
+                                <th class="py-3.5 px-4 font-medium text-goldSoft">03 · Master Class</th>
+                                <th class="py-3.5 px-4 font-medium text-white">04 · 1:1 Mentoring</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-hairline text-slate-300">
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">Trading-Basics, Kerzen &amp; Risikomanagement</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">Eigene XAU/USD Gold-Strategie &amp; Setups</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">HG Trades Discord-Community Zugang</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">VIP</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">VIP</td>
+                            </tr>
+                            <tr class="bg-gold/[0.03]">
+                                <td class="py-3.5 px-5 text-white font-medium">HG Trades App (10 €/Monat Wert)</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-[#8E929B]">Optional 10 €/Mo.</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-[#8E929B]">Optional 10 €/Mo.</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-goldSoft font-semibold">Kostenlos inklusive</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-goldSoft font-semibold">Kostenlos inklusive</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">Tiefe Live-Execution &amp; Pinnex Capital Skalierung</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">Persönliche 1:1 Calls &amp; Trade-Reviews</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-slate-600 font-mono">—</td>
+                                <td class="py-3.5 px-4 text-goldSoft font-mono">✓</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 text-[#8E929B]">Aktueller Status</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">Vormerkung</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">Vormerkung</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-goldSoft">Bald verfügbar</td>
+                                <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">Auf Anfrage</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 7. ÖKOSYSTEM & DIREKTE DEEP-LINKS ==================== -->
+    <section id="oekosystem" class="py-20 sm:py-28 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+
+            <div class="max-w-xl mb-14">
+                <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold mb-3">Ökosystem &amp; Kanäle</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white mb-3">Broker, Funded-Partner &amp; Community</h2>
+                <p class="text-sm sm:text-base text-[#8E929B]">
+                    Alle Plattformen, auf denen ich aktiv bin – von meinen Handelspartnern bis zur kostenlosen Telegram-Signalgruppe und Instagram.
+                </p>
+            </div>
+
+            <!-- Obere Reihe: VT Markets & Pinnex Capital -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+                <!-- VT Markets -->
+                <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="48" height="48" rx="11" fill="#0A36C7"/>
+                                <path d="M11 15L19.5 34L25.5 20.5H20.8L19.5 24L16 15H11Z" fill="#FFFFFF"/>
+                                <path d="M24 15H37V19.2H32.7V34H28.1V19.2H24V15Z" fill="#FFFFFF"/>
+                                <path d="M20.5 15L23.2 21L26 15H20.5Z" fill="#60A5FA"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">VT Markets</h3>
+                                <span class="text-xs font-mono text-[#8E929B]">Broker · XAU/USD Raw Execution</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-[#8E929B] leading-relaxed mb-6">
+                            Mein Broker für enge Gold-Spreads und schnelle Orderausführung während der London- und New-York-Session.
+                        </p>
+                    </div>
+                    <button onclick="openModal('broker')" class="btn-minimal w-full py-2.5 rounded-xl text-xs">
+                        VT Markets Details
+                    </button>
+                </div>
+
+                <!-- Pinnex Capital -->
+                <div class="editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <svg class="w-11 h-11 shrink-0" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="pinnexEcoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#EAD5B5"/>
+                                        <stop offset="100%" stop-color="#9E8054"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="48" height="48" rx="11" fill="#101319" stroke="url(#pinnexEcoGrad)" stroke-width="1.4"/>
+                                <path d="M13 34V14H22.5C26.2 14 28.5 16.1 28.5 19.5C28.5 22.9 26.2 25 22.5 25H17.5V34H13ZM17.5 21.3H21.8C23.3 21.3 24.1 20.6 24.1 19.5C24.1 18.4 23.3 17.7 21.8 17.7H17.5V21.3Z" fill="#FFFFFF"/>
+                                <path d="M25.5 22L35 34H30.2L25.5 27.8L20.8 34H16L25.5 22Z" fill="url(#pinnexEcoGrad)"/>
+                                <path d="M28.5 14H34.5L29.5 20.5L26.5 17L28.5 14Z" fill="url(#pinnexEcoGrad)"/>
+                            </svg>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">Pinnex Capital</h3>
+                                <span class="text-xs font-mono text-goldSoft">Funded-Anbieter · Kapital-Skalierung</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-[#8E929B] leading-relaxed mb-6">
+                            Mein Prop-Trading-Partner für die Skalierung größerer Konten unter klaren Risikomanagement-Vorgaben.
+                        </p>
+                    </div>
+                    <button onclick="openModal('prop')" class="btn-minimal w-full py-2.5 rounded-xl text-xs">
+                        Pinnex Capital Details
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Untere Reihe: Kostenlose Telegram-Gruppe, Discord-Community & Instagram (@hg.trades) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Kostenlose Telegram Community & Signalgruppe -->
+                <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-9 h-9 rounded-lg bg-canvas border border-hairline flex items-center justify-center text-telegramBlue">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-mono text-goldSoft">100 % Kostenlos</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">Telegram Community &amp; Signalgruppe</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed mb-6">
+                            Hier poste ich genau die Gold-Trades (XAU/USD), die ich selbst eingehe – inklusive Einstieg, SL und TP.
+                        </p>
+                    </div>
+                    <button onclick="openModal('telegram')" class="btn-gold w-full py-2.5 rounded-xl text-xs">
+                        Telegram beitreten
+                    </button>
+                </div>
+
+                <!-- Discord-Community Bereich -->
+                <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-9 h-9 rounded-lg bg-canvas border border-hairline flex items-center justify-center text-discordIndigo">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-mono text-[#8E929B]">Kurs-Zugang</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">HG Trades Discord-Community</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed mb-6">
+                            Der zentrale Ort für Kursteilnehmer: Chart-Austausch, Live-Sessions, Recaps und direkter Support.
+                        </p>
+                    </div>
+                    <button onclick="openModal('waitlist', '01 | Starter Kurs')" class="btn-minimal w-full py-2.5 rounded-xl text-xs">
+                        Zugang über Kurse sichern
+                    </button>
+                </div>
+
+                <!-- Instagram (@hg.trades) -->
+                <div class="editorial-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-9 h-9 rounded-lg bg-canvas border border-hairline flex items-center justify-center text-slate-200">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[11px] font-mono text-[#8E929B]">@hg.trades</span>
+                        </div>
+                        <h3 class="text-base font-bold text-white mb-2">Instagram (@hg.trades)</h3>
+                        <p class="text-xs text-[#8E929B] leading-relaxed mb-6">
+                            Tägliche Einblicke in meinen Alltag zwischen Schule in Rheinland-Pfalz, Charts und Mindset.
+                        </p>
+                    </div>
+                    <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener noreferrer" class="btn-minimal w-full py-2.5 rounded-xl text-xs text-center">
+                        Profil auf Instagram öffnen
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. INTERAKTIVES FAQ-AKKORDEON ==================== -->
+    <section id="faq" class="py-20 sm:py-28 border-b border-hairline">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+
+            <div class="mb-12">
+                <span class="block text-xs font-mono uppercase tracking-[0.18em] text-gold mb-3">Häufige Fragen</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white">Klare Antworten vorab</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+
+                <!-- FAQ 1: HG Trades App & 24h Test -->
+                <div class="editorial-card rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-white">Was kostet die neue HG Trades App und wie funktioniert der 24h-Test?</span>
+                        <span class="faq-icon text-gold font-mono text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-[#8E929B] leading-relaxed border-t border-hairline pt-3.5">
+                        Die App erscheint in wenigen Wochen und kostet regulär <strong class="text-slate-200 font-medium">10 € pro Monat</strong> (monatlich kündbar). Direkt hier auf der Website kannst du alle vier Funktionen (Echtzeit-Finanznews, 500+ Märkte Backtester, Trading-Journal und das Wall Street 15-Gruppen KI-Setup-Tool) <strong class="text-goldSoft font-medium">24 Stunden lang kostenlos testen</strong>.
+                    </div>
+                </div>
+
+                <!-- FAQ 2: App kostenlos in Master Class & 1:1 Mentoring -->
+                <div class="editorial-card rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-white">Für wen ist die HG Trades App kostenlos inklusive?</span>
+                        <span class="faq-icon text-gold font-mono text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-[#8E929B] leading-relaxed border-t border-hairline pt-3.5">
+                        Alle Teilnehmer der <strong class="text-slate-200 font-medium">Master Class</strong> sowie des <strong class="text-slate-200 font-medium">1:1 Mentorings</strong> erhalten vollen Zugriff auf die HG Trades App <strong class="text-goldSoft font-medium">100 % kostenlos inklusive</strong> – ohne monatliche Zusatzgebühren.
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="editorial-card rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-white">Brauche ich Vorerfahrung für den Starter Kurs?</span>
+                        <span class="faq-icon text-gold font-mono text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-[#8E929B] leading-relaxed border-t border-hairline pt-3.5">
+                        Nein. Der <strong class="text-slate-200 font-medium">Starter Kurs</strong> beginnt komplett bei Null: Was Trading überhaupt ist, wie der Goldmarkt (XAU/USD) funktioniert, wie man Kerzen liest und wie du dein Risiko von Anfang an sauber schützt.
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="editorial-card rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-white">Wie funktioniert der Zugang zur HG Trades Discord-Community?</span>
+                        <span class="faq-icon text-gold font-mono text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-[#8E929B] leading-relaxed border-t border-hairline pt-3.5">
+                        Jeder Videokurs (<strong class="text-slate-200 font-medium">Starter</strong>, <strong class="text-slate-200 font-medium">Elite</strong> und die kommende <strong class="text-slate-200 font-medium">Master Class</strong>) sowie das <strong class="text-slate-200 font-medium">1:1 Mentoring</strong> beinhalten automatisch den Zugang zu unserem Discord-Server.
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="editorial-card rounded-xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm sm:text-base font-semibold text-white">Wie läuft die kostenlose Telegram-Gruppe ab?</span>
+                        <span class="faq-icon text-gold font-mono text-lg leading-none">+</span>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-5 text-sm text-[#8E929B] leading-relaxed border-t border-hairline pt-3.5">
+                        In der kostenlosen Telegram-Community teile ich genau die XAU/USD-Trades, die ich selbst auf meinem Konto über VT Markets und Pinnex Capital eingehe – transparent mit Einstieg, Stop-Loss und Take-Profit.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER, RISIKOHINWEIS & RECHTLICHES ==================== -->
+    <footer class="bg-canvas py-14">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-10 border-b border-hairline">
+                <!-- HG TRADES SVG Logo -->
+                <div class="flex items-center gap-3.5">
+                    <svg class="h-9 w-auto" viewBox="0 0 220 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 16 40 C 16 20, 32 10, 52 10 L 52 74 C 52 94, 36 104, 16 104 Z" fill="#F4F4F6"/>
+                        <path d="M 60 40 C 60 20, 76 10, 96 10 L 96 47 L 106 47 L 106 67 L 96 67 L 96 74 C 96 94, 80 104, 60 104 Z" fill="#F4F4F6"/>
+                        <rect x="48" y="47" width="16" height="20" fill="#F4F4F6"/>
+                        <path d="M 104 42 C 104 22, 120 10, 142 10 L 172 10 C 194 10, 208 24, 208 44 L 140 44 L 140 72 L 174 72 L 174 63 L 156 63 L 156 49 L 208 49 L 208 104 L 142 104 C 120 104, 104 90, 104 68 Z" fill="#F4F4F6"/>
+                        <text x="112" y="136" text-anchor="middle" fill="#C6A87D" font-family="'Archivo Black', sans-serif" font-weight="900" font-size="27" letter-spacing="3.2">TRADES</text>
+                    </svg>
+                    <div>
+                        <div class="text-sm font-semibold text-white">HG Trades</div>
+                        <div class="text-xs text-[#8E929B]">Henry Gensheimer · XAU/USD Gold Trading &amp; HG App</div>
+                    </div>
+                </div>
+
+                <!-- Links zu Instagram, Telegram, Impressum & Datenschutz -->
+                <div class="flex flex-wrap items-center gap-5 text-xs text-[#8E929B]">
+                    <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram (@hg.trades)</a>
+                    <button onclick="openModal('telegram')" class="hover:text-white transition">Telegram</button>
+                    <button onclick="openModal('impressum')" class="hover:text-white transition">Impressum</button>
+                    <button onclick="openModal('datenschutz')" class="hover:text-white transition">Datenschutz</button>
+                </div>
+            </div>
+
+            <!-- Vollständiger Risikohinweis (XAU/USD / CFDs / Prop-Trading / KI-App) -->
+            <div class="pt-8 space-y-3 text-xs text-[#8E929B] leading-relaxed">
+                <p>
+                    <strong class="text-slate-300 font-medium">Risikohinweis &amp; Haftungsausschluss (XAU/USD, CFDs, Prop-Trading &amp; KI-Tools):</strong> Der Handel mit Differenzkontrakten (CFDs), Devisen, Rohstoffen wie Gold (XAU/USD), Kryptowährungen sowie die Teilnahme an Prop-Trading-Programmen (z. B. Pinnex Capital) sind mit erheblichen Verlustrisiken verbunden und nicht für jeden Anleger geeignet. Durch die Hebelwirkung können Verluste das eingesetzte Kapital schnell übersteigen. Alle Inhalte auf dieser Website, in den Videokursen (Starter, Elite, Master Class), im 1:1 Mentoring, in der HG Trades App (inklusive Backtesting und Wall-Street KI-Analyse), in der Discord-Community sowie in der kostenlosen Telegram-Gruppe dienen ausschließlich Bildungs-, Informations- und Dokumentationszwecken. Sie stellen weder eine Anlageberatung noch eine Empfehlung zum Kauf oder Verkauf von Finanzinstrumenten dar. Vergangene oder simulierte Backtesting-Ergebnisse sind kein verlässlicher Indikator für zukünftige Resultate.
+                </p>
+                <div class="pt-2 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-slate-600">
+                    <span>© 2026 HG Trades · Henry Gensheimer · Edenkoben, Rheinland-Pfalz</span>
+                    <span class="font-mono">XAU/USD · VT Markets · Pinnex Capital · HG App</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MINIMALISTISCHES MODAL ==================== -->
+    <div id="editorial-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-surface border border-hairlineStrong rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-canvas border border-hairline hover:border-hairlineStrong text-[#8E929B] hover:text-white flex items-center justify-center transition" aria-label="Schließen">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div id="editorial-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Mobile Navigation
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // 2. Fallback für Gründer-Porträt
+        function handleImageFallback(img) {
+            img.onerror = null;
+            img.src = 'https://placehold.co/800x920/0D0F12/C6A87D?text=Henry+Gensheimer+%C2%B7+HG+Trades';
+        }
+
+        // 3. 24-Stunden Testzugang Timer & Aktivierung (mit localStorage)
+        const TRIAL_STORAGE_KEY = 'hg_trades_app_trial_end_v1';
+        let trialInterval = null;
+
+        function activate24hTrial() {
+            const now = Date.now();
+            const existingEnd = parseInt(localStorage.getItem(TRIAL_STORAGE_KEY) || '0', 10);
+
+            if (!existingEnd || existingEnd <= now) {
+                const twentyFourHoursMs = 24 * 60 * 60 * 1000;
+                localStorage.setItem(TRIAL_STORAGE_KEY, String(now + twentyFourHoursMs));
+            }
+            updateTrialUI();
+            const appSection = document.getElementById('hg-app');
+            if (appSection) {
+                appSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function updateTrialUI() {
+            const endTs = parseInt(localStorage.getItem(TRIAL_STORAGE_KEY) || '0', 10);
+            const now = Date.now();
+
+            const badge = document.getElementById('trial-badge');
+            const subtext = document.getElementById('trial-subtext');
+            const timerBox = document.getElementById('trial-timer-box');
+            const countdownEl = document.getElementById('trial-countdown');
+            const btn = document.getElementById('activate-trial-btn');
+            const dot = document.getElementById('trial-status-dot');
+
+            if (endTs > now) {
+                const remainingMs = endTs - now;
+                const totalSec = Math.floor(remainingMs / 1000);
+                const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const secs = String(totalSec % 60).padStart(2, '0');
+
+                if (countdownEl) countdownEl.textContent = `${hrs}:${mins}:${secs}`;
+                if (timerBox) timerBox.classList.remove('hidden');
+                if (badge) {
+                    badge.textContent = '24h Testzugang aktiv · Alle 4 Pro-Module freigeschaltet';
+                    badge.className = 'px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-[10px] font-mono text-emerald-300';
+                }
+                if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                if (subtext) subtext.textContent = 'Alle 4 Module (Finanznews, 500+ Backtester, Journal & Wall Street KI) sind jetzt 24 Stunden lang freigeschaltet.';
+                if (btn) {
+                    btn.textContent = 'App-Launch vormerken (10 €/Mo.)';
+                    btn.onclick = () => openModal('waitlist', 'HG Trades App (10 €/Monat)');
+                }
+            }
+        }
+
+        // 4. Tab-Steuerung im HG Trades App Live-Terminal
+        function switchAppTab(tabKey) {
+            const tabs = ['news', 'backtest', 'journal', 'ai'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`app-tab-${t}`);
+                const panel = document.getElementById(`app-panel-${t}`);
+                if (!btn || !panel) return;
+
+                if (t === tabKey) {
+                    btn.className = 'px-4 py-2.5 rounded-t-xl text-xs font-semibold border-b-2 border-gold text-white bg-canvas/60 whitespace-nowrap transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-4 py-2.5 rounded-t-xl text-xs font-medium border-b-2 border-transparent text-[#8E929B] hover:text-white whitespace-nowrap transition';
+                    panel.classList.add('hidden');
+                }
+            });
+
+            const terminal = document.getElementById('activate-trial-btn');
+            if (terminal) {
+                terminal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        // 5. TAB 1: Live-Finanznews Daten & Filter
+        const liveNewsItems = [
+            {
+                cat: 'cb',
+                time: 'Vor 12 Min.',
+                currency: 'USD',
+                impact: 'HIGH IMPACT',
+                title: 'US-Notenbank (FED) Zinsausblick: Markt preist vorsichtige Lockerung im kommenden Quartal ein',
+                forecast: '4.50%',
+                actual: '4.50%',
+                goldEffect: 'Bullish Impuls für XAU/USD über $2,665 Liquiditätszone erwartet.'
+            },
+            {
+                cat: 'gold',
+                time: 'Vor 38 Min.',
+                currency: 'XAU',
+                impact: 'HIGH IMPACT',
+                title: 'US-Verbraucherpreisindex (CPI Kernrate) leicht unter Konsensschätzung veröffentlicht',
+                forecast: '3.3%',
+                actual: '3.1%',
+                goldEffect: 'Sinkende US-Realrenditen stützen Gold-Long-Setups in der NY-Session.'
+            },
+            {
+                cat: 'crypto',
+                time: 'Vor 1 Std.',
+                currency: 'BTC',
+                impact: 'MEDIUM',
+                title: 'Institutionelle Spot-ETF Zuflüsse bei Bitcoin und Ethereum steigen vor US-Börsenstart',
+                forecast: '+$210M',
+                actual: '+$340M',
+                goldEffect: 'Erhöhte Risiko-Liquidität im gesamten US-Session-Overlap.'
+            },
+            {
+                cat: 'gold',
+                time: 'Vor 2 Std.',
+                currency: 'USD',
+                impact: 'HIGH IMPACT',
+                title: 'US-Erstanträge auf Arbeitslosenhilfe (Initial Jobless Claims) über Erwartungen',
+                forecast: '218K',
+                actual: '231K',
+                goldEffect: 'Kurzfristige USD-Schwäche begünstigt XAU/USD Ausbruch über Asien-High.'
+            },
+            {
+                cat: 'cb',
+                time: 'Vor 3 Std.',
+                currency: 'EUR',
+                impact: 'MEDIUM',
+                title: 'EZB-Ratsmitglieder betonen datenabhängigen Kurs bei kommenden Zinsentscheidungen',
+                forecast: 'Neutral',
+                actual: 'Vorsichtig',
+                goldEffect: 'Geringer direkter Einfluss auf Gold; Fokus bleibt auf US-Daten.'
+            }
+        ];
+
+        function renderNewsFeed(filter = 'all') {
+            const container = document.getElementById('news-feed-list');
+            if (!container) return;
+
+            const filtered = filter === 'all' ? liveNewsItems : liveNewsItems.filter(item => item.cat === filter);
+
+            container.innerHTML = filtered.map(item => `
+                <div class="p-4 rounded-xl bg-canvas border border-hairline hover:border-hairlineStrong transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <div class="flex items-center gap-2 font-mono text-[10px]">
+                            <span class="px-2 py-0.5 rounded bg-surface border border-hairline text-white font-semibold">${item.currency}</span>
+                            <span class="px-2 py-0.5 rounded ${item.impact === 'HIGH IMPACT' ? 'bg-gold/15 border border-gold/40 text-goldSoft' : 'bg-surface border border-hairline text-[#8E929B]'}">${item.impact}</span>
+                            <span class="text-[#8E929B]">${item.time}</span>
+                        </div>
+                        <div class="flex items-center gap-3 font-mono text-[11px]">
+                            <span class="text-[#8E929B]">Prognose: <strong class="text-slate-300">${item.forecast}</strong></span>
+                            <span class="text-[#8E929B]">Aktuell: <strong class="text-goldSoft">${item.actual}</strong></span>
+                        </div>
+                    </div>
+                    <h4 class="text-xs sm:text-sm font-semibold text-white mb-1.5">${item.title}</h4>
+                    <div class="text-[11px] font-mono text-emerald-400/90">
+                        KI-Markt-Einordnung: ${item.goldEffect}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterNews(cat, btn) {
+            document.querySelectorAll('.news-filter-btn').forEach(b => {
+                b.className = 'news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white';
+            });
+            if (btn) {
+                btn.className = 'news-filter-btn px-3 py-1.5 rounded-lg text-[11px] font-mono bg-gold text-canvas font-semibold';
+            }
+            renderNewsFeed(cat);
+        }
+
+        // 6. TAB 2: 500+ Märkte Backtesting-Engine & SVG Equity-Kurve
+        let currentBtPeriod = '3M';
+
+        function setBtPeriod(period, btn) {
+            currentBtPeriod = period;
+            document.querySelectorAll('.bt-period-btn').forEach(b => {
+                b.className = 'bt-period-btn py-2 rounded-lg text-xs font-mono bg-surface border border-hairline text-[#8E929B] hover:text-white';
+            });
+            if (btn) {
+                btn.className = 'bt-period-btn py-2 rounded-lg text-xs font-mono bg-gold text-canvas font-semibold';
+            }
+            runBacktestSim();
+        }
+
+        function runBacktestSim() {
+            const market = document.getElementById('bt-market')?.value || 'XAUUSD';
+            const strategy = document.getElementById('bt-strategy')?.value || 'hg_liquidity';
+            const risk = parseFloat(document.getElementById('bt-risk')?.value || '1.0');
+
+            const riskLabel = document.getElementById('bt-risk-label');
+            if (riskLabel) riskLabel.textContent = risk.toFixed(2).replace('.00', '.0') + '%';
+
+            const marketProfiles = {
+                XAUUSD: { baseWin: 65.4, basePF: 2.48, baseDD: 2.8, tradesPerMonth: 18, avgR: 2.35 },
+                BTCUSD: { baseWin: 61.2, basePF: 2.15, baseDD: 3.9, tradesPerMonth: 15, avgR: 2.20 },
+                NAS100: { baseWin: 63.0, basePF: 2.26, baseDD: 3.4, tradesPerMonth: 16, avgR: 2.10 },
+                EURUSD: { baseWin: 62.5, basePF: 2.08, baseDD: 2.5, tradesPerMonth: 14, avgR: 1.95 },
+                ETHUSD: { baseWin: 59.8, basePF: 2.02, baseDD: 4.2, tradesPerMonth: 15, avgR: 2.15 }
+            };
+
+            const stratMult = {
+                hg_liquidity: { winAdj: 1.8, rAdj: 0.25 },
+                ny_breakout: { winAdj: 0.0, rAdj: 0.05 },
+                htf_orderblock: { winAdj: 1.1, rAdj: 0.15 }
+            };
+
+            const periodMonths = { '1M': 1, '3M': 3, '6M': 6, '1J': 12 }[currentBtPeriod] || 3;
+            const prof = marketProfiles[market] || marketProfiles.XAUUSD;
+            const sAdj = stratMult[strategy] || stratMult.hg_liquidity;
+
+            const winrate = Math.min(74.0, prof.baseWin + sAdj.winAdj);
+            const totalTrades = prof.tradesPerMonth * periodMonths;
+            const wins = Math.round(totalTrades * (winrate / 100));
+            const losses = totalTrades - wins;
+            const netR = (wins * (prof.avgR + sAdj.rAdj)) - (losses * 1.0);
+            const totalReturnPct = (netR * risk * 0.42);
+            const maxDDPct = (prof.baseDD * risk);
+            const pf = (prof.basePF + (sAdj.rAdj * 0.4)).toFixed(2);
+
+            document.getElementById('bt-res-return').textContent = (totalReturnPct >= 0 ? '+' : '') + totalReturnPct.toFixed(1) + '%';
+            document.getElementById('bt-res-winrate').textContent = winrate.toFixed(1) + '%';
+            document.getElementById('bt-res-pf').textContent = pf;
+            document.getElementById('bt-res-dd').textContent = '-' + maxDDPct.toFixed(1) + '%';
+            document.getElementById('bt-chart-title').textContent = `Equity-Kurve · ${market} (${currentBtPeriod} · ${totalTrades} Trades)`;
+
+            // Deterministische, realistische Equity-Kurve zeichnen
+            const svg = document.getElementById('bt-equity-svg');
+            if (!svg) return;
+
+            const steps = 28;
+            const points = [];
+            let currentVal = 100;
+            const endVal = 100 + Math.max(4, totalReturnPct);
+
+            for (let i = 0; i <= steps; i++) {
+                const progress = i / steps;
+                const trend = 100 + (endVal - 100) * progress;
+                const wave = Math.sin(i * 1.15 + market.length) * (1.8 * risk) - (i % 5 === 3 ? 1.2 * risk : 0);
+                currentVal = i === 0 ? 100 : (i === steps ? endVal : Math.max(96, trend + wave));
+                points.push(currentVal);
+            }
+
+            const minV = Math.min(...points) - 1;
+            const maxV = Math.max(...points) + 1;
+            const coords = points.map((v, idx) => {
+                const x = (idx / steps) * 500;
+                const y = 132 - ((v - minV) / (maxV - minV)) * 120;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            });
+
+            const areaCoords = `0,140 ${coords.join(' ')} 500,140`;
+
+            svg.innerHTML = `
+                <defs>
+                    <linearGradient id="btEquityFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#C6A87D" stop-opacity="0.32"/>
+                        <stop offset="100%" stop-color="#C6A87D" stop-opacity="0.0"/>
+                    </linearGradient>
+                </defs>
+                <line x1="0" y1="35" x2="500" y2="35" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="70" x2="500" y2="70" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <line x1="0" y1="105" x2="500" y2="105" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 4"/>
+                <polygon points="${areaCoords}" fill="url(#btEquityFill)"/>
+                <polyline points="${coords.join(' ')}" fill="none" stroke="#C6A87D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            `;
+        }
+
+        // 7. TAB 3: Interaktives Trading-Journal System
+        const journalEntries = [
+            { date: '10.12.2026', asset: 'XAU/USD', dir: 'LONG', setup: 'Liquidity Sweep', r: 3.4 },
+            { date: '09.12.2026', asset: 'XAU/USD', dir: 'SHORT', setup: 'NY Overlap OB', r: 2.9 },
+            { date: '08.12.2026', asset: 'XAU/USD', dir: 'LONG', setup: 'Liquidity Sweep', r: -1.0 },
+            { date: '05.12.2026', asset: 'XAU/USD', dir: 'LONG', setup: 'Liquidity Sweep', r: 4.5 }
+        ];
+
+        function renderJournal() {
+            const tbody = document.getElementById('jn-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = journalEntries.map(entry => {
+                const isWin = entry.r >= 0;
+                return `
+                    <tr class="hover:bg-surface/60 transition">
+                        <td class="py-3 px-4 text-[#8E929B]">${entry.date}</td>
+                        <td class="py-3 px-4 text-white font-semibold">${entry.asset}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-0.5 rounded text-[10px] ${entry.dir === 'LONG' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">${entry.dir}</span>
+                        </td>
+                        <td class="py-3 px-4 text-slate-300 font-sans">${entry.setup}</td>
+                        <td class="py-3 px-4 text-right font-semibold ${isWin ? 'text-emerald-400' : 'text-rose-400'}">
+                            ${isWin ? '+' : ''}${entry.r.toFixed(1)} R
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const totalR = journalEntries.reduce((sum, e) => sum + e.r, 0);
+            const wins = journalEntries.filter(e => e.r > 0).length;
+            const winrate = journalEntries.length ? (wins / journalEntries.length) * 100 : 0;
+
+            const setupScores = {};
+            journalEntries.forEach(e => {
+                setupScores[e.setup] = (setupScores[e.setup] || 0) + e.r;
+            });
+            const bestSetup = Object.entries(setupScores).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Liquidity Sweep';
+
+            document.getElementById('jn-total-r').textContent = (totalR >= 0 ? '+' : '') + totalR.toFixed(1) + ' R';
+            document.getElementById('jn-total-r').className = `block text-lg font-bold font-mono mt-0.5 ${totalR >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('jn-winrate').textContent = winrate.toFixed(1) + '%';
+            document.getElementById('jn-count').textContent = String(journalEntries.length);
+            document.getElementById('jn-best-setup').textContent = bestSetup;
+        }
+
+        function addJournalTrade(e) {
+            e.preventDefault();
+            const asset = document.getElementById('jn-asset').value;
+            const dir = document.getElementById('jn-dir').value;
+            const setup = document.getElementById('jn-setup').value;
+            const rVal = parseFloat(document.getElementById('jn-r').value);
+            if (isNaN(rVal)) return;
+
+            const today = new Intl.DateTimeFormat('de-DE', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            }).format(new Date());
+
+            journalEntries.unshift({ date: today, asset, dir, setup, r: rVal });
+            renderJournal();
+        }
+
+        // 8. TAB 4: Wall Street KI-Setup-Tool (15 NY Finanzgruppen + Marktverständnis)
+        const wallStreetGroups = [
+            '01 · NY Bullion Desks',
+            '02 · Global Macro Hedge Funds',
+            '03 · Prime Brokerage Flow',
+            '04 · Options Gamma Dealers',
+            '05 · Institutional Orderflow',
+            '06 · COMEX Futures Positioning',
+            '07 · Sovereign Reserve Desks',
+            '08 · NY Session Liquidity Pools',
+            '09 · Real-Yield & TIPS Desk',
+            '10 · Quantitative Trend Models',
+            '11 · DXY Correlation Desk',
+            '12 · Interbank Dark-Pool Flow',
+            '13 · Volatility Arbitrage NY',
+            '14 · ETF Physical Gold Inflows',
+            '15 · Algorithmic Execution Desks'
+        ];
+
+        const aiScenarios = {
+            'XAU/USD': {
+                bias: 'BULLISH KONSENS (12 / 15 NY GRUPPEN)',
+                confidence: '82 %',
+                entry: '$2,664.50 – $2,667.00',
+                sl: '$2,658.00 (-65 Pips)',
+                tp: '$2,684.50 (+185 Pips · 1:2.85 RRR)',
+                logic: 'Sell-Side Liquidität unter dem London-Tief wurde abgeholt, während 12 von 15 Wall-Street-Gruppen (insbesondere NY Bullion Desks, Real-Yield Desk & COMEX Positioning) Netto-Akkumulation zeigen. M15 Strukturbruch nach oben bestätigt das Long-Szenario.'
+            },
+            'BTC/USD': {
+                bias: 'BULLISH KONSENS (11 / 15 NY GRUPPEN)',
+                confidence: '78 %',
+                entry: '$96,450 – $96,800',
+                sl: '$95,600',
+                tp: '$99,200 (1:2.90 RRR)',
+                logic: 'Institutionelle Spot-Zuflüsse und positives Options-Gamma im NY-Overlap stützen den Aufwärtstrend nach sauberem Retest der H1-Orderblock-Zone.'
+            },
+            'NAS100': {
+                bias: 'BEARISH RETRACEMENT (10 / 15 NY GRUPPEN)',
+                confidence: '74 %',
+                entry: '21,480 – 21,510',
+                sl: '21,575',
+                tp: '21,260 (1:2.75 RRR)',
+                logic: 'Buy-Side Liquidität über dem Vortageshoch wurde abgefischt; Prime Brokerage Flow und Quantitative Desk signalisieren kurzfristige Gewinnmitnahmen in Richtung NY-Fair-Value-Gap.'
+            }
+        };
+
+        function runWallStreetAI() {
+            const market = document.getElementById('ai-market')?.value || 'XAU/USD';
+            const tf = document.getElementById('ai-tf')?.value || 'H1';
+            const container = document.getElementById('ai-output-container');
+            const btn = document.getElementById('ai-run-btn');
+            if (!container) return;
+
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Analysiere 15 NY Finanzgruppen...';
+            }
+
+            container.innerHTML = `
+                <div class="p-6 rounded-xl bg-canvas border border-gold/30 text-center space-y-2">
+                    <div class="text-xs font-mono text-goldSoft animate-pulse">Scanne 15 Wall-Street-Finanzgruppen &amp; Marktstruktur (${market} · ${tf})...</div>
+                    <div class="text-[11px] text-[#8E929B]">Abgleich von Liquiditätszonen, Orderflow &amp; Session-Kontext</div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const data = aiScenarios[market] || aiScenarios['XAU/USD'];
+                const bullishCount = market === 'NAS100' ? 5 : (market === 'BTC/USD' ? 11 : 12);
+
+                container.innerHTML = `
+                    <div class="p-5 rounded-xl bg-canvas border border-gold/40 space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-hairline">
+                            <div>
+                                <span class="text-[10px] font-mono text-gold uppercase tracking-wider">Wall Street KI-Auswertung · ${market} (${tf})</span>
+                                <h4 class="text-base sm:text-lg font-bold text-white mt-0.5">${data.bias}</h4>
+                            </div>
+                            <span class="px-3 py-1 rounded-lg bg-gold/15 border border-gold/40 text-xs font-mono text-goldSoft self-start sm:self-center">
+                                Konsens-Score: ${data.confidence}
+                            </span>
+                        </div>
+
+                        <!-- Entry, SL, TP Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+                            <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                                <span class="block text-[10px] text-[#8E929B]">KI Entry-Zone</span>
+                                <span class="block text-white font-semibold mt-1">${data.entry}</span>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                                <span class="block text-[10px] text-[#8E929B]">Invalidierung (SL)</span>
+                                <span class="block text-rose-400 font-semibold mt-1">${data.sl}</span>
+                            </div>
+                            <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                                <span class="block text-[10px] text-[#8E929B]">Zielbereich (TP)</span>
+                                <span class="block text-emerald-400 font-semibold mt-1">${data.tp}</span>
+                            </div>
+                        </div>
+
+                        <!-- Marktverständnis-Erklärung -->
+                        <div class="p-3.5 rounded-lg bg-surface border border-hairline">
+                            <span class="block text-[10px] font-mono text-gold mb-1">Marktverständnis &amp; Struktur-Logik</span>
+                            <p class="text-xs text-slate-300 leading-relaxed">${data.logic}</p>
+                        </div>
+
+                        <!-- Die 15 Wall Street Finanzgruppen im Überblick -->
+                        <div>
+                            <span class="block text-[10px] font-mono text-[#8E929B] mb-2.5">Ausgewertete Wall-Street-Finanzgruppen (New York · 15/15 aktiv):</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] font-mono">
+                                ${wallStreetGroups.map((grp, i) => {
+                                    const isBull = i < bullishCount;
+                                    return `
+                                        <div class="px-2.5 py-1.5 rounded bg-surface border border-hairline flex items-center justify-between gap-2">
+                                            <span class="text-slate-300 truncate">${grp}</span>
+                                            <span class="${isBull ? 'text-emerald-400' : 'text-rose-400'} shrink-0">${isBull ? 'LONG' : 'SHORT'}</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'KI-Analyse & Wall-Street-Konsens starten';
+                }
+            }, 450);
+        }
+
+        // 9. HG Trades Switch (Strategie & Fokus vs. Live-Trading & Ablauf)
+        function setHgSwitch(mode) {
+            const btnStrategy = document.getElementById('switch-btn-strategy');
+            const btnLive = document.getElementById('switch-btn-live');
+            const panelStrategy = document.getElementById('switch-panel-strategy');
+            const panelLive = document.getElementById('switch-panel-live');
+
+            if (mode === 'strategy') {
+                btnStrategy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition bg-gold text-canvas';
+                btnLive.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-medium transition text-[#8E929B] hover:text-white';
+                panelStrategy.classList.remove('hidden');
+                panelLive.classList.add('hidden');
+            } else {
+                btnLive.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-semibold transition bg-gold text-canvas';
+                btnStrategy.className = 'flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-medium transition text-[#8E929B] hover:text-white';
+                panelLive.classList.remove('hidden');
+                panelStrategy.classList.add('hidden');
+            }
+        }
+
+        // 10. Live-Anzeige der aktuellen Gold-Handelssession (Berliner Zeit)
+        function updateBerlinSession() {
+            const now = new Date();
+            const berlinTimeStr = new Intl.DateTimeFormat('de-DE', {
+                timeZone: 'Europe/Berlin',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(now);
+
+            const berlinHour = parseInt(new Intl.DateTimeFormat('de-DE', {
+                timeZone: 'Europe/Berlin',
+                hour: '2-digit',
+                hour12: false
+            }).format(now), 10);
+
+            const dayOfWeek = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Europe/Berlin',
+                weekday: 'short'
+            }).format(now);
+
+            const clockEl = document.getElementById('berlin-clock');
+            const nameEl = document.getElementById('session-name');
+            const descEl = document.getElementById('session-desc');
+            const dotEl = document.getElementById('session-dot');
+
+            if (clockEl) clockEl.textContent = berlinTimeStr + ' CET';
+
+            if (dayOfWeek === 'Sat' || (dayOfWeek === 'Sun' && berlinHour < 23)) {
+                nameEl.textContent = 'Wochenende · Markt geschlossen';
+                descEl.textContent = 'Chart-Vorbereitung & Wochen-Review auf XAU/USD.';
+                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0';
+                return;
+            }
+
+            if (berlinHour >= 14 && berlinHour < 18) {
+                nameEl.textContent = 'New York Overlap · Höchste XAU/USD Volatilität';
+                descEl.textContent = 'Haupt-Handelsfenster für Gold-Setups & US-News.';
+                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0';
+            } else if (berlinHour >= 9 && berlinHour < 14) {
+                nameEl.textContent = 'London Session · Aktive Gold-Struktur';
+                descEl.textContent = 'Frühe Liquiditäts-Sweeps & Trend-Aufbau auf XAU/USD.';
+                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-gold animate-pulse shrink-0';
+            } else if (berlinHour >= 18 && berlinHour < 22) {
+                nameEl.textContent = 'US-Marktphase · Späte Session';
+                descEl.textContent = 'Trade-Management & Abschluss laufender Positionen.';
+                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+            } else {
+                nameEl.textContent = 'Asien-Konsolidierung · Range-Aufbau';
+                descEl.textContent = 'Markierung von Asien-High & Asien-Low für London.';
+                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-slate-400 shrink-0';
+            }
+        }
+
+        // 11. XAU/USD Positionsgrößen- & Lot-Rechner
+        function setCalcCapital(val) {
+            document.getElementById('lot-capital').value = val;
+            calculateLots();
+        }
+
+        function setCalcSL(val) {
+            document.getElementById('lot-sl').value = val;
+            calculateLots();
+        }
+
+        function calculateLots() {
+            const capital = parseFloat(document.getElementById('lot-capital').value) || 0;
+            const slPips = parseFloat(document.getElementById('lot-sl').value) || 0;
+            const riskPct = parseFloat(document.getElementById('lot-risk').value) || 1.0;
+
+            document.getElementById('lot-risk-display').textContent = riskPct.toFixed(2).replace('.00', '.0') + '%';
+
+            const riskUsd = capital * (riskPct / 100);
+            const rawLots = slPips > 0 ? riskUsd / (slPips * 10) : 0;
+            const finalLots = rawLots > 0 ? Math.max(0.01, rawLots) : 0;
+
+            document.getElementById('res-lots').textContent = finalLots.toFixed(2) + ' Lots';
+            document.getElementById('res-risk-usd').textContent = '$' + riskUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // 12. FAQ Akkordeon
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.faq-icon');
+            const isHidden = content.classList.contains('hidden');
+
+            document.querySelectorAll('#faq-container .faq-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('#faq-container .faq-icon').forEach(el => el.textContent = '+');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.textContent = '−';
+            }
+        }
+
+        // 13. Kurs-Details & Modals
+        const courseCatalog = {
+            starter: {
+                badge: '01 | Starter Kurs · Inklusive Discord-Zugang',
+                title: 'Starter Kurs — Grundlagen & Basics',
+                summary: 'Was ist Trading überhaupt? Alle Grundlagen von Null auf erklärt – ideal für Einsteiger ohne Vorerfahrung.',
+                modules: [
+                    'Modul 1: Was ist Trading überhaupt & wie funktioniert Gold (XAU/USD)?',
+                    'Modul 2: Marktmechanik, Kerzencharts, Zeitrahmen & Struktur-Basics',
+                    'Modul 3: Broker-Einrichtung (VT Markets), Ordertypen & Lot-Größen',
+                    'Modul 4: Risikomanagement-Grundlagen für sauberen Kapitalerhalt',
+                    'Inklusive: Direkter Zugang zur HG Trades Discord-Community'
+                ],
+                cta: 'Für Starter Kurs vormerken',
+                selectValue: '01 | Starter Kurs'
+            },
+            elite: {
+                badge: '02 | Elite Kurs · Inklusive Discord-Zugang',
+                title: 'Elite Kurs — Fortgeschrittenes XAU/USD Setup',
+                summary: 'Die komplette eigene Gold-Strategie (XAU/USD) im Detail – inklusive Funded-Vorbereitung für Pinnex Capital.',
+                modules: [
+                    'Modul 1: Multi-Timeframe Marktstruktur & Liquiditätszonen auf Gold',
+                    'Modul 2: Session-Timing (London & New York Overlap)',
+                    'Modul 3: Exakte Einstiegsmodelle, Bestätigungen & Stop-Loss-Logik',
+                    'Modul 4: Funded-Vorbereitung für Pinnex Capital & Psychologie',
+                    'Inklusive: Direkter Zugang zur HG Trades Discord-Community'
+                ],
+                cta: 'Für Elite Kurs vormerken',
+                selectValue: '02 | Elite Kurs'
+            },
+            masterclass: {
+                badge: '03 | Master Class · Bald verfügbar · VIP + App gratis',
+                title: 'Master Class — Strategie-Meisterschaft & Live-Execution',
+                summary: 'Das höchste Level für maximale Skalierung, Live-Execution auf Gold und dauerhaft kostenlosen Zugriff auf die HG Trades App (10 €/Monat Wert).',
+                modules: [
+                    'Vertiefung 1: Institutionelle Orderflow- & Liquiditäts-Meisterschaft',
+                    'Vertiefung 2: Live-Execution & ungeschnittene Session-Walkthroughs',
+                    'Vertiefung 3: Pinnex Capital Challenge- & Funded-Account-Playbook',
+                    'VIP-Bonus 1: Exklusiver VIP-Bereich in der Discord-Community',
+                    'VIP-Bonus 2: HG Trades App (10 €/Monat) dauerhaft KOSTENLOS inklusive'
+                ],
+                cta: 'Auf die Master Class Warteliste setzen',
+                selectValue: '03 | Master Class'
+            },
+            mentoring: {
+                badge: '04 | 1:1 Mentoring · Inklusive VIP-Discord & App gratis',
+                title: '1:1 Mentoring — Persönliche Begleitung mit Henry',
+                summary: 'Individuelle 1-zu-1-Zusammenarbeit für direktes Feedback, Live-Analyse und dauerhaft kostenlosen Zugriff auf die HG Trades App (10 €/Monat Wert).',
+                modules: [
+                    'Persönliche 1:1 Calls & gemeinsame Live-Chart-Analysen auf Gold',
+                    'Individuelles Feedback zu deinen eigenen Trades & Journal-Reviews',
+                    'Persönlicher Fahrplan für Eigenkapital oder Pinnex Capital',
+                    'Inklusive Starter- & Elite-Inhalten sowie VIP-Discord-Zugang',
+                    'Bonus: HG Trades App (10 €/Monat) dauerhaft KOSTENLOS inklusive'
+                ],
+                cta: 'Für 1:1 Mentoring anfragen',
+                selectValue: '04 | 1:1 Mentoring'
+            }
+        };
+
+        function openCourseModal(key) {
+            const c = courseCatalog[key];
+            if (!c) return;
+            const body = document.getElementById('editorial-modal-body');
+            body.innerHTML = `
+                <span class="inline-block text-xs font-mono text-gold mb-2">${c.badge}</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">${c.title}</h3>
+                <p class="text-sm text-[#8E929B] leading-relaxed mb-5">${c.summary}</p>
+                <ul class="space-y-2.5 text-sm text-slate-300 border-t border-b border-hairline py-4 mb-6">
+                    ${c.modules.map(m => `<li class="flex items-start gap-2.5"><span class="text-gold">·</span><span>${m}</span></li>`).join('')}
+                </ul>
+                <button onclick="openModal('waitlist', '${c.selectValue}')" class="w-full btn-gold py-3 rounded-xl text-xs font-semibold">
+                    ${c.cta}
+                </button>
+            `;
+            showModal();
+        }
+
+        function openModal(type, preselect = '02 | Elite Kurs') {
+            const body = document.getElementById('editorial-modal-body');
+
+            if (type === 'telegram') {
+                body.innerHTML = `
+                    <span class="inline-block text-xs font-mono text-gold mb-2">Kostenlose Telegram-Gruppe</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Meine Gold-Trades 1:1 verfolgen</h3>
+                    <p class="text-sm text-[#8E929B] leading-relaxed mb-5">
+                        Trage dich kurz ein, um direkt Zugang zur kostenlosen HG Trades Telegram-Community &amp; Signalgruppe zu erhalten.
+                    </p>
+                    <form onsubmit="handleFormDone(event, 'Telegram-Gruppe')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-mono text-[#8E929B] mb-1.5">Vorname</label>
+                            <input type="text" required placeholder="Dein Vorname" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-[#8E929B] mb-1.5">Telegram-Username oder E-Mail</label>
+                            <input type="text" required placeholder="@username oder mail@beispiel.de" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none text-sm text-white">
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-3 rounded-xl text-xs font-semibold">
+                            Zugang anfordern
+                        </button>
+                    </form>
+                `;
+            } else if (type === 'waitlist') {
+                body.innerHTML = `
+                    <span class="inline-block text-xs font-mono text-gold mb-2">HG Trades Ausbildung &amp; App</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Unverbindlich vormerken</h3>
+                    <p class="text-sm text-[#8E929B] leading-relaxed mb-5">
+                        Sichere dir unverbindlich alle Infos zum Start – inklusive Hinweis auf den <strong class="text-slate-200 font-medium">Discord-Zugang</strong> bzw. die kostenlose <strong class="text-goldSoft font-medium">HG Trades App</strong> in der Master Class &amp; im 1:1 Mentoring.
+                    </p>
+                    <form onsubmit="handleFormDone(event, document.getElementById('modal-select').value)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-mono text-[#8E929B] mb-1.5">Programm oder App wählen</label>
+                            <select id="modal-select" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none text-sm text-white">
+                                <option value="HG Trades App (10 €/Monat)" ${preselect.includes('App') ? 'selected' : ''}>HG Trades App (Launch · 10 €/Monat)</option>
+                                <option value="01 | Starter Kurs" ${preselect.includes('Starter') ? 'selected' : ''}>01 | Starter Kurs (Inkl. Discord)</option>
+                                <option value="02 | Elite Kurs" ${preselect.includes('Elite') ? 'selected' : ''}>02 | Elite Kurs (Inkl. Discord)</option>
+                                <option value="03 | Master Class" ${preselect.includes('Master') ? 'selected' : ''}>03 | Master Class (Warteliste · App gratis)</option>
+                                <option value="04 | 1:1 Mentoring" ${preselect.includes('1:1') ? 'selected' : ''}>04 | 1:1 Mentoring (Inkl. Discord &amp; App gratis)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-[#8E929B] mb-1.5">Name</label>
+                            <input type="text" required placeholder="Dein Name" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-[#8E929B] mb-1.5">E-Mail-Adresse</label>
+                            <input type="email" required placeholder="name@beispiel.de" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-hairline focus:border-gold focus:outline-none text-sm text-white">
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-3 rounded-xl text-xs font-semibold">
+                            Auf die Liste setzen
+                        </button>
+                    </form>
+                `;
+            } else if (type === 'broker') {
+                body.innerHTML = `
+                    <span class="inline-block text-xs font-mono text-[#8E929B] mb-2">Broker-Partner</span>
+                    <h3 class="text-xl font-bold text-white mb-2">VT Markets — XAU/USD Execution</h3>
+                    <p class="text-sm text-[#8E929B] leading-relaxed mb-4">
+                        Ich nutze <strong class="text-slate-200 font-medium">VT Markets</strong> für meinen eigenen Gold-Handel wegen der engen Raw-Spreads und der schnellen Orderausführung in der London- und New-York-Session.
+                    </p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-300 border-t border-b border-hairline py-4 mb-5">
+                        <li>· Raw ECN Kontomodell für niedrige Gold-Spreads</li>
+                        <li>· MetaTrader 4, MetaTrader 5 &amp; TradingView Integration</li>
+                        <li>· Schritt-für-Schritt Einrichtung im Starter Kurs erklärt</li>
+                    </ul>
+                    <button onclick="openModal('telegram')" class="w-full btn-gold py-3 rounded-xl text-xs font-semibold">
+                        Setup-Hilfe über Telegram anfragen
+                    </button>
+                `;
+            } else if (type === 'prop') {
+                body.innerHTML = `
+                    <span class="inline-block text-xs font-mono text-gold mb-2">Funded-Anbieter</span>
+                    <h3 class="text-xl font-bold text-white mb-2">Pinnex Capital — Kapital-Skalierung</h3>
+                    <p class="text-sm text-[#8E929B] leading-relaxed mb-4">
+                        Über <strong class="text-slate-200 font-medium">Pinnex Capital</strong> lassen sich größere Handelskonten mit striktem Risikomanagement skalieren, ohne hohes Eigenkapital zu binden.
+                    </p>
+                    <ul class="space-y-2 text-xs font-mono text-slate-300 border-t border-b border-hairline py-4 mb-5">
+                        <li>· Konstantes 0.5 % – 1.0 % Risikomanagement pro Setup</li>
+                        <li>· Regelbasiertes Handeln auf XAU/USD</li>
+                        <li>· Detailliertes Prop-Firm-Playbook in der Master Class</li>
+                    </ul>
+                    <button onclick="openModal('waitlist', '03 | Master Class')" class="w-full btn-gold py-3 rounded-xl text-xs font-semibold">
+                        Auf Master Class Warteliste setzen
+                    </button>
+                `;
+            } else if (type === 'impressum') {
+                body.innerHTML = `
+                    <h3 class="text-lg font-bold text-white mb-3">Impressum</h3>
+                    <div class="space-y-3 text-xs text-[#8E929B] leading-relaxed">
+                        <p>
+                            <strong class="text-slate-200 font-medium">Angaben gemäß § 5 DDG:</strong><br>
+                            HG Trades<br>
+                            Henry Gensheimer<br>
+                            [Straße und Hausnummer einfügen]<br>
+                            67480 Edenkoben, Rheinland-Pfalz<br>
+                            Deutschland
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">Kontakt:</strong><br>
+                            E-Mail: [kontakt@hg-trades.de einfügen]<br>
+                            Instagram: @hg.trades
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
+                            Henry Gensheimer, Anschrift wie oben.
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">Hinweis:</strong><br>
+                            Alle Inhalte dienen ausschließlich Bildungs- und Informationszwecken und stellen keine Anlageberatung dar.
+                        </p>
+                    </div>
+                `;
+            } else if (type === 'datenschutz') {
+                body.innerHTML = `
+                    <h3 class="text-lg font-bold text-white mb-3">Datenschutzerklärung</h3>
+                    <div class="space-y-3 text-xs text-[#8E929B] leading-relaxed">
+                        <p>
+                            <strong class="text-slate-200 font-medium">1. Verantwortlicher:</strong><br>
+                            Verantwortlich für die Datenverarbeitung auf dieser Website ist Henry Gensheimer (HG Trades), 67480 Edenkoben, Rheinland-Pfalz.
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">2. Erhebung &amp; Verwendung von Daten:</strong><br>
+                            Wenn du dich über ein Formular für die kostenlose Telegram-Gruppe, einen Kurs, die HG Trades App oder die Master Class Warteliste einträgst, werden deine angegebenen Kontaktdaten ausschließlich zur Bearbeitung deiner Anfrage verwendet.
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">3. Lokale Speicherung (24h App-Testversion):</strong><br>
+                            Zur Bereitstellung des 24-Stunden-Testzugangs der HG Trades App wird der Zeitstempel lokal im Browser-Speicher (localStorage) hinterlegt und nicht an Dritte übermittelt.
+                        </p>
+                        <p>
+                            <strong class="text-slate-200 font-medium">4. Externe Links (Instagram, Telegram, Discord):</strong><br>
+                            Beim Anklicken externer Links gelten die Datenschutzbestimmungen der jeweiligen Plattformbetreiber.
+                        </p>
+                    </div>
+                `;
+            }
+
+            showModal();
+        }
+
+        function handleFormDone(e, label) {
+            e.preventDefault();
+            const body = document.getElementById('editorial-modal-body');
+            body.innerHTML = `
+                <div class="py-6 text-center space-y-3">
+                    <div class="w-11 h-11 rounded-full bg-canvas border border-gold text-gold flex items-center justify-center mx-auto text-lg">✓</div>
+                    <h3 class="text-xl font-bold text-white">Anfrage gespeichert</h3>
+                    <p class="text-sm text-[#8E929B] leading-relaxed">
+                        Vielen Dank! Deine Eintragung für <strong class="text-slate-200 font-medium">${label}</strong> ist eingegangen.
+                    </p>
+                    <div class="pt-2">
+                        <button onclick="closeModal()" class="btn-minimal px-5 py-2.5 rounded-xl text-xs">Schließen</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showModal() {
+            const m = document.getElementById('editorial-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal() {
+            const m = document.getElementById('editorial-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        document.getElementById('editorial-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'editorial-modal') closeModal();
+        });
+
+        // Initialisierung beim Laden
+        window.addEventListener('load', () => {
+            renderNewsFeed('all');
+            runBacktestSim();
+            renderJournal();
+            runWallStreetAI();
+            calculateLots();
+            updateBerlinSession();
+            updateTrialUI();
+            setInterval(updateBerlinSession, 30000);
+            trialInterval = setInterval(updateTrialUI, 1000);
+        });
+    </script>
+</body>
+</html>
