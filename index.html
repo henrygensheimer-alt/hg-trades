@@ -1,1 +1,387 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HG TRADES — XAU/USD Trading, App & Mentoring</title>
+  <style>
+    :root {
+      --bg: #07080A;
+      --surface: #0E1014;
+      --surface-2: #14171D;
+      --text: #F5F7FA;
+      --muted: #9AA2B1;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #E5B84B;
+      --accent-soft: rgba(229, 184, 75, 0.12);
+      --ok: #2EC486;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 8, 10, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: rgba(255,255,255,0.22); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07080A;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+
+    /* Sections */
+    section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    h3 { font-size: 1.08rem; margin-bottom: 8px; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 64ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .metric-label { color: var(--muted); font-size: 0.85rem; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    ul.clean { list-style: none; display: grid; gap: 8px; margin: 14px 0 18px; }
+    ul.clean li { font-size: 0.9rem; color: var(--muted); }
+    ul.clean li::before { content: "• "; color: var(--accent); font-weight: bold; }
+
+    /* Interactive Switch & App Box */
+    .switch-bar {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .switch-btn {
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .switch-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    .result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(640px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>HG TRADES</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#lebenslauf">Lebenslauf</a>
+        <a href="#switch">HG Switch</a>
+        <a href="#app">HG App</a>
+        <a href="#angebote">Angebote</a>
+        <a href="#tools">Lot-Rechner</a>
+        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openModal('trial')">24h App-Test</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section>
+      <div class="container">
+        <div class="kicker">XAU/USD • Minimalistisch • Disziplin</div>
+        <h1>Strukturierter Gold-Handel ohne Lärm.</h1>
+        <p class="lead">
+          Ich bin Henry Gensheimer (18, aus Rheinland-Pfalz). Seit 2 Jahren profitabel im XAU/USD-Markt – ausgebildet durch Mika (MS Trades). Fokus auf sauberes Risiko, klare Regeln und echte Ausführung.
+        </p>
+        <div class="hero-actions">
+          <a href="#angebote" class="btn btn-primary">Angebote ansehen</a>
+          <a href="#live" class="btn">Live-Gold-Sessions</a>
+          <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">@hg.trades auf Instagram</a>
+        </div>
+        <div class="metrics">
+          <div class="card">
+            <div class="metric-val">XAU/USD</div>
+            <div class="metric-label">Fokus auf Gold im intraday- & session-Kontext</div>
+          </div>
+          <div class="card">
+            <div class="metric-val">2 Jahre</div>
+            <div class="metric-label">Profitable Marktphase & Regeldisziplin</div>
+          </div>
+          <div class="card">
+            <div class="metric-val">10 € / Monat</div>
+            <div class="metric-label">HG Trades App inkl. 24h-Testzugang</div>
+          </div>
+          <div class="card">
+            <div class="metric-val">MS Trades</div>
+            <div class="metric-label">Ausgebildet durch Mika</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lebenslauf & Vertrauens-Manifest -->
+    <section id="lebenslauf">
+      <div class="container">
+        <div class="k
