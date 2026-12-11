@@ -1,256 +1,368 @@
-
-    }
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HG TRADES — XAU/USD Trading, App & Mentoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0E11" />
+  <meta name="apple-mobile-web-app-title" content="HG TRADES" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <title>HG TRADES — XAU/USD Trading, App & Mentoring | Henry Gensheimer</title>
   <style>
     :root {
-      --bg: #07080A;
-      --surface: #0E1014;
-      --surface-2: #14171D;
-      --surface-3: #1A1E26;
-      --text: #F5F7FA;
-      --muted: #9AA2B1;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
+      --bg: #0B0E11;
+      --surface: #131722;
+      --surface-2: #191E2B;
+      --text: #E6E9EF;
+      --muted: #8E97A6;
+      --line: #232936;
+      --line-strong: #343D50;
       --accent: #E5B84B;
-      --accent-soft: rgba(229, 184, 75, 0.13);
-      --ok: #2EC486;
+      --accent-soft: rgba(229, 184, 75, 0.12);
+      --bull: #089981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      line-height: 1.65;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; color: inherit; }
+    button { font: inherit; color: inherit; }
 
-    .container { width: min(1160px, 92vw); margin: 0 auto; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+    }
 
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
+      background: rgba(11, 14, 17, 0.92);
       backdrop-filter: blur(14px);
-      background: rgba(7, 8, 10, 0.86);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
+      padding-top: max(12px, env(safe-area-inset-top));
+      padding-bottom: 12px;
     }
 
-    .nav {
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      min-height: 70px;
-      padding: 8px 0;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      font-size: 0.96rem;
-      white-space: nowrap;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      font-size: 0.92rem;
     }
 
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      background: var(--accent);
-      box-shadow: 0 0 12px rgba(229, 184, 75, 0.65);
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: #000000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.74rem;
+      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 18px;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
 
-    .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+    }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 8px;
+      padding: 12px 18px;
+      border-radius: 9px;
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
+      text-align: center;
     }
 
-    .btn:hover { border-color: rgba(255, 255, 255, 0.3); background: var(--surface-3); }
-    .btn-primary { background: var(--accent); color: #07080A; border-color: var(--accent); }
-    .btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
-    .btn-sm { padding: 8px 13px; font-size: 0.83rem; }
-
-    section { padding: 76px 0; border-bottom: 1px solid var(--line); }
-
-    .kicker {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.13em;
-      color: var(--accent);
-      margin-bottom: 10px;
-      font-weight: 700;
+    .btn-primary {
+      background: var(--accent);
+      color: #0B0E11;
+      border-color: var(--accent);
     }
 
-    h1 { font-size: clamp(2.15rem, 5vw, 3.65rem); line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 18px; }
-    h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.16; letter-spacing: -0.02em; margin-bottom: 12px; }
-    h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
 
-    .lead { color: var(--muted); font-size: 1.04rem; max-width: 68ch; margin-bottom: 26px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
-    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
-    .card-highlight {
-      border-color: rgba(229, 184, 75, 0.35);
-      background: linear-gradient(180deg, rgba(229, 184, 75, 0.05) 0%, var(--surface) 45%);
+    /* Hero */
+    .hero {
+      padding: 44px 0 38px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .metric-val { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
-    .metric-label { color: var(--muted); font-size: 0.86rem; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
-
-    .muted { color: var(--muted); font-size: 0.92rem; }
-    .tag {
+    .pill {
       display: inline-block;
-      font-size: 0.74rem;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-      margin-bottom: 12px;
-      font-weight: 600;
+      border: 1px solid rgba(229, 184, 75, 0.25);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
-    .tag-neutral { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
 
-    .price { font-size: 1.65rem; font-weight: 700; margin: 10px 0 6px; }
-    .price-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    h1 {
+      font-size: clamp(1.85rem, 6.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
 
-    ul.clean { list-style: none; display: grid; gap: 9px; margin: 14px 0 20px; }
-    ul.clean li { font-size: 0.9rem; color: var(--muted); }
-    ul.clean li::before { content: "• "; color: var(--accent); font-weight: bold; }
+    .hero-sub {
+      color: var(--muted);
+      font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+      max-width: 650px;
+      margin-bottom: 24px;
+    }
 
-    .switch-bar {
-      display: inline-flex;
+    .hero-actions {
+      display: flex;
       flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .hero-actions .btn { width: 100%; }
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 720px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
-      margin-bottom: 18px;
+      padding: 13px 14px;
     }
 
-    .switch-btn {
-      padding: 8px 15px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
+    .kpi strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .kpi span {
+      font-size: 0.78rem;
       color: var(--muted);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
     }
-    .switch-btn.active { background: var(--surface-2); color: var(--text); }
 
-    .checklist { display: grid; gap: 10px; margin: 14px 0; }
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 14px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      font-size: 0.9rem;
+    /* Sections */
+    section {
+      padding: 42px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .check-item input { margin-top: 3px; accent-color: var(--accent); cursor: pointer; }
 
-    .table-wrap { overflow-x: auto; margin-top: 16px; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
+    .sec-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .sec-lead {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-3, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      overflow: hidden;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
     }
-    th, td { text-align: left; padding: 13px 15px; border-bottom: 1px solid var(--line); }
-    th {
-      background: var(--surface-2);
+
+    .card.featured {
+      border-color: rgba(229, 184, 75, 0.45);
+      background: linear-gradient(180deg, rgba(229, 184, 75, 0.06), var(--surface));
+    }
+
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+
+    .price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 6px 0;
+    }
+
+    .price span {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
       color: var(--text);
-      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+
+    .list li::before {
+      content: "✓ ";
+      color: var(--bull);
+      font-weight: 700;
+    }
+
+    /* Timeline / Stationen */
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 16px 18px;
+    }
+
+    .step-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.06em;
-    }
-    td { color: var(--muted); }
-    tr:last-child td { border-bottom: none; }
-
-    .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 14px 0; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.79rem; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--line-strong);
-      background: var(--bg);
-      font-size: 0.9rem;
+      margin-bottom: 3px;
     }
 
-    .result-box {
-      margin-top: 14px;
-      padding: 15px;
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.faq {
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line-strong);
-      font-size: 0.91rem;
+      padding: 14px 16px;
     }
 
-    .faq-list { display: grid; gap: 12px; }
-    details.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-    details.faq-item summary {
+    details.faq summary {
       font-weight: 600;
       cursor: pointer;
       list-style: none;
+    }
+
+    details.faq p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Risk Box */
+    .risk-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
-    details.faq-item p { margin-top: 10px; color: var(--muted); font-size: 0.9rem; }
 
-    footer { padding: 44px 0; color: var(--muted); font-size: 0.86rem; }
-    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links button, .footer-links a {
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links button {
       background: none;
       border: none;
       color: var(--muted);
@@ -258,458 +370,282 @@
       text-decoration: underline;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.84);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
       z-index: 60;
     }
+
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      width: min(680px, 100%);
+      width: min(560px, 100%);
       max-height: 86vh;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 26px;
+      border-radius: 12px;
+      padding: 20px;
     }
 
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-    .close-btn { background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-
-    .status-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      background: rgba(46, 196, 134, 0.14);
-      color: var(--ok);
-    }
-
-    .risk-banner {
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      font-size: 0.82rem;
-      color: var(--muted);
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+    <div class="container nav-row">
+      <a href="#" class="brand">
+        <span class="brand-logo">HG</span>
         <span>HG TRADES</span>
       </a>
       <nav class="nav-links">
-        <a href="#lebenslauf">Lebenslauf</a>
-        <a href="#switch">HG Switch</a>
-        <a href="#live">Live-Trading</a>
-        <a href="#app">HG App</a>
-        <a href="#angebote">Angebote</a>
-        <a href="#tools">Rechner</a>
+        <a href="#app">HG Trades App</a>
+        <a href="#methodik">Methodik</a>
+        <a href="#programme">Ausbildung</a>
+        <a href="#ueber">Über Henry</a>
         <a href="#faq">FAQ</a>
-        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <div class="nav-actions">
-        <button class="btn btn-sm" onclick="openModal('contact', 'Direkte Anfrage')">Kontakt</button>
-        <a href="app.html" class="btn btn-primary btn-sm">HG Trades App öffnen</a>
-      </div>
+      <a href="app.html" class="btn btn-primary btn-sm">App öffnen</a>
     </div>
   </header>
 
-  <main id="top">
-    <section>
-      <div class="container">
-        <div class="kicker">XAU/USD • Fintech & Broker-Struktur • Klare Regeln</div>
-        <h1>Strukturierter Gold-Handel ohne Lärm.</h1>
-        <p class="lead">
-          Ich bin <strong>Henry Gensheimer</strong> (18 Jahre, aus Rheinland-Pfalz). Seit <strong>2 Jahren profitabel</strong> im <strong>XAU/USD</strong>-Markt aktiv – ausgebildet durch <strong>Mika (MS Trades)</strong>. Fokus auf sauberes Risikomanagement, reproduzierbare Session-Abläufe, die HG Trades App (10 €/Monat inkl. 24h-Test) und strukturiertes Mentoring.
-        </p>
-        <div class="hero-actions">
-          <a href="app.html" class="btn btn-primary">HG Trades App öffnen</a>
-          <a href="#angebote" class="btn">Angebote entdecken</a>
-          <a href="#live" class="btn">Live-Gold-Sessions</a>
-          <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">@hg.trades auf Instagram</a>
-        </div>
+  <main>
+    <!-- HERO -->
+    <div class="container hero">
+      <span class="pill">XAU/USD • Gold Trading & App</span>
+      <h1>Strukturiertes Gold-Trading & die eigene HG Trades App.</h1>
+      <p class="hero-sub">
+        Kein Signal-Verkauf und keine falschen Versprechen, sondern saubere Marktstruktur, klares Risikomanagement und echte Werkzeuge: Backtester, Wall-Street-KI, News-Kalender und Trading-Journal in einer App.
+      </p>
+      <div class="hero-actions">
+        <a href="app.html" class="btn btn-primary">HG Trades App starten (24h gratis)</a>
+        <a href="#programme" class="btn">Ausbildung & Mentoring</a>
+      </div>
 
-        <div class="metrics">
-          <div class="card">
-            <div class="metric-val">XAU/USD</div>
-            <div class="metric-label">Spezialisierung auf Gold in London- & New-York-Phasen</div>
-          </div>
-          <div class="card">
-            <div class="metric-val">2 Jahre</div>
-            <div class="metric-label">Profitable Marktphase mit klarem Risiko-Rahmen</div>
-          </div>
-          <div class="card">
-            <div class="metric-val">10 € / Monat</div>
-            <div class="metric-label">HG Trades App inkl. 24h-Testzugang</div>
-          </div>
-          <div class="card">
-            <div class="metric-val">MS Trades</div>
-            <div class="metric-label">Ausgebildet durch Mika • Struktur vor Hype</div>
-          </div>
+      <div class="kpi-strip">
+        <div class="kpi">
+          <strong>XAU/USD Fokus</strong>
+          <span>Spezialisiert auf Gold-Sessions</span>
         </div>
-
-        <div class="risk-banner">
-          <strong>Risikohinweis:</strong> Der Handel mit Finanzinstrumenten wie Gold (XAU/USD), CFDs und Derivaten birgt erhebliche Verlustrisiken und ist nicht für jeden geeignet. Vergangene Ergebnisse oder profitable Phasen sind keine Garantie für zukünftige Erträge. Alle Inhalte auf dieser Seite dienen Informations- und Bildungszwecken und stellen keine Anlageberatung dar.
+        <div class="kpi">
+          <strong>500+ Märkte</strong>
+          <span>Im Candlestick-Backtester</span>
+        </div>
+        <div class="kpi">
+          <strong>24h Gratis-Test</strong>
+          <span>Danach 10 € / Monat</span>
+        </div>
+        <div class="kpi">
+          <strong>VIP inklusive</strong>
+          <span>Für Master Class & 1:1</span>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section id="lebenslauf">
+    <!-- APP -->
+    <section id="app">
       <div class="container">
-        <div class="kicker">Werdegang & Grundsätze</div>
-        <h2>Lebenslauf & Vertrauens-Manifest</h2>
-        <p class="lead">Nachvollziehbarer Hintergrund statt überzogener Versprechen: Wo ich herkomme, wie ich ausgebildet wurde und nach welchen festen Regeln ich arbeite.</p>
+        <div class="sec-kicker">Web-App für iPhone & Mac</div>
+        <h2>HG TRADES App — 4 Werkzeuge in einem System</h2>
+        <p class="sec-lead">
+          Optimiert für iPhone und Mac. Teste die App 24 Stunden kostenlos – danach 10 € / Monat oder kostenlos mit deinem Code aus der Master Class bzw. dem 1:1 Mentoring.
+        </p>
 
         <div class="grid-2">
           <div class="card">
-            <span class="tag">Lebenslauf</span>
-            <h3>Henry Gensheimer — 18 Jahre (Rheinland-Pfalz)</h3>
-            <ul class="clean">
-              <li><strong>Ausbildung durch Mika (MS Trades):</strong> Fundiertes Verständnis für Marktstruktur, Liquidität, Session-Verhalten und konsequentes Risikomanagement aufgebaut.</li>
-              <li><strong>2 Jahre profitabel im Markt:</strong> Kontinuierliche Weiterentwicklung auf XAU/USD mit Fokus auf saubere Einstiege, festes Risiko pro Trade und Verlustbegrenzung.</li>
-              <li><strong>Aufbau von HG Trades:</strong> Eigene Arbeitsabläufe, Journal-Struktur, Lot- & Risiko-Tools sowie die HG Trades App für News, Backtesting, Journal und Analyse-Unterstützung.</li>
-              <li><strong>Disziplin & Eigenverantwortung:</strong> Klare Trennung zwischen Vorbereitung, aktiver Ausführung und Nachbereitung ohne impulsives Overtrading.</li>
-            </ul>
+            <div>
+              <h3>1. TradingView Candlestick Backtester</h3>
+              <p>Simuliere Setups für XAU/USD, Indizes und Forex im Kerzenchart mit Trefferquote, Profit-Faktor, Drawdown und Equity-Kurve.</p>
+            </div>
+            <a href="app.html" class="btn btn-sm">Backtester öffnen</a>
           </div>
 
           <div class="card">
-            <span class="tag">Vertrauens-Manifest</span>
-            <h3>Unsere 5 Kernprinzipien</h3>
-            <ul class="clean">
-              <li><strong>1. Kapitalerhalt vor Gewinn:</strong> Kein Trade ist wichtiger als der Schutz des Kontos. Verlustlimits werden eingehalten, statt sie zu verschieben.</li>
-              <li><strong>2. Realismus statt Hype:</strong> Es gibt keine garantierten Gewinne oder magischen Abkürzungen. Konstanz entsteht durch Wiederholung und Disziplin.</li>
-              <li><strong>3. Nachvollziehbare Prozesse:</strong> Jedes Setup braucht einen klaren Kontext, ein definiertes Risiko und eine dokumentierte Auswertung im Journal.</li>
-              <li><strong>4. Transparente Preise & Leistungen:</strong> Die App kostet regulär 10 € / Monat (vorab 24 Stunden testbar) und ist in Master Class und 1:1 Mentoring inklusive.</li>
-              <li><strong>5. Direkter Austausch:</strong> Offene Kommunikation über <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a> ohne undurchsichtige Versprechen.</li>
-            </ul>
+            <div>
+              <h3>2. Wall-Street-KI & Risiko-Check</h3>
+              <p>Berechne Lot-Größen für XAU/USD, prüfe Session-Regeln und hole dir direktes Feedback zu deiner Trade-Disziplin.</p>
+            </div>
+            <a href="app.html" class="btn btn-sm">KI-Coach starten</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>3. Wirtschaftskalender & High-Impact News</h3>
+              <p>Behalte US-Inflationsdaten (CPI), Zinsentscheide (FOMC) und die New-York-Eröffnung rechtzeitig im Blick.</p>
+            </div>
+            <a href="app.html" class="btn btn-sm">News ansehen</a>
+          </div>
+
+          <div class="card">
+            <div>
+              <h3>4. Trading-Journal & CSV-Export</h3>
+              <p>Dokumentiere deine Trades lokal im Browser, tracke Winrate sowie Regel-Disziplin und exportiere alles als CSV.</p>
+            </div>
+            <a href="app.html" class="btn btn-sm">Journal öffnen</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="switch">
+    <!-- METHODIK -->
+    <section id="methodik">
       <div class="container">
-        <div class="kicker">Interaktiver Modus-Wechsel</div>
-        <h2>HG Trades Switch</h2>
-        <p class="lead">Wechsle zwischen den drei Kernmodi, um den Ablauf für XAU/USD-Sessions, Risikokontrolle und Tagesroutine direkt zu prüfen.</p>
-
-        <div class="switch-bar" role="tablist" aria-label="HG Trades Switch Modi">
-          <button class="switch-btn active" id="tab-session" onclick="setSwitchMode('session')">Session-Fokus (XAU/USD)</button>
-          <button class="switch-btn" id="tab-risk" onclick="setSwitchMode('risk')">Risiko-Regeln</button>
-          <button class="switch-btn" id="tab-routine" onclick="setSwitchMode('routine')">Pre- & Post-Routine</button>
-        </div>
-
-        <div class="card" id="switch-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <h3>Session-Fokus: London & New York in XAU/USD</h3>
-            <span class="status-pill">Aktiv: Session-Struktur</span>
-          </div>
-          <p class="muted" style="margin-bottom:14px;">
-            Gold (XAU/USD) bewegt sich oft besonders dynamisch, wenn europäische und US-Liquidität aufeinandertreffen oder relevante Wirtschaftsdaten veröffentlicht werden. Statt jedem Tick hinterherzulaufen, werden vorab markante Hochs, Tiefs, Liquiditätsbereiche und News-Zeiten markiert.
-          </p>
-          <div class="grid-3">
-            <div class="card" style="background:var(--surface-2);">
-              <h3>Vorbereitung</h3>
-              <p class="muted">Tages- & Vortagesstruktur prüfen, Wirtschaftskalender checken, Szenarien skizzieren.</p>
-            </div>
-            <div class="card" style="background:var(--surface-2);">
-              <h3>Ausführung</h3>
-              <p class="muted">Auf Bestätigung und sauberes Risiko-Chance-Verhältnis warten; Spread und Volatilität beachten.</p>
-            </div>
-            <div class="card" style="background:var(--surface-2);">
-              <h3>Abschluss</h3>
-              <p class="muted">Offene Positionen bewerten, Tagesergebnis im Journal festhalten und den Bildschirm schließen.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:18px;">
-          <h3>Session-Checkliste vor dem ersten XAU/USD-Trade</h3>
-          <p class="muted">Hake die Punkte ab, bevor du eine Position eröffnest:</p>
-          <div class="checklist">
-            <label class="check-item">
-              <input type="checkbox" class="session-check" onchange="updateChecklistProgress()" />
-              <span>Wichtige News-Termine (z. B. Zinsen, CPI, NFP, Reden) geprüft – keine unkontrollierte News-Falle.</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" class="session-check" onchange="updateChecklistProgress()" />
-              <span>Marktstruktur und Schlüsselzonen im XAU/USD-Chart sauber eingezeichnet.</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" class="session-check" onchange="updateChecklistProgress()" />
-              <span>Stop-Loss steht an einer logischen Marke und Positionsgröße passt zum festen Kontorisiko.</span>
-            </label>
-            <label class="check-item">
-              <input type="checkbox" class="session-check" onchange="updateChecklistProgress()" />
-              <span>Kein Rache-Trade aus einer vorherigen Session oder einem anderen Markt.</span>
-            </label>
-          </div>
-          <div class="result-box" id="checklistStatus">
-            Checklisten-Status: <strong>0 / 4 Punkten abgehakt</strong> — Noch nicht bereit für die Ausführung.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="live">
-      <div class="container">
-        <div class="kicker">Live-Markt & Community</div>
-        <h2>Live-Gold-Sessions</h2>
-        <p class="lead">
-          In den Live-Gold-Sessions steht nicht blindes Hinterhertraden im Vordergrund, sondern das Lesen der aktuellen XAU/USD-Struktur, das Abwarten auf saubere Gelegenheiten und das konsequente Einhalten des Risikolimits.
+        <div class="sec-kicker">Ansatz & Prinzipien</div>
+        <h2>Wie bei HG TRADES gearbeitet wird</h2>
+        <p class="sec-lead">
+          Fokus auf reproduzierbare Prozesse statt Bauchgefühl – damit jede Entscheidung vor dem Einstieg klar definiert ist.
         </p>
 
         <div class="grid-3">
           <div class="card">
-            <span class="tag">01 • Markt-Einordnung</span>
-            <h3>Struktur & Liquidität</h3>
-            <p class="muted">Gemeinsame Einordnung der übergeordneten Richtung, wichtiger Zonen und aktueller Marktphasen (Trend vs. Range).</p>
+            <div>
+              <h3>1. Struktur & Liquidität</h3>
+              <p>Übergeordnete Tagesstruktur bestimmen und wichtige Hochs sowie Tiefs der London- und New-York-Session markieren.</p>
+            </div>
           </div>
           <div class="card">
-            <span class="tag">02 • Geduld & Timing</span>
-            <h3>Selektive Ausführung</h3>
-            <p class="muted">Warum ein „Nicht-Traden“ in unklaren Phasen oft der beste Trade ist – und worauf bei einem Einstieg geachtet wird.</p>
+            <div>
+              <h3>2. Festes Risikomanagement</h3>
+              <p>Jeder Trade hat einen klaren Stop-Loss, eine exakt berechnete Positionsgröße und ein definiertes Chance-Risiko-Verhältnis.</p>
+            </div>
           </div>
           <div class="card">
-            <span class="tag">03 • Updates & Austausch</span>
-            <h3>Instagram @hg.trades</h3>
-            <p class="muted">Aktuelle Einblicke, Gedanken zum Markt und Ankündigungen laufen direkt über <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades auf Instagram</a>.</p>
+            <div>
+              <h3>3. Datengestützte Auswertung</h3>
+              <p>Backtesting und konsequentes Journaling zeigen objektiv, welche Setups funktionieren und wo Regelbrüche entstehen.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="app">
+    <!-- PROGRAMME -->
+    <section id="programme">
       <div class="container">
-        <div class="kicker">Eigene App • 10 € / Monat • 24h-Testzugang</div>
-        <h2>HG Trades App</h2>
-        <p class="lead">
-          Alle wichtigen Werkzeuge an einem Ort: News, ein Backtester mit über 500 Märkten, ein strukturiertes Journal und Unterstützung durch die Wall-Street-KI. Regulär <strong>10 € im Monat</strong>, vorab <strong>24 Stunden testbar</strong> und in <strong>Master Class</strong> sowie <strong>1:1 Mentoring</strong> bereits inklusive.
+        <div class="sec-kicker">Ausbildung & Zugang</div>
+        <h2>Programme & App-Zugang</h2>
+        <p class="sec-lead">
+          Nutze die App eigenständig im Monatsabo oder erhalte den kostenlosen Vollzugang über die Master Class bzw. das 1:1 Mentoring.
         </p>
 
-        <div class="grid-2">
-          <div class="card card-highlight">
-            <span class="tag">10 € / Monat • 24h Test möglich</span>
-            <h3>Module der HG Trades App</h3>
-            <ul class="clean">
-              <li><strong>News-Modul:</strong> Wichtige Wirtschaftsdaten und Markttermine rechtzeitig im Blick behalten, um Risiko-Spitzen sauber einzuplanen.</li>
-              <li><strong>Backtester (500+ Märkte):</strong> Ideen und Regelwerke historisch über mehr als 500 Märkte testen, bevor echtes Geld eingesetzt wird.</li>
-              <li><strong>Trading-Journal:</strong> Trades, Setups, Stop-Loss-Disziplin und mentale Verfassung dokumentieren und auswerten.</li>
-              <li><strong>Wall-Street-KI:</strong> Strukturierte Hilfestellung für Marktzusammenfassungen, Fragen und Analyse-Workflows.</li>
-            </ul>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a href="app.html" class="btn btn-primary">HG Trades App öffnen</a>
-              <button class="btn" onclick="openModal('contact', 'HG Trades App (10 € / Monat)')">Abo-Info anfragen</button>
+        <div class="grid-3">
+          <div class="card">
+            <div>
+              <h3>HG Trades App</h3>
+              <div class="price">10 € <span>/ Monat</span></div>
+              <p>24 Stunden kostenlos testen, danach flexibel monatlich nutzbar.</p>
+              <ul class="list">
+                <li>Candlestick Backtester (500+ Märkte)</li>
+                <li>Wall-Street-KI & News-Kalender</li>
+                <li>Trading-Journal & CSV-Export</li>
+              </ul>
             </div>
+            <a href="app.html" class="btn">App öffnen & testen</a>
+          </div>
+
+          <div class="card featured">
+            <div>
+              <h3>Master Class</h3>
+              <div class="price">Ausbildung <span>inkl. App</span></div>
+              <p>Strukturierter Aufbau für XAU/USD von den Grundlagen bis zum Regelwerk.</p>
+              <ul class="list">
+                <li>Kompletter XAU/USD-Lehrplan</li>
+                <li>Risiko- & Session-Management</li>
+                <li>Kostenloser VIP-Code für die HG Trades App</li>
+              </ul>
+            </div>
+            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn btn-primary">Über Instagram anfragen</a>
           </div>
 
           <div class="card">
-            <span class="tag tag-neutral">Interaktive Modul-Vorschau</span>
-            <h3>App-Funktionen im Überblick</h3>
-            <div class="field-row">
-              <div class="field">
-                <label for="appModuleSelect">Modul auswählen</label>
-                <select id="appModuleSelect" onchange="updateAppPreview()">
-                  <option value="news">News</option>
-                  <option value="backtest">Backtester (500+ Märkte)</option>
-                  <option value="journal">Journal</option>
-                  <option value="ai">Wall-Street-KI</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="appMarketInput">Fokus-Markt</label>
-                <input id="appMarketInput" type="text" value="XAU/USD" oninput="updateAppPreview()" />
-              </div>
+            <div>
+              <h3>1:1 Mentoring</h3>
+              <div class="price">Persönlich <span>inkl. App</span></div>
+              <p>Direkte Zusammenarbeit, individuelles Feedback und gemeinsame Analyse.</p>
+              <ul class="list">
+                <li>1:1 Sessions & Journal-Reviews</li>
+                <li>Individueller Trading-Plan</li>
+                <li>Kostenloser VIP-Code für die HG Trades App</li>
+              </ul>
             </div>
-            <div class="result-box" id="appPreviewBox">
-              <strong>News-Modul:</strong> Behalte für <strong>XAU/USD</strong> relevante Termine wie Zinsentscheidungen, Inflationsdaten und Arbeitsmarktberichte im Blick, damit du nicht unvorbereitet in hohe Volatilität gerätst.
-            </div>
-            <p class="muted" style="margin-top:12px;">
-              Hinweis: Die App unterstützt deinen Workflow und deine Analyse – sie ersetzt nicht deine eigene Risikokontrolle und Verantwortung im Live-Markt.
-            </p>
+            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">1:1 Platz anfragen</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="angebote">
+    <!-- ÜBER HENRY -->
+    <section id="ueber">
       <div class="container">
-        <div class="kicker">Programme & Preise</div>
-        <h2>Angebote</h2>
-        <p class="lead">Vom strukturierten Einstieg über die App (10 € / Monat inkl. 24h-Test) bis zur kommenden Master Class und dem 1:1 Mentoring.</p>
+        <div class="sec-kicker">Über den Gründer</div>
+        <h2>Henry Gensheimer — HG TRADES</h2>
+        <p class="sec-lead">
+          Spezialisiert auf XAU/USD (Gold), sauberes Risikomanagement und datenbasiertes Arbeiten. Auf Instagram unter <strong>@hg.trades</strong> teilt Henry transparente Einblicke in seinen Trading-Alltag und sein Mindset.
+        </p>
 
-        <div class="grid-4">
-          <div class="card">
-            <span class="tag">Einstieg</span>
-            <h3>Starter</h3>
-            <div class="price">Einstiegs-Paket</div>
-            <div class="price-sub">Für den sauberen Start in XAU/USD</div>
-            <ul class="clean">
-              <li>Grundlagen der Marktstruktur</li>
-              <li>Risiko- & Positionsgrößen-Basics</li>
-              <li>Klare Einstiegs- & Ausstiegslogik</li>
-            </ul>
-            <button class="btn" style="width:100%" onclick="openModal('contact', 'Starter')">Starter anfragen</button>
+        <div class="timeline">
+          <div class="step-item">
+            <div class="step-tag">Fokus & Spezialisierung</div>
+            <strong>XAU/USD Gold-Trading & Session-Struktur</strong>
+            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Konzentration auf einen Markt statt wahllosem Hin- und Herspringen zwischen dutzenden Währungspaaren.</p>
           </div>
-
-          <div class="card">
-            <span class="tag">Aufbau</span>
-            <h3>Elite</h3>
-            <div class="price">Aufbau-Paket</div>
-            <div class="price-sub">Für mehr Konstanz im Session-Handel</div>
-            <ul class="clean">
-              <li>Vertiefte Session-Vorbereitung</li>
-              <li>Fehleranalyse & Setup-Selektion</li>
-              <li>Fokus auf emotionale Ruhe</li>
-            </ul>
-            <button class="btn" style="width:100%" onclick="openModal('contact', 'Elite')">Elite anfragen</button>
+          <div class="step-item">
+            <div class="step-tag">Transparenz</div>
+            <strong>Dokumentation statt Signal-Hype</strong>
+            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Keine verkauften Signale oder Setup-Versprechen – der Fokus liegt auf eigenständigem Verständnis, Disziplin und Risikokontrolle.</p>
           </div>
-
-          <div class="card card-highlight">
-            <span class="tag">Bald verfügbar • Inkl. App</span>
-            <h3>Master Class</h3>
-            <div class="price">Komplett-System</div>
-            <div class="price-sub">HG Trades App (10 €/Monat) inklusive</div>
-            <ul class="clean">
-              <li>Vollständiges Regelwerk & Playbooks</li>
-              <li><strong>HG Trades App inklusive</strong></li>
-              <li>Systematischer Aufbau bis zur Routine</li>
-            </ul>
-            <button class="btn btn-primary" style="width:100%" onclick="openModal('contact', 'Master Class (Bald da, inkl. App)')">Für Master Class vormerken</button>
-          </div>
-
-          <div class="card card-highlight">
-            <span class="tag">Individuell • Inkl. App</span>
-            <h3>1:1 Mentoring</h3>
-            <div class="price">Direkte Begleitung</div>
-            <div class="price-sub">HG Trades App (10 €/Monat) inklusive</div>
-            <ul class="clean">
-              <li>Persönliches Feedback zu deinen Trades</li>
-              <li><strong>HG Trades App inklusive</strong></li>
-              <li>Gezielte Arbeit an deinen Schwachstellen</li>
-            </ul>
-            <button class="btn btn-primary" style="width:100%" onclick="openModal('contact', '1:1 Mentoring (inkl. App)')">1:1 Mentoring anfragen</button>
+          <div class="step-item">
+            <div class="step-tag">Technologie</div>
+            <strong>Entwicklung der HG Trades App</strong>
+            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Alle wichtigen Werkzeuge für Backtesting, News-Check und Journaling in einer schnellen Web-App für iPhone und Mac vereint.</p>
           </div>
         </div>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Angebot / Bereich</th>
-                <th>Fokus</th>
-                <th>HG Trades App (10 €/Mo.)</th>
-                <th>Aktion</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>HG Trades App</strong></td>
-                <td>News, Backtester (500+ Märkte), Journal, Wall-Street-KI</td>
-                <td>10 € / Monat (24h Test möglich)</td>
-                <td><a href="app.html" class="btn btn-sm">App öffnen</a></td>
-              </tr>
-              <tr>
-                <td><strong>Starter & Elite</strong></td>
-                <td>Grundlagen, Marktstruktur, Session- & Risiko-Aufbau</td>
-                <td>Optional zubuchbar</td>
-                <td><button class="btn btn-sm" onclick="openModal('contact', 'Starter / Elite')">Details anfragen</button></td>
-              </tr>
-              <tr>
-                <td><strong>Master Class (bald da)</strong></td>
-                <td>Umfassendes System & strukturierter Gesamtprozess</td>
-                <td><strong>Inklusive</strong></td>
-                <td><button class="btn btn-sm" onclick="openModal('contact', 'Master Class')">Vormerken</button></td>
-              </tr>
-              <tr>
-                <td><strong>1:1 Mentoring</strong></td>
-                <td>Individuelle Begleitung, Review & persönlicher Plan</td>
-                <td><strong>Inklusive</strong></td>
-                <td><button class="btn btn-sm" onclick="openModal('contact', '1:1 Mentoring')">Anfragen</button></td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="hero-actions" style="margin-top:20px;">
+          <a href="app.html" class="btn btn-primary">Zur HG Trades App</a>
+          <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">@hg.trades auf Instagram</a>
         </div>
       </div>
     </section>
 
-    <section id="tools">
+    <!-- FAQ -->
+    <section id="faq" style="border-bottom:none;">
       <div class="container">
-        <div class="kicker">Praxis-Tool</div>
-        <h2>XAU/USD Lot- & Risiko-Rechner</h2>
-        <p class="lead">Berechne vor jedem Trade, wie viele Lots zu deinem Kontostand, deinem gewünschten Risiko in Prozent und deinem Stop-Loss passen.</p>
-
-        <div class="card">
-          <div class="field-row">
-            <div class="field">
-              <label for="balance">Kontogröße ($)</label>
-              <input id="balance" type="number" value="5000" min="50" step="50" oninput="calcLot()" />
-            </div>
-            <div class="field">
-              <label for="riskPct">Risiko pro Trade (%)</label>
-              <input id="riskPct" type="number" value="1" min="0.1" max="15" step="0.1" oninput="calcLot()" />
-            </div>
-            <div class="field">
-              <label for="slPoints">Stop-Loss in Gold-Punkten / $ (z. B. 3.50)</label>
-              <input id="slPoints" type="number" value="3.5" min="0.1" step="0.1" oninput="calcLot()" />
-            </div>
-            <div class="field">
-              <label for="contractSpec">Standard-Kontraktbasis (XAU/USD)</label>
-              <select id="contractSpec" onchange="calcLot()">
-                <option value="100" selected>1.00 Lot ≈ $100 je $1.00 Gold</option>
-                <option value="10">Mini-Basis ≈ $10 je $1.00 Gold</option>
-              </select>
-            </div>
-          </div>
-          <div class="result-box" id="lotResult">
-            Max. Verlust pro Trade: <strong>$50.00</strong> • Empfohlene Positionsgröße: <strong>0.14 Lots</strong>
-          </div>
-          <p class="muted" style="margin-top:10px;">
-            Hinweis: Prüfe im MetaTrader / Broker-Kontraktspezifikationen immer den genauen Tick-/Pip-Wert deines Brokers, da Kontraktgrößen und Währungen abweichen können.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="kicker">Häufige Fragen</div>
+        <div class="sec-kicker">Häufige Fragen</div>
         <h2>FAQ</h2>
+
         <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Was kostet die HG Trades App und gibt es einen Testzugang?</summary>
-            <p>Die HG Trades App kostet regulär <strong>10 € im Monat</strong> und bietet einen <strong>24h-Testzugang</strong>, damit du sie vorab ausprobieren kannst. In der <strong>Master Class</strong> und im <strong>1:1 Mentoring</strong> ist die App bereits inklusive.</p>
+          <details class="faq">
+            <summary>Wie funktioniert der 24-Stunden-Test der HG Trades App?</summary>
+            <p>Sobald du die App öffnest, startet automatisch dein kostenloser 24h-Testzugang für alle 4 Bereiche. Danach kannst du entweder das Monatsabo (10 € / Monat) aktivieren oder deinen VIP-Code einlösen.</p>
           </details>
-          <details class="faq-item">
-            <summary>Welche Bereiche deckt die HG Trades App ab?</summary>
-            <p>Die App umfasst den Bereich <strong>News</strong>, einen <strong>Backtester mit 500+ Märkten</strong>, ein <strong>Journal</strong> zur Dokumentation und Auswertung deiner Trades sowie die <strong>Wall-Street-KI</strong> zur Analyse-Unterstützung.</p>
+          <details class="faq">
+            <summary>Wie bekomme ich die App kostenlos?</summary>
+            <p>Teilnehmer der Master Class und des 1:1 Mentorings erhalten einen persönlichen VIP-Code, mit dem die App dauerhaft ohne monatliche Gebühr freigeschaltet wird.</p>
           </details>
-          <details class="faq-item">
-            <summary>Wann startet die Master Class?</summary>
-            <p>Die Master Class ist als umfassendes Programm geplant und steht unter <strong>„bald da“</strong>. Über das Anfrage-Fenster kannst du dich unverbindlich vormerken lassen, sobald weitere Details freigegeben werden.</p>
+          <details class="faq">
+            <summary>Funktioniert die App auf dem iPhone und auf dem Mac?</summary>
+            <p>Ja. Öffne die App einfach in Safari und tippe auf „Zum Home-Bildschirm“ (iPhone) bzw. „Zum Dock hinzufügen“ (Mac) – sie läuft dann wie eine eigene App im Vollbild.</p>
           </details>
-          <details class="faq-item">
-            <summary>Auf welchen Markt konzentriert sich HG Trades?</summary>
-            <p>Der Schwerpunkt liegt auf <strong>XAU/USD (Gold)</strong> – aufgebaut auf 2 Jahren profitabler Marktphase und der Ausbildung durch <strong>Mika (MS Trades)</strong>.</p>
+          <details class="faq">
+            <summary>Gibt es bei HG TRADES Trade-Signale oder Setups zum Kopieren?</summary>
+            <p>Nein. Es werden bewusst keine Signale oder fertigen Setups zum Kopieren angeboten. Ziel ist es, dass du selbstständig Marktstruktur und Risikomanagement verstehst und anwendest.</p>
           </details>
-          <details class="faq-item">
-            <summary>Wie nehme ich am besten Kontakt auf?</summary>
-            <p>Direkte Updates und Nachrichten laufen über Instagram unter <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a> oder über das Kontakt-Fenster direkt hier auf der Seite.</p>
-          </details>
+        </div>
+
+        <div class="risk-note">
+          <strong>Risikohinweis:</strong> Der Handel mit Differenzkontrakten (CFDs), Devisen und Rohstoffen wie Gold (XAU/USD) ist mit hohen Risiken verbunden und nicht für jeden Anleger geeignet. Alle Inhalte, Analysen und Tools von HG TRADES dienen ausschließlich Bildungs- und Informationszwecken und stellen keine Anlageberatung dar.
         </div>
       </div>
     </section>
@@ -717,14 +653,10 @@
 
   <footer>
     <div class="container footer-row">
-      <div>
-        © <span id="year"></span> <strong>HG TRADES</strong> — Henry Gensheimer •
-        <a href="app.html">HG Trades App</a> •
-        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram @hg.trades</a>
-      </div>
+      <div>© <span id="year"></span> <strong>HG TRADES</strong> — Henry Gensheimer</div>
       <div class="footer-links">
-        <a href="app.html">HG Trades App öffnen</a>
-        <button onclick="openModal('contact', 'Allgemeine Anfrage')">Kontakt</button>
+        <a href="app.html" style="text-decoration:underline;">App</a>
+        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">Instagram</a>
         <button onclick="openModal('imprint')">Impressum</button>
         <button onclick="openModal('privacy')">Datenschutz</button>
       </div>
@@ -732,186 +664,36 @@
   </footer>
 
   <div class="modal-backdrop" id="modalBackdrop" onclick="closeOnBackdrop(event)">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
       <div class="modal-head">
-        <h3 id="modalTitle">Hinweis</h3>
-        <button class="close-btn" onclick="closeModal()">Schließen</button>
+        <h3 id="modalTitle">Info</h3>
+        <button class="btn btn-sm" onclick="closeModal()">Schließen</button>
       </div>
-      <div id="modalBody" class="muted"></div>
+      <div id="modalBody" style="color:var(--muted); font-size:0.88rem;"></div>
     </div>
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    const switchModes = {
-      session: {
-        title: 'Session-Fokus: London & New York in XAU/USD',
-        badge: 'Aktiv: Session-Struktur',
-        desc: 'Gold (XAU/USD) bewegt sich oft besonders dynamisch, wenn europäische und US-Liquidität aufeinandertreffen oder relevante Wirtschaftsdaten veröffentlicht werden. Statt jedem Tick hinterherzulaufen, werden vorab markante Hochs, Tiefs, Liquiditätsbereiche und News-Zeiten markiert.',
-        boxes: [
-          ['Vorbereitung', 'Tages- & Vortagesstruktur prüfen, Wirtschaftskalender checken, Szenarien skizzieren.'],
-          ['Ausführung', 'Auf Bestätigung und sauberes Risiko-Chance-Verhältnis warten; Spread und Volatilität beachten.'],
-          ['Abschluss', 'Offene Positionen bewerten, Tagesergebnis im Journal festhalten und den Bildschirm schließen.']
-        ]
-      },
-      risk: {
-        title: 'Risiko-Regeln für XAU/USD',
-        badge: 'Aktiv: Risiko-Schutz',
-        desc: 'Ein einzelner Trade bestimmt nicht deinen Erfolg – dein Risikomanagement über viele Trades hinweg schon. Feste Limits verhindern, dass aus einem normalen Verlusttag ein Konto-Problem wird.',
-        boxes: [
-          ['Fester Risikorahmen', 'Prozentuales Risiko pro Position vorab festlegen und nicht durch Nachkaufen erhöhen.'],
-          ['Stop-Loss-Pflicht', 'Jeder Trade hat einen klaren Stop-Loss an einer strukturell sinnvollen Marke.'],
-          ['Tageslimit respektieren', 'Bei Erreichen des Tagesverlustlimits ist Schluss für den Tag – ohne Ausnahmen.']
-        ]
-      },
-      routine: {
-        title: 'Pre- & Post-Routine',
-        badge: 'Aktiv: Tagesroutine',
-        desc: 'Struktur vor und nach der Session sorgt für Ruhe im Kopf und liefert saubere Daten für dein Journal und deinen Backtester.',
-        boxes: [
-          ['Pre-Session', 'Ruhe schaffen, Charts bereinigen, News-Zeiten notieren und mentale Bereitschaft prüfen.'],
-          ['In-Session', 'Nur A-Setups nach Plan umsetzen, keine impulsiven Markt-Einstiege aus Langeweile.'],
-          ['Post-Session', 'Screenshots, Ergebnisse und Regelverstöße (falls vorhanden) direkt im Journal sichern.']
-        ]
-      }
-    };
-
-    function setSwitchMode(mode) {
-      ['session', 'risk', 'routine'].forEach(k => {
-        document.getElementById('tab-' + k).classList.toggle('active', k === mode);
-      });
-      const m = switchModes[mode];
-      document.getElementById('switch-panel').innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-          <h3>${m.title}</h3>
-          <span class="status-pill">${m.badge}</span>
-        </div>
-        <p class="muted" style="margin-bottom:14px;">${m.desc}</p>
-        <div class="grid-3">
-          ${m.boxes.map(([h, p]) => `
-            <div class="card" style="background:var(--surface-2);">
-              <h3>${h}</h3>
-              <p class="muted">${p}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function updateChecklistProgress() {
-      const checks = Array.from(document.querySelectorAll('.session-check'));
-      const done = checks.filter(c => c.checked).length;
-      const total = checks.length;
-      const box = document.getElementById('checklistStatus');
-      if (done === total) {
-        box.innerHTML = `Checklisten-Status: <strong>${done} / ${total} Punkten abgehakt</strong> — <span style="color:var(--ok); font-weight:600;">Alle Vorbedingungen geprüft.</span>`;
-      } else {
-        box.innerHTML = `Checklisten-Status: <strong>${done} / ${total} Punkten abgehakt</strong> — Noch nicht alle Punkte geprüft.`;
-      }
-    }
-
-    const appDescriptions = {
-      news: (market) => `<strong>News:</strong> Behalte für <strong>${market}</strong> relevante Termine wie Zinsentscheidungen, Inflationsdaten und Arbeitsmarktberichte im Blick, damit du nicht unvorbereitet in hohe Volatilität gerätst.`,
-      backtest: (market) => `<strong>Backtester (500+ Märkte):</strong> Überprüfe dein Setup und deine Regeln für <strong>${market}</strong> sowie über 500 weitere Märkte anhand historischer Daten, bevor du reales Kapital riskierst.`,
-      journal: (market) => `<strong>Journal:</strong> Halte für <strong>${market}</strong> Einstieg, Ausstieg, Risiko, Fehler und mentale Verfassung fest, um Muster zu erkennen und deine Treffer- und Regelquote zu verbessern.`,
-      ai: (market) => `<strong>Wall-Street-KI:</strong> Nutze die KI-Unterstützung für <strong>${market}</strong> als strukturierte Ergänzung für Marktüberblick, Szenario-Fragen und Nachbereitung.`
-    };
-
-    function updateAppPreview() {
-      const mod = document.getElementById('appModuleSelect').value;
-      const market = (document.getElementById('appMarketInput').value || 'XAU/USD').trim().toUpperCase();
-      document.getElementById('appPreviewBox').innerHTML = appDescriptions[mod](market);
-    }
-
-    function calcLot() {
-      const bal = parseFloat(document.getElementById('balance').value) || 0;
-      const riskPct = parseFloat(document.getElementById('riskPct').value) || 0;
-      const sl = Math.max(0.05, parseFloat(document.getElementById('slPoints').value) || 1);
-      const mult = parseFloat(document.getElementById('contractSpec').value) || 100;
-      const maxLoss = (bal * riskPct) / 100;
-      const lots = Math.max(0.01, maxLoss / (sl * mult));
-      document.getElementById('lotResult').innerHTML =
-        `Max. Verlust pro Trade: <strong>$${maxLoss.toFixed(2)}</strong> • Empfohlene Positionsgröße: <strong>${lots.toFixed(2)} Lots</strong> (bei Stop-Loss von <strong>${sl.toFixed(2)}</strong> und Faktor <strong>$${mult}</strong>)`;
-    }
-
-    function openModal(type, topic = '') {
+    function openModal(type) {
       const title = document.getElementById('modalTitle');
       const body = document.getElementById('modalBody');
-
-      if (type === 'contact') {
-        title.textContent = topic ? `Anfrage — ${topic}` : 'Kontakt — HG TRADES';
-        body.innerHTML = `
-          <p style="margin-bottom:12px;">
-            Du interessierst dich für <strong>${topic || 'HG TRADES'}</strong>? Du erreichst mich direkt über Instagram unter <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a> oder über das folgende Formular:
-          </p>
-          <form onsubmit="submitQuickForm(event, '${topic || 'Kontakt'}')">
-            <div class="field">
-              <label for="qName">Dein Name / Kontakt (z. B. Instagram oder E-Mail)</label>
-              <input id="qName" type="text" required placeholder="Dein Name oder @handle" />
-            </div>
-            <div class="field">
-              <label for="qNote">Deine Nachricht / Frage</label>
-              <textarea id="qNote" rows="3" required placeholder="Wobei kann ich dir weiterhelfen?"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Nachricht erfassen</button>
-          </form>
-        `;
-      } else if (type === 'imprint') {
+      if (type === 'imprint') {
         title.textContent = 'Impressum';
         body.innerHTML = `
-          <p style="margin-bottom:12px;">
-            <strong>Angaben gemäß § 5 DDG</strong><br/>
-            HG TRADES — Henry Gensheimer<br/>
-            Rheinland-Pfalz, Deutschland
-          </p>
-          <p style="margin-bottom:12px;">
-            <strong>Kontakt</strong><br/>
-            Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">instagram.com/hg.trades</a> (@hg.trades)
-          </p>
-          <p>
-            <strong>Haftungshinweis:</strong> Alle Inhalte wurden mit Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird keine Gewähr übernommen. Bei kommerzieller Nutzung vorab vollständige ladungsfähige Anschrift und E-Mail-Adresse ergänzen.
-          </p>
+          <p style="margin-bottom:10px;"><strong>Angaben gemäß § 5 DDG</strong><br/>HG TRADES — Henry Gensheimer<br/>Rheinland-Pfalz, Deutschland</p>
+          <p style="margin-bottom:10px;"><strong>Kontakt</strong><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a></p>
+          <p><strong>Risikohinweis:</strong> Alle Inhalte und Tools dienen ausschließlich Bildungs- und Informationszwecken und stellen keine Anlageberatung dar.</p>
         `;
-      } else if (type === 'privacy') {
+      } else {
         title.textContent = 'Datenschutz';
         body.innerHTML = `
-          <p style="margin-bottom:12px;">
-            Beim Aufruf dieser Website über GitHub Pages werden technisch erforderliche Verbindungsdaten (wie IP-Adresse, Browser-Informationen und Zeitpunkt des Zugriffs) durch den Hosting-Dienstleister verarbeitet, um die Website auszuliefern und die Sicherheit zu gewährleisten.
-          </p>
-          <p style="margin-bottom:12px;">
-            Diese Website verwendet keine Werbe-Tracking-Cookies. Wenn du über externe Links wie Instagram (<code>@hg.trades</code>) interagierst, gelten zusätzlich die Datenschutzbestimmungen von Meta / Instagram.
-          </p>
-          <p>
-            Eingaben in Formularen auf dieser statischen Seite werden lokal im Browser verarbeitet und nicht automatisch an einen externen Server übertragen, sofern kein Backend angebunden ist.
-          </p>
+          <p style="margin-bottom:10px;">Beim Aufruf über GitHub Pages werden technisch erforderliche Verbindungsdaten verarbeitet. App-Einstellungen werden lokal im Browser (localStorage) gespeichert.</p>
+          <p>Beim Öffnen externer Links (Instagram, Zahlungsanbieter) gelten deren Datenschutzbestimmungen.</p>
         `;
       }
-
       document.getElementById('modalBackdrop').classList.add('open');
-    }
-
-    function submitQuickForm(e, label) {
-      e.preventDefault();
-      const name = document.getElementById('qName').value.trim();
-      const note = (document.getElementById('qNote')?.value || '').trim();
-      document.getElementById('modalBody').innerHTML = `
-        <div class="result-box" style="margin-top:0;">
-          <p style="margin-bottom:10px; color:var(--ok); font-weight:600;">Anfrage-Notiz erfasst (${label})</p>
-          <p style="margin-bottom:8px;"><strong>Von:</strong> ${escapeHtml(name)}</p>
-          ${note ? `<p style="margin-bottom:12px;"><strong>Nachricht:</strong> ${escapeHtml(note)}</p>` : ''}
-          <p style="margin-bottom:12px;">Für eine schnelle Rückmeldung schreib mir zusätzlich direkt auf Instagram unter <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a>.</p>
-          <button class="btn btn-sm" onclick="closeModal()">Fertig</button>
-        </div>
-      `;
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
     }
 
     function closeModal() {
@@ -921,10 +703,6 @@
     function closeOnBackdrop(e) {
       if (e.target.id === 'modalBackdrop') closeModal();
     }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
   </script>
 </body>
 </html>
