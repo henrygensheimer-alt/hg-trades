@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -421,4 +420,733 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>HG TRADES APP</span>
+        </div>
+        <div class="header-right">
+          <span class="badge-status" id="accessBadge">24h-Test aktiv</span>
+          <button class="btn btn-sm" id="installAppBtn" style="display:none;" onclick="installPWA()">App installieren</button>
+          <button class="btn btn-primary btn-sm" onclick="openModal('access')">Abo & VIP-Code</button>
+        </div>
+      </div>
+
+      <nav class="nav-slider" role="tablist" aria-label="App-Bereiche">
+        <button class="slider-tab active" id="nav-0" onclick="switchView(0)">1. Backtester</button>
+        <button class="slider-tab" id="nav-1" onclick="switchView(1)">2. Wall-Street-KI</button>
+        <button class="slider-tab" id="nav-2" onclick="switchView(2)">3. News</button>
+        <button class="slider-tab" id="nav-3" onclick="switchView(3)">4. Journal</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="lock-banner" id="lockBanner">
+      <div>
+        <strong>24h-Testzeitraum abgelaufen:</strong> Aktiviere das Abo für <strong>10 € / Monat</strong> oder gib deinen kostenlosen Code aus der <strong>Master Class</strong> bzw. dem <strong>1:1 Mentoring</strong> ein.
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('access')">Jetzt freischalten</button>
+    </div>
+
+    <section class="view-panel active" id="view-0">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Bereich 1 von 4 • 500+ Märkte</div>
+          <h1>Strategy Backtester</h1>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="runBacktest()">Backtest starten</button>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">Endkapital</div>
+          <div class="stat-val" id="btFinal">$12,480</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Trefferquote</div>
+          <div class="stat-val" id="btWinrate">58.0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Profit-Faktor</div>
+          <div class="stat-val" id="btPf">1.92</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Max. Drawdown</div>
+          <div class="stat-val" id="btDd">-4.6%</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Parameter & Markt-Auswahl (500+ Märkte)</h2>
+          <p class="muted" style="margin-bottom:12px;">Wähle einen Markt aus der Liste oder gib ein beliebiges Symbol ein (z. B. XAUUSD, US30, NAS100, EURUSD, BTCUSD).</p>
+          <div class="field-row">
+            <div class="field">
+              <label for="btMarket">Markt / Symbol</label>
+              <input id="btMarket" list="marketList" value="XAU/USD (Gold)" />
+              <datalist id="marketList">
+                <option value="XAU/USD (Gold)"></option>
+                <option value="XAG/USD (Silber)"></option>
+                <option value="US30 (Dow Jones)"></option>
+                <option value="NAS100 (Nasdaq)"></option>
+                <option value="GER40 (DAX)"></option>
+                <option value="EUR/USD"></option>
+                <option value="GBP/USD"></option>
+                <option value="USD/JPY"></option>
+                <option value="BTC/USD"></option>
+                <option value="USOIL (WTI)"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="btSession">Session-Fokus</label>
+              <select id="btSession">
+                <option value="london_ny">London & NY Overlap (XAU Fokus)</option>
+                <option value="london">London Open</option>
+                <option value="ny">New York Session</option>
+                <option value="all">24h Gesamtmarkt</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="btCapital">Startkapital ($)</label>
+              <input id="btCapital" type="number" value="10000" min="100" step="100" />
+            </div>
+            <div class="field">
+              <label for="btRisk">Risiko pro Trade (%)</label>
+              <input id="btRisk" type="number" value="1.0" min="0.1" max="10" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="btRr">Ziel-CRV (1 : X)</label>
+              <input id="btRr" type="number" value="2.2" min="0.5" max="10" step="0.1" />
+            </div>
+            <div class="field">
+              <label for="btTrades">Anzahl Trades</label>
+              <input id="btTrades" type="number" value="50" min="10" max="300" step="5" />
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%" onclick="runBacktest()">Simulation berechnen</button>
+        </div>
+
+        <div class="card">
+          <h2>Equity-Kurve & Auswertung</h2>
+          <p class="muted" id="btSummary">Markt: XAU/USD (Gold) • 50 simulierte Trades mit 1.0% Risiko und 1:2.2 CRV.</p>
+          <div class="chart-box">
+            <canvas id="equityCanvas" width="520" height="220"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-1">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Bereich 2 von 4 • Analyse-Assistent</div>
+          <h1>Wall-Street-KI</h1>
+        </div>
+        <button class="btn btn-sm" onclick="clearChat()">Chat zurücksetzen</button>
+      </div>
+
+      <div class="card">
+        <div class="chip-row">
+          <button class="chip" onclick="askPreset('Wie bereite ich XAU/USD vor der New-York-Session sauber vor?')">XAU/USD NY-Vorbereitung</button>
+          <button class="chip" onclick="askPreset('Wie berechne ich meine Lot-Größe bei 1% Risiko und 3.50$ Stop-Loss?')">Lot-Größe & Risiko</button>
+          <button class="chip" onclick="askPreset('Was muss ich bei hohen News wie CPI oder Zinsentscheid in Gold beachten?')">Gold & High-Impact News</button>
+          <button class="chip" onclick="askPreset('Gib mir eine kurze Checkliste gegen Overtrading nach einem Verlust.')">Schutz vor Overtrading</button>
+        </div>
+
+        <div class="chat-log" id="chatLog">
+          <div class="msg ai">
+            <strong>Wall-Street-KI:</strong> Bereit. Stell mir eine Frage zu XAU/USD-Marktstruktur, Session-Timing, Risikomanagement oder deiner Trade-Nachbereitung.
+          </div>
+        </div>
+
+        <form onsubmit="sendAiMessage(event)" style="display:flex; gap:8px;">
+          <input id="aiInput" type="text" placeholder="Frage an die Wall-Street-KI eingeben..." style="flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg);" required />
+          <button type="submit" class="btn btn-primary">Senden</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-2">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Bereich 3 von 4 • Makro & Volatilität</div>
+          <h1>Markt-News & Kalender</h1>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-sm" onclick="filterNews('all')">Alle</button>
+          <button class="btn btn-sm" onclick="filterNews('high')">High Impact</button>
+          <button class="btn btn-sm" onclick="filterNews('gold')">XAU/USD Fokus</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <section class="view-panel" id="view-3">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Bereich 4 von 4 • Lokal gespeichert</div>
+          <h1>Trading-Journal</h1>
+        </div>
+        <button class="btn btn-sm" onclick="exportJournal()">CSV exportieren</button>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-box">
+          <div class="stat-label">Erfasste Trades</div>
+          <div class="stat-val" id="jCount">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Winrate</div>
+          <div class="stat-val" id="jWinrate">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gesamt-PnL ($)</div>
+          <div class="stat-val" id="jPnl">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Regel-Disziplin</div>
+          <div class="stat-val" id="jDiscipline">100%</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Neuen Trade eintragen</h2>
+          <form onsubmit="addJournalEntry(event)">
+            <div class="field-row">
+              <div class="field">
+                <label for="jPair">Markt</label>
+                <input id="jPair" type="text" value="XAU/USD" required />
+              </div>
+              <div class="field">
+                <label for="jDir">Richtung</label>
+                <select id="jDir">
+                  <option value="Long">Long</option>
+                  <option value="Short">Short</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="jResult">Ergebnis ($)</label>
+                <input id="jResult" type="number" step="0.01" placeholder="z. B. 140 oder -50" required />
+              </div>
+              <div class="field">
+                <label for="jRules">Regeln eingehalten?</label>
+                <select id="jRules">
+                  <option value="Ja">Ja (Plan befolgt)</option>
+                  <option value="Nein">Nein (Regelbruch)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="jNote">Setup & Notiz</label>
+              <input id="jNote" type="text" placeholder="z. B. NY Open Liquidity Sweep, sauberer SL" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">Trade im Journal speichern</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Letzte Einträge</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Markt</th>
+                  <th>Richtung</th>
+                  <th>PnL</th>
+                  <th>Regeln</th>
+                  <th>Notiz</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="journalBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        © <span id="year"></span> <strong>HG TRADES</strong> — Henry Gensheimer •
+        <a href="index.html">Zur Website</a> •
+        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">@hg.trades</a>
+      </div>
+      <div class="footer-links">
+        <button onclick="openModal('access')">Abo & VIP-Code</button>
+        <button onclick="openModal('imprint')">Impressum</button>
+        <button onclick="openModal('privacy')">Datenschutz</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Abo & Zugang</h3>
+        <button class="btn btn-sm" onclick="closeModal()">Schließen</button>
+      </div>
+      <div id="modalBody" class="muted"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const manifestData = {
+      name: "HG TRADES App",
+      short_name: "HG TRADES",
+      start_url: "./app.html",
+      display: "standalone",
+      background_color: "#07080A",
+      theme_color: "#07080A",
+      description: "HG Trades App: Backtester (500+ Märkte), Wall-Street-KI, News & Journal."
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installAppBtn').style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installAppBtn').style.display = 'none';
+    }
+
+    function switchView(index) {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('nav-' + i).classList.toggle('active', i === index);
+        document.getElementById('view-' + i).classList.toggle('active', i === index);
+      }
+      if (index === 0) runBacktest();
+    }
+
+    const VIP_CODES = ['HG-MASTERCLASS', 'HG-MENTORING', 'HG-VIP2026', 'HENRY100'];
+    const STORAGE_KEY_ACCESS = 'hg_trades_access_v1';
+    const STORAGE_KEY_STRIPE = 'hg_trades_stripe_link_v1';
+
+    function getAccessState() {
+      const raw = localStorage.getItem(STORAGE_KEY_ACCESS);
+      if (raw) return JSON.parse(raw);
+      const init = {
+        type: 'trial',
+        startedAt: Date.now(),
+        code: ''
+      };
+      localStorage.setItem(STORAGE_KEY_ACCESS, JSON.stringify(init));
+      return init;
+    }
+
+    function updateAccessUI() {
+      const state = getAccessState();
+      const badge = document.getElementById('accessBadge');
+      const lockBanner = document.getElementById('lockBanner');
+
+      if (state.type === 'vip') {
+        badge.textContent = `VIP aktiv (${state.code})`;
+        badge.classList.add('vip');
+        lockBanner.classList.remove('show');
+        return;
+      }
+
+      if (state.type === 'pro') {
+        badge.textContent = 'Abo aktiv (10 € / Monat)';
+        badge.classList.add('vip');
+        lockBanner.classList.remove('show');
+        return;
+      }
+
+      const elapsedMs = Date.now() - state.startedAt;
+      const totalMs = 24 * 60 * 60 * 1000;
+      const remainingMs = totalMs - elapsedMs;
+
+      if (remainingMs > 0) {
+        const hrs = Math.ceil(remainingMs / (1000 * 60 * 60));
+        badge.textContent = `24h-Test (${hrs}h übrig)`;
+        badge.classList.remove('vip');
+        lockBanner.classList.remove('show');
+      } else {
+        badge.textContent = 'Test abgelaufen';
+        badge.classList.remove('vip');
+        lockBanner.classList.add('show');
+      }
+    }
+
+    function redeemVipCode(e) {
+      e.preventDefault();
+      const input = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+      const msg = document.getElementById('vipMsg');
+      if (VIP_CODES.includes(input)) {
+        localStorage.setItem(STORAGE_KEY_ACCESS, JSON.stringify({
+          type: 'vip',
+          startedAt: Date.now(),
+          code: input
+        }));
+        updateAccessUI();
+        msg.innerHTML = `<span style="color:var(--ok); font-weight:600;">Code akzeptiert! Kostenloser Vollzugang (${input}) freigeschaltet.</span>`;
+      } else {
+        msg.innerHTML = `<span style="color:var(--danger);">Ungültiger Code. Bitte prüfe deinen Code aus der Master Class oder dem 1:1 Mentoring.</span>`;
+      }
+    }
+
+    function saveStripeLink(e) {
+      e.preventDefault();
+      const url = document.getElementById('stripeUrlInput').value.trim();
+      localStorage.setItem(STORAGE_KEY_STRIPE, url);
+      openModal('access');
+    }
+
+    function startCheckout() {
+      const savedStripe = localStorage.getItem(STORAGE_KEY_STRIPE);
+      if (savedStripe && savedStripe.startsWith('http')) {
+        window.open(savedStripe, '_blank', 'noopener');
+      } else {
+        alert('Hinweis für Henry: Hinterlege unten unter "Anbieter-Setup" deinen Stripe Payment Link für 10 € / Monat, dann öffnet dieser Button direkt dein Zahlungsfenster.');
+      }
+    }
+
+    function runBacktest() {
+      const market = document.getElementById('btMarket').value || 'XAU/USD';
+      const capital = Math.max(100, parseFloat(document.getElementById('btCapital').value) || 10000);
+      const riskPct = Math.max(0.1, parseFloat(document.getElementById('btRisk').value) || 1.0);
+      const rr = Math.max(0.5, parseFloat(document.getElementById('btRr').value) || 2.0);
+      const trades = Math.min(300, Math.max(10, parseInt(document.getElementById('btTrades').value, 10) || 50));
+
+      let seed = market.split('').reduce((a, c) => a + c.charCodeAt(0), 0) + trades + Math.round(rr * 10);
+      function rand() {
+        seed = (seed * 9301 + 49297) % 233280;
+        return seed / 233280;
+      }
+
+      const winProb = Math.min(0.68, Math.max(0.36, 0.66 - (rr - 1.5) * 0.08));
+      let eq = capital;
+      let peak = capital;
+      let maxDd = 0;
+      let wins = 0;
+      let grossWin = 0;
+      let grossLoss = 0;
+      const curve = [capital];
+
+      for (let i = 0; i < trades; i++) {
+        const riskAmt = eq * (riskPct / 100);
+        if (rand() < winProb) {
+          const gain = riskAmt * rr;
+          eq += gain;
+          wins++;
+          grossWin += gain;
+        } else {
+          eq -= riskAmt;
+          grossLoss += riskAmt;
+        }
+        if (eq > peak) peak = eq;
+        const dd = ((peak - eq) / peak) * 100;
+        if (dd > maxDd) maxDd = dd;
+        curve.push(eq);
+      }
+
+      const winrate = (wins / trades) * 100;
+      const pf = grossLoss > 0 ? (grossWin / grossLoss) : 2.5;
+
+      document.getElementById('btFinal').textContent = '$' + eq.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      document.getElementById('btWinrate').textContent = winrate.toFixed(1) + '%';
+      document.getElementById('btPf').textContent = pf.toFixed(2);
+      document.getElementById('btDd').textContent = '-' + maxDd.toFixed(1) + '%';
+      document.getElementById('btSummary').textContent =
+        `Markt: ${market} • ${trades} Trades • Risiko ${riskPct.toFixed(1)}% • CRV 1:${rr.toFixed(1)}`;
+
+      drawEquity(curve);
+    }
+
+    function drawEquity(points) {
+      const canvas = document.getElementById('equityCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const min = Math.min(...points) * 0.99;
+      const max = Math.max(...points) * 1.01;
+      const span = Math.max(1, max - min);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+      ctx.lineWidth = 1;
+      for (let g = 1; g <= 3; g++) {
+        const y = (h / 4) * g;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#E5B84B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      points.forEach((val, idx) => {
+        const x = (idx / (points.length - 1)) * (w - 20) + 10;
+        const y = h - 14 - ((val - min) / span) * (h - 28);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function getAiReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes('lot') || text.includes('risiko') || text.includes('stop')) {
+        return 'Für XAU/USD gilt als Standard-Richtwert: 1.00 Lot bewegt sich um ca. $100 pro $1.00 Goldpreis-Änderung. Formel: Max. Verlust ($) ÷ (Stop-Loss in $ × 100). Beispiel: $50 Risiko bei $3.50 Stop-Loss ergibt 0.14 Lots.';
+      }
+      if (text.includes('news') || text.includes('cpi') || text.includes('zins') || text.includes('nfp')) {
+        return 'Bei High-Impact-News (CPI, FOMC/Zinsen, NFP) weiten Broker oft den Spread in XAU/USD aus. Warte nach dem Impuls erst ab, bis sich Liquidität und Struktur beruhigt haben, statt direkt in den ersten Spike zu springen.';
+      }
+      if (text.includes('overtrading') || text.includes('verlust') || text.includes('checkliste')) {
+        return '3 Regeln gegen Overtrading: (1) Festes Tagesverlustlimit definieren, (2) Nach einem Verlust mindestens 15 Minuten Pause vom Chart, (3) Einstieg nur, wenn alle Punkte deiner Session-Checkliste erfüllt sind.';
+      }
+      return 'Fokus für XAU/USD: Prüfe zuerst die übergeordnete Tagesstruktur, markiere London-/NY-Hochs und -Tiefs und handle nur Setups mit klarem Stop-Loss und sauberem Chance-Risiko-Verhältnis.';
+    }
+
+    function appendMsg(sender, text) {
+      const log = document.getElementById('chatLog');
+      const div = document.createElement('div');
+      div.className = 'msg ' + (sender === 'user' ? 'user' : 'ai');
+      div.innerHTML = sender === 'user'
+        ? `<strong>Du:</strong> ${escapeHtml(text)}`
+        : `<strong>Wall-Street-KI:</strong> ${escapeHtml(text)}`;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const val = input.value.trim();
+      if (!val) return;
+      appendMsg('user', val);
+      input.value = '';
+      setTimeout(() => appendMsg('ai', getAiReply(val)), 220);
+    }
+
+    function askPreset(prompt) {
+      appendMsg('user', prompt);
+      setTimeout(() => appendMsg('ai', getAiReply(prompt)), 200);
+    }
+
+    function clearChat() {
+      document.getElementById('chatLog').innerHTML =
+        '<div class="msg ai"><strong>Wall-Street-KI:</strong> Chat zurückgesetzt. Welche XAU/USD- oder Risiko-Frage möchtest du prüfen?</div>';
+    }
+
+    const NEWS_ITEMS = [
+      { time: '14:30 CET', pair: 'USD / XAU', title: 'US-Inflationsdaten (CPI) & Kernrate', impact: 'high', note: 'Hohe Volatilität in Gold (XAU/USD) und US-Renditen erwartet.' },
+      { time: '15:30 CET', pair: 'US30 / NAS100', title: 'US-Börseneröffnung (New York Cash Open)', impact: 'gold', note: 'Starker Liquiditätszufluss in Gold und US-Indizes.' },
+      { time: '16:00 CET', pair: 'USD / XAU', title: 'ISM Einkaufsmanagerindex & Verbrauchervertrauen', impact: 'med', note: 'Achte auf schnelle Richtungswechsel an Tageshochs/-tiefs.' },
+      { time: '20:00 CET', pair: 'USD / XAU', title: 'FOMC-Protokoll / Notenbank-Statements', impact: 'high', note: 'Zinserwartungen beeinflussen den Goldpreis unmittelbar.' }
+    ];
+
+    function filterNews(mode) {
+      const list = document.getElementById('newsList');
+      const items = NEWS_ITEMS.filter(item => {
+        if (mode === 'all') return true;
+        if (mode === 'high') return item.impact === 'high';
+        return item.pair.includes('XAU');
+      });
+
+      list.innerHTML = items.map(item => `
+        <div class="news-item">
+          <div>
+            <div style="font-size:0.78rem; color:var(--accent); font-weight:700; margin-bottom:3px;">${item.time} • ${item.pair}</div>
+            <div style="font-weight:600; margin-bottom:4px;">${item.title}</div>
+            <div class="muted">${item.note}</div>
+          </div>
+          <span class="impact ${item.impact === 'high' ? 'impact-high' : 'impact-med'}">
+            ${item.impact === 'high' ? 'HIGH IMPACT' : 'XAU / MEDIUM'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    const STORAGE_KEY_JOURNAL = 'hg_trades_journal_v1';
+
+    function getJournal() {
+      const raw = localStorage.getItem(STORAGE_KEY_JOURNAL);
+      if (raw) return JSON.parse(raw);
+      const sample = [
+        { pair: 'XAU/USD', dir: 'Long', pnl: 145.0, rules: 'Ja', note: 'NY Session Pullback auf Strukturzone' },
+        { pair: 'XAU/USD', dir: 'Short', pnl: -50.0, rules: 'Ja', note: 'Sauberer Stop-Loss ohne Nachkaufen' }
+      ];
+      localStorage.setItem(STORAGE_KEY_JOURNAL, JSON.stringify(sample));
+      return sample;
+    }
+
+    function renderJournal() {
+      const entries = getJournal();
+      const body = document.getElementById('journalBody');
+      let wins = 0;
+      let totalPnl = 0;
+      let ruleOk = 0;
+
+      entries.forEach(e => {
+        if (e.pnl > 0) wins++;
+        totalPnl += Number(e.pnl);
+        if (e.rules === 'Ja') ruleOk++;
+      });
+
+      document.getElementById('jCount').textContent = entries.length;
+      document.getElementById('jWinrate').textContent = entries.length ? Math.round((wins / entries.length) * 100) + '%' : '0%';
+      document.getElementById('jPnl').textContent = (totalPnl >= 0 ? '+$' : '-$') + Math.abs(totalPnl).toFixed(2);
+      document.getElementById('jDiscipline').textContent = entries.length ? Math.round((ruleOk / entries.length) * 100) + '%' : '100%';
+
+      body.innerHTML = entries.map((e, idx) => `
+        <tr>
+          <td><strong>${escapeHtml(e.pair)}</strong></td>
+          <td>${escapeHtml(e.dir)}</td>
+          <td style="color:${e.pnl >= 0 ? 'var(--ok)' : 'var(--danger)'}; font-weight:600;">
+            ${e.pnl >= 0 ? '+$' : '-$'}${Math.abs(e.pnl).toFixed(2)}
+          </td>
+          <td>${escapeHtml(e.rules)}</td>
+          <td>${escapeHtml(e.note)}</td>
+          <td><button class="btn btn-sm" onclick="deleteJournalEntry(${idx})">×</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addJournalEntry(e) {
+      e.preventDefault();
+      const entries = getJournal();
+      entries.unshift({
+        pair: document.getElementById('jPair').value.trim().toUpperCase(),
+        dir: document.getElementById('jDir').value,
+        pnl: parseFloat(document.getElementById('jResult').value) || 0,
+        rules: document.getElementById('jRules').value,
+        note: document.getElementById('jNote').value.trim()
+      });
+      localStorage.setItem(STORAGE_KEY_JOURNAL, JSON.stringify(entries));
+      document.getElementById('jResult').value = '';
+      document.getElementById('jNote').value = '';
+      renderJournal();
+    }
+
+    function deleteJournalEntry(idx) {
+      const entries = getJournal();
+      entries.splice(idx, 1);
+      localStorage.setItem(STORAGE_KEY_JOURNAL, JSON.stringify(entries));
+      renderJournal();
+    }
+
+    function exportJournal() {
+      const entries = getJournal();
+      const rows = [['Markt', 'Richtung', 'PnL', 'Regeln', 'Notiz'], ...entries.map(e => [e.pair, e.dir, e.pnl, e.rules, e.note])];
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hg-trades-journal.csv';
+      a.click();
+    }
+
+    function openModal(type) {
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      const savedStripe = localStorage.getItem(STORAGE_KEY_STRIPE) || '';
+
+      if (type === 'access') {
+        title.textContent = 'HG Trades App — Abo (10 €/Monat) & VIP-Code';
+        body.innerHTML = `
+          <p style="margin-bottom:12px;">
+            <strong>24h-Testzugang</strong> inklusive. Danach kostet die App regulär <strong>10 € / Monat</strong>. Teilnehmer der <strong>Master Class</strong> und des <strong>1:1 Mentorings</strong> erhalten mit ihrem persönlichen Code kostenlosen Zugang.
+          </p>
+
+          <div class="stat-box" style="margin-bottom:14px;">
+            <div style="font-weight:600; color:var(--text); margin-bottom:6px;">Option A: Reguläres Abo (10 € / Monat)</div>
+            <p style="font-size:0.84rem; margin-bottom:10px;">Direkte Freischaltung über das hinterlegte Zahlungskonto.</p>
+            <button class="btn btn-primary" onclick="startCheckout()">Abo für 10 € / Monat abschließen</button>
+          </div>
+
+          <div class="stat-box" style="margin-bottom:14px;">
+            <div style="font-weight:600; color:var(--text); margin-bottom:6px;">Option B: VIP-Code (Master Class / 1:1 Mentoring)</div>
+            <form onsubmit="redeemVipCode(event)" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input id="vipCodeInput" type="text" placeholder="Code eingeben (z. B. HG-MASTERCLASS)" style="flex:1; min-width:190px; padding:9px 11px; border-radius:8px; border:1px solid var(--line-strong); background:var(--bg);" required />
+              <button type="submit" class="btn btn-ok">Code einlösen</button>
+            </form>
+            <div id="vipMsg" style="margin-top:8px; font-size:0.83rem;"></div>
+          </div>
+
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer; font-weight:600; color:var(--text);">Anbieter-Setup (Henry): Zahlungskonto verbinden</summary>
+            <form onsubmit="saveStripeLink(event)" style="margin-top:10px;">
+              <div class="field">
+                <label for="stripeUrlInput">Dein Stripe Payment Link für das 10 € / Monat Abo</label>
+                <input id="stripeUrlInput" type="url" value="${escapeHtml(savedStripe)}" placeholder="https://buy.stripe.com/..." required />
+              </div>
+              <button type="submit" class="btn btn-sm">Zahlungslink speichern</button>
+            </form>
+          </details>
+        `;
+      } else if (type === 'imprint') {
+        title.textContent = 'Impressum';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;"><strong>Angaben gemäß § 5 DDG</strong><br/>HG TRADES — Henry Gensheimer<br/>Rheinland-Pfalz, Deutschland</p>
+          <p style="margin-bottom:10px;"><strong>Kontakt</strong><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a></p>
+          <p><strong>Risikohinweis:</strong> Alle Inhalte und Tools dienen ausschließlich Informations- und Bildungszwecken und stellen keine Anlageberatung dar.</p>
+        `;
+      } else if (type === 'privacy') {
+        title.textContent = 'Datenschutz';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;">Beim Aufruf über GitHub Pages werden technisch erforderliche Verbindungsdaten verarbeitet. Journal-Einträge und Zugangsstatus werden lokal in deinem Browser (localStorage) gespeichert.</p>
+          <p>Bei Nutzung externer Zahlungs- oder Social-Media-Dienste (z. B. Stripe, Instagram) gelten zusätzlich deren Datenschutzbestimmungen.</p>
+        `;
+      }
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeOnBackdrop(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    updateAccessUI();
+    runBacktest();
+    filterNews('all');
+    renderJournal();
+  </script>
+</body>
+</html>
