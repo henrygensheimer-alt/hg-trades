@@ -1,23 +1,24 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0E11" />
+  <meta name="theme-color" content="#07080A" />
   <meta name="apple-mobile-web-app-title" content="HG TRADES" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>HG TRADES — XAU/USD Trading, App & Mentoring | Henry Gensheimer</title>
+  <title>HG TRADES — Henry Gensheimer</title>
   <style>
     :root {
-      --bg: #0B0E11;
-      --surface: #131722;
-      --surface-2: #191E2B;
-      --text: #E6E9EF;
-      --muted: #8E97A6;
-      --line: #232936;
-      --line-strong: #343D50;
+      --bg: #07080A;
+      --surface: #0E1014;
+      --surface-2: #15181F;
+      --text: #F5F7FA;
+      --muted: #9AA2B1;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
       --accent: #E5B84B;
-      --accent-soft: rgba(229, 184, 75, 0.12);
+      --accent-soft: rgba(229, 184, 75, 0.13);
       --bull: #089981;
     }
 
@@ -27,7 +28,7 @@
       overflow-x: hidden;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       -webkit-text-size-adjust: 100%;
@@ -39,18 +40,18 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
       padding-left: max(18px, env(safe-area-inset-left));
       padding-right: max(18px, env(safe-area-inset-right));
     }
 
-    /* Sticky Header */
+    /* Top Bar mit Logo, Social Media & App-Link */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 14, 17, 0.92);
+      background: rgba(7, 8, 10, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
@@ -58,46 +59,88 @@
       padding-bottom: 12px;
     }
 
-    .nav-row {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo-link {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      letter-spacing: 0.07em;
-      font-size: 0.92rem;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
     }
 
-    .brand-logo {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: #FFFFFF;
       color: #000000;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
+      letter-spacing: -0.04em;
       flex-shrink: 0;
     }
 
-    .nav-links {
-      display: flex;
+    .social-top {
+      display: inline-flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    @media (max-width: 760px) {
-      .nav-links { display: none; }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .social-pill:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 6px 4px;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .nav-link { display: none; }
     }
 
     .btn {
@@ -105,127 +148,129 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 9px;
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
       text-align: center;
     }
 
+    .btn:hover { background: #1c2029; }
+
     .btn-primary {
       background: var(--accent);
-      color: #0B0E11;
+      color: #07080A;
       border-color: var(--accent);
     }
 
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-primary:hover { filter: brightness(1.06); background: var(--accent); }
+
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; }
 
     /* Hero */
     .hero {
-      padding: 44px 0 38px;
+      padding: 46px 0 38px;
       border-bottom: 1px solid var(--line);
     }
 
-    .pill {
+    .eyebrow {
       display: inline-block;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(229, 184, 75, 0.25);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
 
     h1 {
-      font-size: clamp(1.85rem, 6.5vw, 3.1rem);
+      font-size: clamp(1.85rem, 6vw, 2.95rem);
       line-height: 1.15;
       letter-spacing: -0.02em;
       margin-bottom: 14px;
-      max-width: 780px;
+      max-width: 760px;
     }
 
-    .hero-sub {
+    .lead {
       color: var(--muted);
-      font-size: clamp(0.98rem, 2.8vw, 1.12rem);
+      font-size: clamp(0.98rem, 2.6vw, 1.08rem);
       max-width: 650px;
       margin-bottom: 24px;
     }
 
-    .hero-actions {
+    .hero-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
     @media (max-width: 520px) {
-      .hero-actions .btn { width: 100%; }
-    }
-
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 28px;
-    }
-
-    @media (max-width: 720px) {
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 13px 14px;
-    }
-
-    .kpi strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .kpi span {
-      font-size: 0.78rem;
-      color: var(--muted);
+      .hero-btns .btn { width: 100%; }
     }
 
     /* Sections */
     section {
-      padding: 42px 0;
+      padding: 40px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .sec-kicker {
+    .sec-tag {
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
       font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
       margin-bottom: 6px;
     }
 
     h2 {
-      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      font-size: clamp(1.38rem, 4.2vw, 1.9rem);
       line-height: 1.2;
       margin-bottom: 10px;
     }
 
-    .sec-lead {
+    .sec-desc {
       color: var(--muted);
-      font-size: 0.95rem;
-      max-width: 680px;
-      margin-bottom: 22px;
+      font-size: 0.94rem;
+      max-width: 660px;
+      margin-bottom: 20px;
     }
 
+    /* Lebenslauf */
+    .cv-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .cv-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 18px;
+    }
+
+    .cv-period {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .cv-card h3 {
+      font-size: 1.04rem;
+      margin-bottom: 6px;
+    }
+
+    .cv-card p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    /* Grids */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -253,97 +298,67 @@
       gap: 14px;
     }
 
-    .card.featured {
+    .card.highlight {
       border-color: rgba(229, 184, 75, 0.45);
       background: linear-gradient(180deg, rgba(229, 184, 75, 0.06), var(--surface));
     }
 
-    .card h3 { font-size: 1.08rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: 0.9rem; }
+    .card h3 { font-size: 1.06rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.89rem; }
 
     .price {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 800;
       margin: 6px 0;
     }
 
     .price span {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--muted);
     }
 
-    .list {
+    .check-list {
       list-style: none;
       display: grid;
-      gap: 8px;
-      font-size: 0.88rem;
-      color: var(--text);
+      gap: 7px;
+      font-size: 0.87rem;
       margin-top: 8px;
     }
 
-    .list li::before {
+    .check-list li::before {
       content: "✓ ";
       color: var(--bull);
       font-weight: 700;
     }
 
-    /* Timeline / Stationen */
-    .timeline {
-      display: grid;
-      gap: 12px;
-    }
-
-    .step-item {
+    /* App Test Box */
+    .app-test-box {
       background: var(--surface);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .device-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .device-tag {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 16px 18px;
-    }
-
-    .step-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 3px;
-    }
-
-    /* FAQ */
-    .faq-list {
-      display: grid;
-      gap: 10px;
-    }
-
-    details.faq {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    details.faq summary {
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    details.faq p {
-      margin-top: 8px;
+      font-size: 0.76rem;
       color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Risk Box */
-    .risk-note {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 24px;
     }
 
     /* Footer */
@@ -374,7 +389,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(0, 0, 0, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -385,7 +400,7 @@
     .modal-backdrop.open { display: flex; }
 
     .modal {
-      width: min(560px, 100%);
+      width: min(540px, 100%);
       max-height: 86vh;
       overflow-y: auto;
       background: var(--surface);
@@ -404,139 +419,78 @@
 </head>
 <body>
   <header>
-    <div class="container nav-row">
-      <a href="#" class="brand">
-        <span class="brand-logo">HG</span>
-        <span>HG TRADES</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#app">HG Trades App</a>
-        <a href="#methodik">Methodik</a>
-        <a href="#programme">Ausbildung</a>
-        <a href="#ueber">Über Henry</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-      <a href="app.html" class="btn btn-primary btn-sm">App öffnen</a>
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="#" class="logo-link">
+          <span class="logo-mark">HG</span>
+          <span>HG TRADES</span>
+        </a>
+
+        <div class="social-top" aria-label="Social Media">
+          <a class="social-pill" href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram @hg.trades</a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a class="nav-link" href="#lebenslauf">Lebenslauf</a>
+        <a class="nav-link" href="#angebote">Angebote</a>
+        <a class="nav-link" href="#app-test">App testen</a>
+        <a class="btn btn-primary btn-sm" href="app.html">Zur App</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
     <div class="container hero">
-      <span class="pill">XAU/USD • Gold Trading & App</span>
-      <h1>Strukturiertes Gold-Trading & die eigene HG Trades App.</h1>
-      <p class="hero-sub">
-        Kein Signal-Verkauf und keine falschen Versprechen, sondern saubere Marktstruktur, klares Risikomanagement und echte Werkzeuge: Backtester, Wall-Street-KI, News-Kalender und Trading-Journal in einer App.
+      <span class="eyebrow">HG TRADES • Henry Gensheimer</span>
+      <h1>Gold-Trading (XAU/USD), Ausbildung & die HG Trades App.</h1>
+      <p class="lead">
+        Übersichtlich, strukturiert und praxisnah: Auf dieser Seite findest du meine Social-Media-Kanäle, meinen Lebenslauf, die Programme und den direkten Zugang zum Testen der HG Trades App auf iPhone, Handy, Laptop und Computer.
       </p>
-      <div class="hero-actions">
-        <a href="app.html" class="btn btn-primary">HG Trades App starten (24h gratis)</a>
-        <a href="#programme" class="btn">Ausbildung & Mentoring</a>
-      </div>
-
-      <div class="kpi-strip">
-        <div class="kpi">
-          <strong>XAU/USD Fokus</strong>
-          <span>Spezialisiert auf Gold-Sessions</span>
-        </div>
-        <div class="kpi">
-          <strong>500+ Märkte</strong>
-          <span>Im Candlestick-Backtester</span>
-        </div>
-        <div class="kpi">
-          <strong>24h Gratis-Test</strong>
-          <span>Danach 10 € / Monat</span>
-        </div>
-        <div class="kpi">
-          <strong>VIP inklusive</strong>
-          <span>Für Master Class & 1:1</span>
-        </div>
+      <div class="hero-btns">
+        <a href="app.html" class="btn btn-primary">App jetzt testen</a>
+        <a href="#lebenslauf" class="btn">Lebenslauf ansehen</a>
       </div>
     </div>
 
-    <!-- APP -->
-    <section id="app">
+    <!-- LEBENSLAUF -->
+    <section id="lebenslauf">
       <div class="container">
-        <div class="sec-kicker">Web-App für iPhone & Mac</div>
-        <h2>HG TRADES App — 4 Werkzeuge in einem System</h2>
-        <p class="sec-lead">
-          Optimiert für iPhone und Mac. Teste die App 24 Stunden kostenlos – danach 10 € / Monat oder kostenlos mit deinem Code aus der Master Class bzw. dem 1:1 Mentoring.
+        <div class="sec-tag">Werdegang & Fokus</div>
+        <h2>Lebenslauf</h2>
+        <p class="sec-desc">
+          Mein Weg vom Einstieg ins Trading und Web-Aufbau bis hin zu strukturierter Gold-Analyse und eigener Software.
         </p>
 
-        <div class="grid-2">
-          <div class="card">
-            <div>
-              <h3>1. TradingView Candlestick Backtester</h3>
-              <p>Simuliere Setups für XAU/USD, Indizes und Forex im Kerzenchart mit Trefferquote, Profit-Faktor, Drawdown und Equity-Kurve.</p>
-            </div>
-            <a href="app.html" class="btn btn-sm">Backtester öffnen</a>
+        <div class="cv-list">
+          <div class="cv-card">
+            <div class="cv-period">Aktuell</div>
+            <h3>Gründer & Trader — HG TRADES (XAU/USD)</h3>
+            <p>Fokus auf strukturiertes Gold-Trading (XAU/USD), Risikomanagement, Ausbildung über Master Class und 1:1 Mentoring sowie die Entwicklung der eigenen HG Trades Web-App.</p>
           </div>
 
-          <div class="card">
-            <div>
-              <h3>2. Wall-Street-KI & Risiko-Check</h3>
-              <p>Berechne Lot-Größen für XAU/USD, prüfe Session-Regeln und hole dir direktes Feedback zu deiner Trade-Disziplin.</p>
-            </div>
-            <a href="app.html" class="btn btn-sm">KI-Coach starten</a>
+          <div class="cv-card">
+            <div class="cv-period">Web & Digitales</div>
+            <h3>Webdesign, SEO & Digitale Projekte</h3>
+            <p>Aufbau moderner, sauberer Webseiten und Web-Anwendungen mit Fokus auf klare Gestaltung, schnelle Ladezeiten und gute Darstellung auf Smartphone und Desktop.</p>
           </div>
 
-          <div class="card">
-            <div>
-              <h3>3. Wirtschaftskalender & High-Impact News</h3>
-              <p>Behalte US-Inflationsdaten (CPI), Zinsentscheide (FOMC) und die New-York-Eröffnung rechtzeitig im Blick.</p>
-            </div>
-            <a href="app.html" class="btn btn-sm">News ansehen</a>
-          </div>
-
-          <div class="card">
-            <div>
-              <h3>4. Trading-Journal & CSV-Export</h3>
-              <p>Dokumentiere deine Trades lokal im Browser, tracke Winrate sowie Regel-Disziplin und exportiere alles als CSV.</p>
-            </div>
-            <a href="app.html" class="btn btn-sm">Journal öffnen</a>
+          <div class="cv-card">
+            <div class="cv-period">Schule & Alltag</div>
+            <h3>Schulische Laufbahn & Eigeninitiative</h3>
+            <p>Verbindung von schulischer Ausbildung, diszipliniertem Selbststudium und eigenständigen Projekten – mit klarem Anspruch an Struktur und Verlässlichkeit.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- METHODIK -->
-    <section id="methodik">
+    <!-- ANGEBOTE -->
+    <section id="angebote">
       <div class="container">
-        <div class="sec-kicker">Ansatz & Prinzipien</div>
-        <h2>Wie bei HG TRADES gearbeitet wird</h2>
-        <p class="sec-lead">
-          Fokus auf reproduzierbare Prozesse statt Bauchgefühl – damit jede Entscheidung vor dem Einstieg klar definiert ist.
-        </p>
-
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <h3>1. Struktur & Liquidität</h3>
-              <p>Übergeordnete Tagesstruktur bestimmen und wichtige Hochs sowie Tiefs der London- und New-York-Session markieren.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>2. Festes Risikomanagement</h3>
-              <p>Jeder Trade hat einen klaren Stop-Loss, eine exakt berechnete Positionsgröße und ein definiertes Chance-Risiko-Verhältnis.</p>
-            </div>
-          </div>
-          <div class="card">
-            <div>
-              <h3>3. Datengestützte Auswertung</h3>
-              <p>Backtesting und konsequentes Journaling zeigen objektiv, welche Setups funktionieren und wo Regelbrüche entstehen.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRAMME -->
-    <section id="programme">
-      <div class="container">
-        <div class="sec-kicker">Ausbildung & Zugang</div>
-        <h2>Programme & App-Zugang</h2>
-        <p class="sec-lead">
-          Nutze die App eigenständig im Monatsabo oder erhalte den kostenlosen Vollzugang über die Master Class bzw. das 1:1 Mentoring.
+        <div class="sec-tag">Übersicht</div>
+        <h2>App, Master Class & 1:1 Mentoring</h2>
+        <p class="sec-desc">
+          Alle Angebote im Überblick – mit direktem Weg in die App.
         </p>
 
         <div class="grid-3">
@@ -544,108 +498,68 @@
             <div>
               <h3>HG Trades App</h3>
               <div class="price">10 € <span>/ Monat</span></div>
-              <p>24 Stunden kostenlos testen, danach flexibel monatlich nutzbar.</p>
-              <ul class="list">
+              <p>24 Stunden kostenlos testen, danach monatlich.</p>
+              <ul class="check-list">
                 <li>Candlestick Backtester (500+ Märkte)</li>
                 <li>Wall-Street-KI & News-Kalender</li>
-                <li>Trading-Journal & CSV-Export</li>
+                <li>Trading-Journal mit CSV-Export</li>
               </ul>
             </div>
-            <a href="app.html" class="btn">App öffnen & testen</a>
+            <a href="app.html" class="btn">App öffnen</a>
           </div>
 
-          <div class="card featured">
+          <div class="card highlight">
             <div>
               <h3>Master Class</h3>
               <div class="price">Ausbildung <span>inkl. App</span></div>
-              <p>Strukturierter Aufbau für XAU/USD von den Grundlagen bis zum Regelwerk.</p>
-              <ul class="list">
-                <li>Kompletter XAU/USD-Lehrplan</li>
-                <li>Risiko- & Session-Management</li>
-                <li>Kostenloser VIP-Code für die HG Trades App</li>
+              <p>Schrittweiser Aufbau für XAU/USD und Regelwerk.</p>
+              <ul class="check-list">
+                <li>Marktstruktur & Session-Fokus</li>
+                <li>Risiko- & Positionsmanagement</li>
+                <li>Kostenloser VIP-Code für die App</li>
               </ul>
             </div>
-            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn btn-primary">Über Instagram anfragen</a>
+            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn btn-primary">Anfragen auf Instagram</a>
           </div>
 
           <div class="card">
             <div>
               <h3>1:1 Mentoring</h3>
               <div class="price">Persönlich <span>inkl. App</span></div>
-              <p>Direkte Zusammenarbeit, individuelles Feedback und gemeinsame Analyse.</p>
-              <ul class="list">
-                <li>1:1 Sessions & Journal-Reviews</li>
-                <li>Individueller Trading-Plan</li>
-                <li>Kostenloser VIP-Code für die HG Trades App</li>
+              <p>Individuelle Begleitung und gemeinsame Auswertung.</p>
+              <ul class="check-list">
+                <li>Persönliche Sessions & Feedback</li>
+                <li>Eigener Trading- & Risikoplan</li>
+                <li>Kostenloser VIP-Code für die App</li>
               </ul>
             </div>
-            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">1:1 Platz anfragen</a>
+            <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">Anfragen auf Instagram</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ÜBER HENRY -->
-    <section id="ueber">
+    <!-- APP TESTEN (VERLINKUNG UNTEN) -->
+    <section id="app-test" style="border-bottom:none;">
       <div class="container">
-        <div class="sec-kicker">Über den Gründer</div>
-        <h2>Henry Gensheimer — HG TRADES</h2>
-        <p class="sec-lead">
-          Spezialisiert auf XAU/USD (Gold), sauberes Risikomanagement und datenbasiertes Arbeiten. Auf Instagram unter <strong>@hg.trades</strong> teilt Henry transparente Einblicke in seinen Trading-Alltag und sein Mindset.
-        </p>
+        <div class="sec-tag">Direkter Einstieg</div>
+        <h2>App auf der Website testen</h2>
 
-        <div class="timeline">
-          <div class="step-item">
-            <div class="step-tag">Fokus & Spezialisierung</div>
-            <strong>XAU/USD Gold-Trading & Session-Struktur</strong>
-            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Konzentration auf einen Markt statt wahllosem Hin- und Herspringen zwischen dutzenden Währungspaaren.</p>
+        <div class="app-test-box">
+          <div style="max-width:620px;">
+            <h3 style="font-size:1.15rem; margin-bottom:6px;">HG TRADES App (24h kostenlos testen)</h3>
+            <p class="sec-desc" style="margin-bottom:0;">
+              Starte die App direkt hier über die Verlinkung – sauber angepasst für iPhone, andere Smartphones, Laptops und Computer.
+            </p>
+            <div class="device-tags">
+              <span class="device-tag">iPhone & Smartphones</span>
+              <span class="device-tag">Laptop & Computer</span>
+              <span class="device-tag">24h Gratis-Test</span>
+              <span class="device-tag">Danach 10 € / Monat</span>
+            </div>
           </div>
-          <div class="step-item">
-            <div class="step-tag">Transparenz</div>
-            <strong>Dokumentation statt Signal-Hype</strong>
-            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Keine verkauften Signale oder Setup-Versprechen – der Fokus liegt auf eigenständigem Verständnis, Disziplin und Risikokontrolle.</p>
-          </div>
-          <div class="step-item">
-            <div class="step-tag">Technologie</div>
-            <strong>Entwicklung der HG Trades App</strong>
-            <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Alle wichtigen Werkzeuge für Backtesting, News-Check und Journaling in einer schnellen Web-App für iPhone und Mac vereint.</p>
-          </div>
-        </div>
 
-        <div class="hero-actions" style="margin-top:20px;">
-          <a href="app.html" class="btn btn-primary">Zur HG Trades App</a>
-          <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">@hg.trades auf Instagram</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" style="border-bottom:none;">
-      <div class="container">
-        <div class="sec-kicker">Häufige Fragen</div>
-        <h2>FAQ</h2>
-
-        <div class="faq-list">
-          <details class="faq">
-            <summary>Wie funktioniert der 24-Stunden-Test der HG Trades App?</summary>
-            <p>Sobald du die App öffnest, startet automatisch dein kostenloser 24h-Testzugang für alle 4 Bereiche. Danach kannst du entweder das Monatsabo (10 € / Monat) aktivieren oder deinen VIP-Code einlösen.</p>
-          </details>
-          <details class="faq">
-            <summary>Wie bekomme ich die App kostenlos?</summary>
-            <p>Teilnehmer der Master Class und des 1:1 Mentorings erhalten einen persönlichen VIP-Code, mit dem die App dauerhaft ohne monatliche Gebühr freigeschaltet wird.</p>
-          </details>
-          <details class="faq">
-            <summary>Funktioniert die App auf dem iPhone und auf dem Mac?</summary>
-            <p>Ja. Öffne die App einfach in Safari und tippe auf „Zum Home-Bildschirm“ (iPhone) bzw. „Zum Dock hinzufügen“ (Mac) – sie läuft dann wie eine eigene App im Vollbild.</p>
-          </details>
-          <details class="faq">
-            <summary>Gibt es bei HG TRADES Trade-Signale oder Setups zum Kopieren?</summary>
-            <p>Nein. Es werden bewusst keine Signale oder fertigen Setups zum Kopieren angeboten. Ziel ist es, dass du selbstständig Marktstruktur und Risikomanagement verstehst und anwendest.</p>
-          </details>
-        </div>
-
-        <div class="risk-note">
-          <strong>Risikohinweis:</strong> Der Handel mit Differenzkontrakten (CFDs), Devisen und Rohstoffen wie Gold (XAU/USD) ist mit hohen Risiken verbunden und nicht für jeden Anleger geeignet. Alle Inhalte, Analysen und Tools von HG TRADES dienen ausschließlich Bildungs- und Informationszwecken und stellen keine Anlageberatung dar.
+          <a href="app.html" class="btn btn-primary">HG Trades App jetzt testen →</a>
         </div>
       </div>
     </section>
@@ -684,7 +598,7 @@
         body.innerHTML = `
           <p style="margin-bottom:10px;"><strong>Angaben gemäß § 5 DDG</strong><br/>HG TRADES — Henry Gensheimer<br/>Rheinland-Pfalz, Deutschland</p>
           <p style="margin-bottom:10px;"><strong>Kontakt</strong><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a></p>
-          <p><strong>Risikohinweis:</strong> Alle Inhalte und Tools dienen ausschließlich Bildungs- und Informationszwecken und stellen keine Anlageberatung dar.</p>
+          <p><strong>Risikohinweis:</strong> Alle Inhalte und Tools dienen ausschließlich Informations- und Bildungszwecken und stellen keine Anlageberatung dar.</p>
         `;
       } else {
         title.textContent = 'Datenschutz';
