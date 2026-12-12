@@ -50,7 +50,7 @@
       z-index: 40;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      background: rgba(7, 8, 10, 0.88);
+      background: rgba(7, 8, 10, 0.9);
       border-bottom: 1px solid var(--line);
     }
 
@@ -59,8 +59,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      min-height: 70px;
-      padding: 8px 0;
+      min-height: 72px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -74,33 +81,52 @@
       white-space: nowrap;
     }
 
-    .brand-logo {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #FFFFFF;
-      color: #07080A;
+    .hg-svg-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .social-bar {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: -0.04em;
-      flex-shrink: 0;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .social-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .social-chip:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--surface-2);
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 16px;
-      font-size: 0.86rem;
+      gap: 14px;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     .nav-links a:hover { color: var(--text); }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1080px) {
       .nav-links { display: none; }
     }
 
@@ -175,7 +201,7 @@
     .lead {
       color: var(--muted);
       font-size: clamp(0.98rem, 1.5vw, 1.05rem);
-      max-width: 68ch;
+      max-width: 70ch;
       margin-bottom: 24px;
     }
 
@@ -214,7 +240,7 @@
     }
 
     .metric-val {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
       margin-bottom: 5px;
     }
@@ -281,6 +307,46 @@
     ul.clean { list-style: none; display: grid; gap: 9px; margin: 14px 0 20px; }
     ul.clean li { font-size: 0.9rem; color: var(--muted); }
     ul.clean li::before { content: "• "; color: var(--accent); font-weight: bold; }
+
+    /* Zeitstrahl Lebenslauf */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      padding-left: 24px;
+      border-left: 2px solid rgba(229, 184, 75, 0.35);
+      margin-left: 8px;
+    }
+
+    .timeline-step {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .timeline-step::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+
+    .timeline-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 4px;
+    }
 
     /* Interactive Switch & Checklists */
     .switch-bar {
@@ -507,10 +573,24 @@
 <body>
   <header>
     <div class="container nav">
-      <a href="#top" class="brand">
-        <span class="brand-logo">HG</span>
-        <span>HG TRADES</span>
-      </a>
+      <div class="brand-left">
+        <a href="#top" class="brand">
+          <svg class="hg-svg-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="60" height="60" rx="14" fill="#11141B" stroke="rgba(229,184,75,0.45)" stroke-width="2"/>
+            <path d="M15 18V46M27 18V46M15 32H27" stroke="#F5F7FA" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M49 23.5C47.2 19.8 43.7 18 39.6 18C34.2 18 31 22.3 31 32C31 41.7 34.2 46 39.8 46C44.8 46 48.5 42.7 49.2 37.8H40.5V32.4H50V46" stroke="#E5B84B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>HG TRADES</span>
+        </a>
+
+        <div class="social-bar" aria-label="Social Media Kanäle">
+          <a class="social-chip" href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram</a>
+          <a class="social-chip" href="https://t.me/" target="_blank" rel="noopener">Telegram (Signale)</a>
+          <a class="social-chip" href="https://discord.gg/" target="_blank" rel="noopener">Discord</a>
+          <a class="social-chip" href="https://www.twitch.tv/" target="_blank" rel="noopener">Twitch (Live)</a>
+        </div>
+      </div>
+
       <nav class="nav-links">
         <a href="#lebenslauf">Lebenslauf</a>
         <a href="#switch">HG Switch</a>
@@ -519,8 +599,8 @@
         <a href="#angebote">Angebote</a>
         <a href="#tools">Rechner</a>
         <a href="#faq">FAQ</a>
-        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram</a>
       </nav>
+
       <div class="nav-actions">
         <button class="btn btn-sm" onclick="openModal('contact', 'Direkte Anfrage')">Kontakt</button>
         <a href="app.html" class="btn btn-primary btn-sm">App öffnen</a>
@@ -532,10 +612,10 @@
     <!-- Hero -->
     <section>
       <div class="container">
-        <div class="kicker">XAU/USD • Fintech & Broker-Struktur • Klare Regeln</div>
+        <div class="kicker">XAU/USD • VT Markets & Pinnex Capital • Klare Regeln</div>
         <h1>Strukturierter Gold-Handel ohne Lärm.</h1>
         <p class="lead">
-          Ich bin <strong>Henry Gensheimer</strong> (18 Jahre, aus Rheinland-Pfalz). Seit <strong>2 Jahren profitabel</strong> im <strong>XAU/USD</strong>-Markt aktiv – ausgebildet durch <strong>Mika (MS Trades)</strong>. Fokus auf sauberes Risikomanagement, reproduzierbare Session-Abläufe, die HG Trades App (10 €/Monat inkl. 24h-Test) und strukturiertes Mentoring.
+          Ich bin <strong>Henry Gensheimer</strong> (18 Jahre, aus Rheinland-Pfalz). Seit <strong>2 Jahren profitabel</strong> im <strong>XAU/USD</strong>-Markt aktiv – ausgebildet durch <strong>Mika (MS Trades)</strong>, gehandelt über <strong>VT Markets</strong> und den Funded-Anbieter <strong>Pinnex Capital</strong>. Fokus auf sauberes Risikomanagement, reproduzierbare Session-Abläufe, die HG Trades App (10 €/Monat inkl. 24h-Test) und strukturiertes Mentoring.
         </p>
         <div class="hero-actions">
           <a href="app.html" class="btn btn-primary">HG Trades App starten (24h gratis)</a>
@@ -551,42 +631,58 @@
             <div class="metric-label">Spezialisierung auf Gold in London- & New-York-Phasen</div>
           </div>
           <div class="card">
-            <div class="metric-val">2 Jahre</div>
-            <div class="metric-label">Profitable Marktphase mit klarem Risiko-Rahmen</div>
+            <div class="metric-val">VT Markets & Pinnex</div>
+            <div class="metric-label">Broker-Struktur mit VT Markets & Funded via Pinnex Capital</div>
           </div>
           <div class="card">
             <div class="metric-val">10 € / Monat</div>
             <div class="metric-label">HG Trades App inkl. 24h-Testzugang</div>
           </div>
           <div class="card">
-            <div class="metric-val">MS Trades</div>
-            <div class="metric-label">Ausgebildet durch Mika • Struktur vor Hype</div>
+            <div class="metric-val">2 Jahre • MS Trades</div>
+            <div class="metric-label">Profitable Marktphase • Ausgebildet durch Mika</div>
           </div>
         </div>
 
         <div class="risk-banner">
-          <strong>Risikohinweis:</strong> Der Handel mit Finanzinstrumenten wie Gold (XAU/USD), CFDs und Derivaten birgt erhebliche Verlustrisiken und ist nicht für jeden geeignet. Vergangene Ergebnisse oder profitable Phasen sind keine Garantie für zukünftige Erträge. Alle Inhalte auf dieser Seite dienen Informations- und Bildungszwecken und stellen keine Anlageberatung dar.
+          <strong>Risikohinweis:</strong> Der Handel mit Finanzinstrumenten wie Gold (XAU/USD), CFDs, Funded-Accounts und Derivaten birgt erhebliche Verlustrisiken und ist nicht für jeden geeignet. Vergangene Ergebnisse oder profitable Phasen sind keine Garantie für zukünftige Erträge. Alle Inhalte auf dieser Seite dienen Informations- und Bildungszwecken und stellen keine Anlageberatung dar.
         </div>
       </div>
     </section>
 
-    <!-- Lebenslauf & Vertrauens-Manifest -->
+    <!-- Lebenslauf (Zeitstrahl) & Vertrauens-Manifest -->
     <section id="lebenslauf">
       <div class="container">
         <div class="kicker">Werdegang & Grundsätze</div>
         <h2>Lebenslauf & Vertrauens-Manifest</h2>
-        <p class="lead">Nachvollziehbarer Hintergrund statt überzogener Versprechen: Wo ich herkomme, wie ich ausgebildet wurde und nach welchen festen Regeln ich arbeite.</p>
+        <p class="lead">Nachvollziehbarer Hintergrund als Zeitstrahl sowie die festen Grundsätze, nach denen ich arbeite.</p>
 
         <div class="grid-2">
           <div class="card">
-            <span class="tag">Lebenslauf</span>
+            <span class="tag">Lebenslauf • Zeitstrahl</span>
             <h3>Henry Gensheimer — 18 Jahre (Rheinland-Pfalz)</h3>
-            <ul class="clean">
-              <li><strong>Ausbildung durch Mika (MS Trades):</strong> Fundiertes Verständnis für Marktstruktur, Liquidität, Session-Verhalten und konsequentes Risikomanagement aufgebaut.</li>
-              <li><strong>2 Jahre profitabel im Markt:</strong> Kontinuierliche Weiterentwicklung auf XAU/USD mit Fokus auf saubere Einstiege, festes Risiko pro Trade und Verlustbegrenzung.</li>
-              <li><strong>Aufbau von HG Trades:</strong> Eigene Arbeitsabläufe, Journal-Struktur, Lot- & Risiko-Tools sowie die HG Trades App für News, Backtesting, Journal und Analyse-Unterstützung.</li>
-              <li><strong>Disziplin & Eigenverantwortung:</strong> Klare Trennung zwischen Vorbereitung, aktiver Ausführung und Nachbereitung ohne impulsives Overtrading.</li>
-            </ul>
+            <div class="timeline" style="margin-top:14px;">
+              <div class="timeline-step">
+                <div class="timeline-badge">Phase 01 • Grundlagen & Ausbildung</div>
+                <h3>Ausbildung durch Mika (MS Trades)</h3>
+                <p class="muted">Fundiertes Verständnis für Marktstruktur, Liquidität, Session-Verhalten und konsequentes Risikomanagement aufgebaut.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-badge">Phase 02 • Markt & Ausführung</div>
+                <h3>2 Jahre profitabel auf XAU/USD</h3>
+                <p class="muted">Kontinuierliche Weiterentwicklung im Gold-Handel mit VT Markets sowie Funded-Erfahrung über Pinnex Capital – Fokus auf saubere Einstiege und Verlustbegrenzung.</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-badge">Phase 03 • Werkzeuge & Community</div>
+                <h3>Aufbau von HG Trades & der HG Trades App</h3>
+                <p class="muted">Entwicklung eigener Routinen, Journal-Struktur, Lot-Rechner, Signal-Telegram, Discord, Twitch-Livestreams und der HG Trades App (News, Backtester 500+ Märkte, Journal, Wall-Street-KI).</p>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-badge">Phase 04 • Heute</div>
+                <h3>Strukturiertes Mentoring & Eigenverantwortung</h3>
+                <p class="muted">Klare Trennung zwischen Vorbereitung, Ausführung und Nachbereitung – ohne impulsives Overtrading oder leere Versprechen.</p>
+              </div>
+            </div>
           </div>
 
           <div class="card">
@@ -597,7 +693,7 @@
               <li><strong>2. Realismus statt Hype:</strong> Es gibt keine garantierten Gewinne oder magischen Abkürzungen. Konstanz entsteht durch Wiederholung und Disziplin.</li>
               <li><strong>3. Nachvollziehbare Prozesse:</strong> Jedes Setup braucht einen klaren Kontext, ein definiertes Risiko und eine dokumentierte Auswertung im Journal.</li>
               <li><strong>4. Transparente Preise & Leistungen:</strong> Die App kostet regulär 10 € / Monat (vorab 24 Stunden testbar) und ist in Master Class und 1:1 Mentoring inklusive.</li>
-              <li><strong>5. Direkter Austausch:</strong> Offene Kommunikation über <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a> ohne undurchsichtige Versprechen.</li>
+              <li><strong>5. Direkter Austausch:</strong> Offene Kommunikation über <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">Instagram @hg.trades</a>, Telegram, Discord und Twitch.</li>
             </ul>
           </div>
         </div>
@@ -669,25 +765,25 @@
       </div>
     </section>
 
-    <!-- Live-Trading -->
+    <!-- Live-Trading & Kanäle -->
     <section id="live">
       <div class="container">
-        <div class="kicker">Live-Markt & Community</div>
-        <h2>Live-Gold-Sessions</h2>
+        <div class="kicker">Live-Markt, Broker & Community</div>
+        <h2>Live-Gold-Sessions & Setup</h2>
         <p class="lead">
-          In den Live-Gold-Sessions steht nicht blindes Hinterhertraden im Vordergrund, sondern das Lesen der aktuellen XAU/USD-Struktur, das Abwarten auf saubere Gelegenheiten und das konsequente Einhalten des Risikolimits.
+          In den Live-Gold-Sessions (u. a. auf Twitch) sowie über Telegram, Discord und Instagram steht das saubere Lesen der XAU/USD-Struktur im Fokus – umgesetzt über <strong>VT Markets</strong> und Funded-Accounts bei <strong>Pinnex Capital</strong>.
         </p>
 
         <div class="grid-3">
           <div class="card">
-            <span class="tag">01 • Markt-Einordnung</span>
-            <h3>Struktur & Liquidität</h3>
-            <p class="muted">Gemeinsame Einordnung der übergeordneten Richtung, wichtiger Zonen und aktueller Marktphasen (Trend vs. Range).</p>
+            <span class="tag">01 • Markt & Broker</span>
+            <h3>XAU/USD • VT Markets & Pinnex Capital</h3>
+            <p class="muted">Klare Struktur- und Zonenanalyse für Gold mit sauberem Risikorahmen – sowohl im Live-Broker-Umfeld über VT Markets als auch bei Funded-Regeln über Pinnex Capital.</p>
           </div>
           <div class="card">
-            <span class="tag">02 • Geduld & Timing</span>
-            <h3>Selektive Ausführung</h3>
-            <p class="muted">Warum ein „Nicht-Traden“ in unklaren Phasen oft der beste Trade ist – und worauf bei einem Einstieg geachtet wird.</p>
+            <span class="tag">02 • Livestreams & Signale</span>
+            <h3>Twitch, Telegram & Discord</h3>
+            <p class="muted">Livestreams auf Twitch, Signal-Updates in der Telegram-Gruppe und Austausch mit der Community auf Discord.</p>
           </div>
           <div class="card">
             <span class="tag">03 • Updates & Austausch</span>
@@ -896,7 +992,7 @@
             Max. Verlust pro Trade: <strong>$50.00</strong> • Empfohlene Positionsgröße: <strong>0.14 Lots</strong>
           </div>
           <p class="muted" style="margin-top:10px;">
-            Hinweis: Prüfe im MetaTrader / Broker-Kontraktspezifikationen immer den genauen Tick-/Pip-Wert deines Brokers, da Kontraktgrößen und Währungen abweichen können.
+            Hinweis: Prüfe im MetaTrader / Broker-Kontraktspezifikationen (z. B. VT Markets oder Pinnex Capital) immer den genauen Tick-/Pip-Wert deines Kontos, da Kontraktgrößen und Währungen abweichen können.
           </p>
         </div>
       </div>
@@ -917,12 +1013,12 @@
             <p>Die App vereint <strong>Backtester (über 500 Märkte)</strong>, <strong>Wall-Street-KI</strong>, <strong>News & Wirtschaftskalender</strong> sowie das <strong>Trading-Journal</strong> in einer Oberfläche.</p>
           </details>
           <details class="faq-item">
-            <summary>Für welche Geräte ist die Website und die App optimiert?</summary>
-            <p>Sowohl diese Website als auch <code>app.html</code> sind für <strong>iPhone, iPad Air, andere Smartphones, Laptops und Computer</strong> ausgelegt und lassen sich über Safari zum Home-Bildschirm bzw. Dock hinzufügen.</p>
+            <summary>Welche Broker & Kanäle nutzt HG TRADES?</summary>
+            <p>Gehandelt wird XAU/USD über <strong>VT Markets</strong> und Funded-Accounts über <strong>Pinnex Capital</strong>. Für Community, Signale und Livestreams sind <strong>Instagram (@hg.trades)</strong>, <strong>Telegram</strong>, <strong>Discord</strong> und <strong>Twitch</strong> angebunden.</p>
           </details>
           <details class="faq-item">
-            <summary>Wie kann ich Kontakt aufnehmen oder eine Frage stellen?</summary>
-            <p>Über den Button <strong>Kontakt</strong> oben rechts oder direkt über Instagram unter <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a>.</p>
+            <summary>Für welche Geräte ist die Website und die App optimiert?</summary>
+            <p>Sowohl diese Website als auch <code>app.html</code> sind für <strong>iPhone, iPad Air, andere Smartphones, Laptops und Computer</strong> ausgelegt und lassen sich über Safari zum Home-Bildschirm bzw. Dock hinzufügen.</p>
           </details>
         </div>
       </div>
@@ -934,7 +1030,10 @@
       <div>© <span id="year"></span> <strong>HG TRADES</strong> — Henry Gensheimer</div>
       <div class="footer-links">
         <a href="app.html">HG Trades App</a>
-        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram @hg.trades</a>
+        <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://discord.gg/" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.twitch.tv/" target="_blank" rel="noopener">Twitch</a>
         <button onclick="openModal('imprint')">Impressum</button>
         <button onclick="openModal('privacy')">Datenschutz</button>
       </div>
@@ -1088,14 +1187,14 @@
         title.textContent = 'Impressum';
         body.innerHTML = `
           <p style="margin-bottom:10px;"><strong>Angaben gemäß § 5 DDG</strong><br/>HG TRADES — Henry Gensheimer<br/>Rheinland-Pfalz, Deutschland</p>
-          <p style="margin-bottom:10px;"><strong>Kontakt</strong><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a></p>
+          <p style="margin-bottom:10px;"><strong>Kontakt & Kanäle</strong><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a> • Telegram • Discord • Twitch</p>
           <p><strong>Risikohinweis:</strong> Alle Inhalte und Tools dienen ausschließlich Informations- und Bildungszwecken und stellen keine Anlageberatung dar.</p>
         `;
       } else if (type === 'privacy') {
         title.textContent = 'Datenschutz';
         body.innerHTML = `
           <p style="margin-bottom:10px;">Beim Aufruf über GitHub Pages werden technisch erforderliche Verbindungsdaten verarbeitet. Eingaben in den Rechnern/Checklisten bleiben im Browser.</p>
-          <p>Bei Nutzung externer Dienste wie Instagram gelten deren Datenschutzbestimmungen.</p>
+          <p>Bei Nutzung externer Dienste wie Instagram, Telegram, Discord oder Twitch gelten deren Datenschutzbestimmungen.</p>
         `;
       }
 
