@@ -81,11 +81,34 @@
       white-space: nowrap;
     }
 
-    .hg-svg-logo {
-      width: 38px;
-      height: 38px;
+    .hg-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: #0D1016;
+      border: 1.5px solid var(--accent);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
       flex-shrink: 0;
-      display: block;
+      box-shadow: 0 0 18px rgba(229, 184, 75, 0.14);
+    }
+
+    .hg-logo-hg {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+    }
+
+    .hg-logo-sub {
+      font-size: 0.44rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--text);
+      margin-top: 2px;
     }
 
     .social-bar {
@@ -307,6 +330,25 @@
     ul.clean { list-style: none; display: grid; gap: 9px; margin: 14px 0 20px; }
     ul.clean li { font-size: 0.9rem; color: var(--muted); }
     ul.clean li::before { content: "• "; color: var(--accent); font-weight: bold; }
+
+    /* Broker & Funded Logos */
+    .partner-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .partner-badge {
+      padding: 8px 13px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.86rem;
+      color: var(--accent);
+    }
 
     /* Zeitstrahl Lebenslauf */
     .timeline {
@@ -575,11 +617,10 @@
     <div class="container nav">
       <div class="brand-left">
         <a href="#top" class="brand">
-          <svg class="hg-svg-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect x="2" y="2" width="60" height="60" rx="14" fill="#11141B" stroke="rgba(229,184,75,0.45)" stroke-width="2"/>
-            <path d="M15 18V46M27 18V46M15 32H27" stroke="#F5F7FA" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M49 23.5C47.2 19.8 43.7 18 39.6 18C34.2 18 31 22.3 31 32C31 41.7 34.2 46 39.8 46C44.8 46 48.5 42.7 49.2 37.8H40.5V32.4H50V46" stroke="#E5B84B" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+          <span class="hg-logo-box" aria-hidden="true">
+            <span class="hg-logo-hg">HG</span>
+            <span class="hg-logo-sub">TRADES</span>
+          </span>
           <span>HG TRADES</span>
         </a>
 
@@ -593,6 +634,7 @@
 
       <nav class="nav-links">
         <a href="#lebenslauf">Lebenslauf</a>
+        <a href="#broker">VT & Pinnex</a>
         <a href="#switch">HG Switch</a>
         <a href="#live">Live-Trading</a>
         <a href="#app">HG App</a>
@@ -615,7 +657,7 @@
         <div class="kicker">XAU/USD • VT Markets & Pinnex Capital • Klare Regeln</div>
         <h1>Strukturierter Gold-Handel ohne Lärm.</h1>
         <p class="lead">
-          Ich bin <strong>Henry Gensheimer</strong> (18 Jahre, aus Rheinland-Pfalz). Seit <strong>2 Jahren profitabel</strong> im <strong>XAU/USD</strong>-Markt aktiv – ausgebildet durch <strong>Mika (MS Trades)</strong>, gehandelt über <strong>VT Markets</strong> und den Funded-Anbieter <strong>Pinnex Capital</strong>. Fokus auf sauberes Risikomanagement, reproduzierbare Session-Abläufe, die HG Trades App (10 €/Monat inkl. 24h-Test) und strukturiertes Mentoring.
+          Ich bin <strong>Henry Gensheimer</strong> (18 Jahre, aus Rheinland-Pfalz). Seit <strong>1 Jahr profitabel</strong> im <strong>XAU/USD</strong>-Markt aktiv – ausgebildet durch <strong>Mika (MS Trades)</strong>, gehandelt über <strong>VT Markets</strong> und den Funded-Anbieter <strong>Pinnex Capital</strong>. Fokus auf sauberes Risikomanagement, reproduzierbare Session-Abläufe, die HG Trades App (10 €/Monat inkl. 24h-Test) und strukturiertes Mentoring.
         </p>
         <div class="hero-actions">
           <a href="app.html" class="btn btn-primary">HG Trades App starten (24h gratis)</a>
@@ -631,21 +673,56 @@
             <div class="metric-label">Spezialisierung auf Gold in London- & New-York-Phasen</div>
           </div>
           <div class="card">
-            <div class="metric-val">VT Markets & Pinnex</div>
-            <div class="metric-label">Broker-Struktur mit VT Markets & Funded via Pinnex Capital</div>
+            <div class="metric-val">1 Jahr profitabel</div>
+            <div class="metric-label">Profitable Marktphase mit klarem Risiko-Rahmen</div>
           </div>
           <div class="card">
             <div class="metric-val">10 € / Monat</div>
             <div class="metric-label">HG Trades App inkl. 24h-Testzugang</div>
           </div>
           <div class="card">
-            <div class="metric-val">2 Jahre • MS Trades</div>
-            <div class="metric-label">Profitable Marktphase • Ausgebildet durch Mika</div>
+            <div class="metric-val">MS Trades</div>
+            <div class="metric-label">Ausgebildet durch Mika • VT Markets & Pinnex Capital</div>
           </div>
         </div>
 
         <div class="risk-banner">
           <strong>Risikohinweis:</strong> Der Handel mit Finanzinstrumenten wie Gold (XAU/USD), CFDs, Funded-Accounts und Derivaten birgt erhebliche Verlustrisiken und ist nicht für jeden geeignet. Vergangene Ergebnisse oder profitable Phasen sind keine Garantie für zukünftige Erträge. Alle Inhalte auf dieser Seite dienen Informations- und Bildungszwecken und stellen keine Anlageberatung dar.
+        </div>
+      </div>
+    </section>
+
+    <!-- Broker & Funded Bereich: VT Markets & Pinnex Capital -->
+    <section id="broker">
+      <div class="container">
+        <div class="kicker">Broker & Funded-Struktur</div>
+        <h2>VT Markets & Pinnex Capital</h2>
+        <p class="lead">
+          Saubere Ausführung und klare Rahmenbedingungen im Gold-Handel: Broker-Umfeld über <strong>VT Markets</strong> und Funded-Struktur über <strong>Pinnex Capital</strong>.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="partner-mark">
+              <span class="partner-badge">VT MARKETS</span>
+              <span class="tag" style="margin-bottom:0;">Broker</span>
+            </div>
+            <h3>VT Markets</h3>
+            <p class="muted">
+              Genutzt für die Ausführung von XAU/USD-Setups mit Fokus auf saubere Orderabwicklung, klare Kontostruktur und verlässliche Handelsbedingungen.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="partner-mark">
+              <span class="partner-badge">PINNEX CAPITAL</span>
+              <span class="tag" style="margin-bottom:0;">Funded-Anbieter</span>
+            </div>
+            <h3>Pinnex Capital</h3>
+            <p class="muted">
+              Genutzt als Funded-Anbieter für strukturierte Kapital- und Risikoregeln, bei denen Disziplin, Drawdown-Grenzen und konsequentes Risiko entscheidend sind.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -669,8 +746,8 @@
               </div>
               <div class="timeline-step">
                 <div class="timeline-badge">Phase 02 • Markt & Ausführung</div>
-                <h3>2 Jahre profitabel auf XAU/USD</h3>
-                <p class="muted">Kontinuierliche Weiterentwicklung im Gold-Handel mit VT Markets sowie Funded-Erfahrung über Pinnex Capital – Fokus auf saubere Einstiege und Verlustbegrenzung.</p>
+                <h3>1 Jahr profitabel auf XAU/USD</h3>
+                <p class="muted">Profitable Phase im Gold-Handel mit VT Markets sowie Funded-Struktur über Pinnex Capital – Fokus auf saubere Einstiege und Verlustbegrenzung.</p>
               </div>
               <div class="timeline-step">
                 <div class="timeline-badge">Phase 03 • Werkzeuge & Community</div>
@@ -778,7 +855,7 @@
           <div class="card">
             <span class="tag">01 • Markt & Broker</span>
             <h3>XAU/USD • VT Markets & Pinnex Capital</h3>
-            <p class="muted">Klare Struktur- und Zonenanalyse für Gold mit sauberem Risikorahmen – sowohl im Live-Broker-Umfeld über VT Markets als auch bei Funded-Regeln über Pinnex Capital.</p>
+            <p class="muted">Klare Struktur- und Zonenanalyse für Gold mit sauberem Risikorahmen – sowohl im Broker-Umfeld über VT Markets als auch bei Funded-Regeln über Pinnex Capital.</p>
           </div>
           <div class="card">
             <span class="tag">02 • Livestreams & Signale</span>
@@ -992,7 +1069,7 @@
             Max. Verlust pro Trade: <strong>$50.00</strong> • Empfohlene Positionsgröße: <strong>0.14 Lots</strong>
           </div>
           <p class="muted" style="margin-top:10px;">
-            Hinweis: Prüfe im MetaTrader / Broker-Kontraktspezifikationen (z. B. VT Markets oder Pinnex Capital) immer den genauen Tick-/Pip-Wert deines Kontos, da Kontraktgrößen und Währungen abweichen können.
+            Hinweis: Prüfe im MetaTrader / Broker-Kontraktspezifikationen (VT Markets oder Pinnex Capital) immer den genauen Tick-/Pip-Wert deines Kontos, da Kontraktgrößen und Währungen abweichen können.
           </p>
         </div>
       </div>
