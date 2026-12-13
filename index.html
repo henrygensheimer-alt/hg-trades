@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -16,8 +17,16 @@
       --accent-soft: rgba(229, 184, 75, 0.13);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -26,19 +35,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; color: inherit; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
 
     .container {
       width: min(1120px, 92vw);
       margin: 0 auto;
     }
 
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       background: rgba(7, 8, 10, 0.88);
       border-bottom: 1px solid var(--line);
     }
@@ -56,36 +74,32 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
 
-    .hg-monogram {
-      width: 38px;
-      height: 38px;
+    .hg-logo-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: block;
       border-radius: 10px;
-      border: 1.5px solid var(--accent);
-      background: linear-gradient(145deg, rgba(229, 184, 75, 0.16), rgba(14, 16, 20, 0.96));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: -0.04em;
+      box-shadow: 0 0 18px rgba(229, 184, 75, 0.18);
     }
 
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 20px;
       font-size: 0.88rem;
       color: var(--muted);
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover {
+      color: var(--text);
+    }
 
     .btn {
       display: inline-flex;
@@ -93,15 +107,19 @@
       justify-content: center;
       gap: 8px;
       padding: 10px 16px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn:hover { border-color: rgba(229, 184, 75, 0.45); }
+    .btn:hover {
+      background: #1B2028;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
 
     .btn-primary {
       background: var(--accent);
@@ -109,7 +127,16 @@
       border-color: var(--accent);
     }
 
-    section { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .btn-primary:hover {
+      background: #ecc35a;
+      border-color: #ecc35a;
+    }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
 
     .kicker {
       font-size: 0.76rem;
@@ -121,19 +148,22 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
       line-height: 1.1;
       letter-spacing: -0.02em;
       margin-bottom: 16px;
     }
 
     h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
       line-height: 1.2;
       margin-bottom: 12px;
     }
 
-    h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
 
     .lead {
       color: var(--muted);
@@ -142,22 +172,25 @@
       margin-bottom: 24px;
     }
 
+    /* Hero Layout */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.65fr;
-      gap: 24px;
+      gap: 28px;
       align-items: center;
     }
 
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .portrait-card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px;
     }
 
     .portrait-frame {
@@ -167,6 +200,7 @@
       overflow: hidden;
       background: var(--surface-2);
       border: 1px solid var(--line);
+      position: relative;
     }
 
     .portrait-frame img {
@@ -181,28 +215,35 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 14px;
-      margin-top: 28px;
+      margin-top: 32px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
-    .metric-val { font-size: 1.3rem; font-weight: 700; margin-bottom: 4px; }
-    .metric-label { color: var(--muted); font-size: 0.85rem; }
+    .metric-val {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
 
     .grid-2 {
       display: grid;
@@ -212,14 +253,18 @@
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
 
-    .muted { color: var(--muted); font-size: 0.92rem; }
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
     .tag {
       display: inline-block;
+      align-self: flex-start;
       font-size: 0.74rem;
       padding: 4px 10px;
       border-radius: 999px;
@@ -227,26 +272,95 @@
       color: var(--accent);
       margin-bottom: 10px;
       font-weight: 600;
-      width: fit-content;
     }
 
-    ul.clean { list-style: none; display: grid; gap: 8px; margin: 12px 0 18px; }
-    ul.clean li { font-size: 0.9rem; color: var(--muted); }
-    ul.clean li::before { content: "• "; color: var(--accent); font-weight: bold; }
+    .price-label {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 8px;
+    }
 
+    ul.clean {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 20px;
+      flex-grow: 1;
+    }
+
+    ul.clean li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    ul.clean li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Partner Badges */
+    .partner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .partner-svg {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* Lebenslauf Timeline */
     .timeline {
       border-left: 2px solid rgba(229, 184, 75, 0.35);
-      padding-left: 20px;
+      padding-left: 22px;
       margin-left: 6px;
       display: grid;
-      gap: 14px;
+      gap: 16px;
     }
 
     .timeline-item {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 15px 18px;
+      border-radius: 12px;
+      padding: 18px 20px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -29px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
     }
 
     .timeline-date {
@@ -258,58 +372,74 @@
       margin-bottom: 4px;
     }
 
+    /* Calculator & Form Inputs */
     .field-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
       margin: 12px 0;
     }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select, .field textarea {
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background: var(--bg);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .result-box {
       margin-top: 12px;
-      padding: 14px;
+      padding: 14px 16px;
       border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
 
-    .faq-list { display: grid; gap: 10px; margin-bottom: 18px; }
+    /* FAQ Accordion */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
     details.faq-item {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
-      padding: 14px 16px;
+      padding: 15px 18px;
     }
-    details.faq-item summary { font-weight: 600; cursor: pointer; }
-    details.faq-item p { margin-top: 8px; color: var(--muted); font-size: 0.9rem; }
 
-    dialog {
-      margin: auto;
-      width: min(460px, 92vw);
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 22px;
+    details.faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
     }
-    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .close-btn { background: none; border: none; font-size: 1.3rem; color: var(--muted); cursor: pointer; }
 
+    details.faq-item p {
+      margin-top: 9px;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    /* Footer */
     footer {
-      padding: 36px 0;
+      padding: 38px 0;
       color: var(--muted);
       font-size: 0.86rem;
     }
@@ -319,21 +449,94 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-btn:hover,
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 0.84rem;
     }
   </style>
 </head>
 <body>
+  <!-- Sticky Header -->
   <header>
     <div class="container nav">
-      <a href="#top" class="brand" aria-label="HG TRADES Startseite">
-        <span class="hg-monogram" aria-hidden="true">HG</span>
+      <a href="#top" class="brand">
+        <!-- Goldenes HG TRADES Monogramm-Logo -->
+        <svg class="hg-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="92" height="92" rx="18" fill="#0D1016" stroke="#E5B84B" stroke-width="4"/>
+          <path d="M22 25C28 25 32 29 32 35V62C26 62 22 58 22 52V25Z" fill="#E5B84B"/>
+          <path d="M36 25C42 25 46 29 46 35V62C40 62 36 58 36 52V25Z" fill="#E5B84B"/>
+          <rect x="25" y="40" width="26" height="8" rx="2" fill="#E5B84B"/>
+          <path d="M62 25H70C76 25 80 29 80 35V38H63C59 38 57 40 57 43.5C57 47 59 49 63 49H80V53C80 58 76 62 70 62H61C53 62 48 57 48 49V38C48 30 53 25 62 25Z" fill="#E5B84B"/>
+          <text x="50" y="79" text-anchor="middle" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="900" font-size="13.5" letter-spacing="1.6">TRADES</text>
+        </svg>
         <span>HG TRADES</span>
       </a>
 
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Hauptnavigation">
         <a href="#lebenslauf">Lebenslauf</a>
-        <a href="#partner">Broker & Funded</a>
+        <a href="#partner">Partner</a>
         <a href="#angebote">Angebote</a>
         <a href="#rechner">Lot-Rechner</a>
         <a href="#faq">FAQ</a>
@@ -344,6 +547,7 @@
   </header>
 
   <main id="top">
+    <!-- Hero Section -->
     <section>
       <div class="container">
         <div class="hero-grid">
@@ -351,26 +555,32 @@
             <div class="kicker">XAU/USD • VT Markets & Pinnex Capital • Klare Regeln</div>
             <h1>Strukturierter Gold-Handel ohne Lärm.</h1>
             <p class="lead">
-              Ich bin Henry Gensheimer (18, aus Rheinland-Pfalz) – seit <strong>1 Jahr profitabel</strong> im XAU/USD-Markt aktiv, ausgebildet durch Mika (MS Trades). Fokus auf sauberes Risikomanagement, klare Abläufe und die kostenlose <strong>HG Gold Group</strong> über mein persönliches Telegram.
+              Ich bin Henry Gensheimer (18, aus Rheinland-Pfalz) – seit <strong>1 Jahr profitabel</strong> im XAU/USD-Markt aktiv, ausgebildet durch Mika (MS Trades). Fokus auf sauberes Risikomanagement, klare Abläufe, die kostenlose <strong>HG Gold Group</strong> über Telegram sowie unsere Discord-Community.
             </p>
             <div class="hero-actions">
               <a href="app.html" class="btn btn-primary">HG TRADES App öffnen</a>
               <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" class="btn">HG Gold Group (Telegram: Start)</a>
-              <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" class="btn">Discord</a>
+              <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" class="btn">Discord beitreten</a>
               <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">@hg.trades</a>
             </div>
             <p class="muted">
-              Für die kostenlose Signal-Gruppe <strong>HG Gold Group</strong> einfach über <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a> schreiben und <strong>„Start“</strong> senden.
+              Für die kostenlose Signal-Gruppe <strong>HG Gold Group</strong> einfach auf <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">https://t.me/HG_Trades</a> schreiben und <strong>„Start“</strong> senden.
             </p>
           </div>
 
+          <!-- Direkt eingebundenes Porträtfoto (3:4) ohne Upload-Feld -->
           <div class="portrait-card">
-            <div class="portrait-frame">
-              <img src="profil.jpg" alt="Henry Gensheimer — HG TRADES" />
+            <div class="portrait-frame" id="portraitFrame">
+              <img
+                src="GEM_PHOTO_9BF6AB23-0750-4737-8622-9318918AD4EE_L0_001_C22CE9CF-9316-4E66-85E5-1F4A64D10D9C_1eaf05e7-ae75-4d86-bffd-b599ca3bb040.jpeg"
+                alt="Henry Gensheimer — HG TRADES"
+                onerror="handlePortraitFallback(this)"
+              />
             </div>
           </div>
         </div>
 
+        <!-- 4 Kennzahlen-Karten -->
         <div class="metrics">
           <div class="card">
             <div class="metric-val">XAU/USD</div>
@@ -392,29 +602,48 @@
       </div>
     </section>
 
+    <!-- Broker & Funded-Partner (#partner) -->
     <section id="partner">
       <div class="container">
         <div class="kicker">Ausführung & Kapitalstruktur</div>
         <h2>VT Markets & Pinnex Capital</h2>
         <div class="grid-2">
           <div class="card">
-            <div>
-              <span class="tag">Broker</span>
-              <h3>VT Markets</h3>
-              <p class="muted">Genutzt für die Ausführung im XAU/USD-Markt mit Fokus auf saubere Orderabwicklung und klare Kontostruktur.</p>
+            <div class="partner-head">
+              <span class="tag" style="margin-bottom:0;">Broker</span>
+              <span class="partner-badge">
+                <svg class="partner-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#181D26" stroke="#E5B84B" stroke-width="1.5"/>
+                  <path d="M8 11L13.5 25L19 11" stroke="#E5B84B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M20 11H28M24 11V25" stroke="#F5F7FA" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span>VT MARKETS</span>
+              </span>
             </div>
+            <h3>VT Markets</h3>
+            <p class="muted">Genutzt für die Ausführung im XAU/USD-Markt mit Fokus auf saubere Orderabwicklung, enge Spreads und klare Kontostruktur.</p>
           </div>
+
           <div class="card">
-            <div>
-              <span class="tag">Funded-Anbieter</span>
-              <h3>Pinnex Capital</h3>
-              <p class="muted">Genutzt als Funded-Anbieter für strukturierte Kapital- und Risikoregeln mit klarem Drawdown-Rahmen.</p>
+            <div class="partner-head">
+              <span class="tag" style="margin-bottom:0;">Funded-Anbieter</span>
+              <span class="partner-badge">
+                <svg class="partner-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#181D26" stroke="#E5B84B" stroke-width="1.5"/>
+                  <path d="M10 25V11H15.5C17.8 11 19.2 12.3 19.2 14.4C19.2 16.5 17.8 17.8 15.5 17.8H10" stroke="#E5B84B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M21 11L27 25M27 11L21 25" stroke="#F5F7FA" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <span>PINNEX CAPITAL</span>
+              </span>
             </div>
+            <h3>Pinnex Capital</h3>
+            <p class="muted">Genutzt als Funded-Anbieter für strukturierte Kapital- und Risikoregeln mit klarem Drawdown-Rahmen und planbarem Wachstum.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Lebenslauf — Vertikaler Zeitstrahl (#lebenslauf) -->
     <section id="lebenslauf">
       <div class="container">
         <div class="kicker">Werdegang</div>
@@ -422,124 +651,132 @@
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-date">Schritt 01 • Schulzeit & Antrieb</div>
-            <h3>Früh erkannt: Kein klassisches 9-to-5-System</h3>
-            <p class="muted">Schon während der Schulzeit war mir klar, dass ich nicht langfristig im starren 9-to-5-Alltag hängen bleiben möchte, sondern finanzielle Freiheit und Unabhängigkeit anstrebe – und bin so über ein Reel auf das Trading gestoßen.</p>
+            <h3>Raus aus dem 9-to-5-System — Einstieg über ein Reel</h3>
+            <p class="muted">Schon während meiner Schulzeit habe ich gemerkt, dass ich nicht dauerhaft im klassischen 9-to-5-System hängen bleiben möchte. Mit dem klaren Ziel vor Augen, finanzielle Freiheit und echte Unabhängigkeit zu erreichen, bin ich damals über ein Reel erstmals auf Trading gestoßen.</p>
           </div>
+
           <div class="timeline-item">
             <div class="timeline-date">Schritt 02 • Ausbildung</div>
             <h3>Ausbildung durch Mika (MS Trades)</h3>
-            <p class="muted">Fundierte Grundlagen zu Marktstruktur, Session-Verhalten und konsequentem Risikomanagement aufgebaut.</p>
+            <p class="muted">Aus dem ersten Impuls wurde strukturierte Arbeit: Durch Mika (MS Trades) habe ich die Grundlagen zu Marktstruktur, Session-Verhalten und konsequenter Risikosteuerung aufgebaut.</p>
           </div>
+
           <div class="timeline-item">
             <div class="timeline-date">Schritt 03 • Markt</div>
             <h3>1 Jahr profitabel auf XAU/USD</h3>
-            <p class="muted">Kontinuierliche Umsetzung im Gold-Markt über VT Markets und Pinnex Capital mit festem Risiko pro Trade.</p>
+            <p class="muted">Kontinuierliche Umsetzung im Gold-Markt über VT Markets und Pinnex Capital mit festem Risiko pro Trade und klarem Regelwerk.</p>
           </div>
+
           <div class="timeline-item">
-            <div class="timeline-date">Schritt 04 • HG TRADES & App</div>
-            <h3>Aufbau von HG TRADES, HG Gold Group & App</h3>
-            <p class="muted">Entwicklung eigener Routinen, Lot-Rechner, Discord- & Telegram-Community (<strong>HG Gold Group</strong> über t.me/HG_Trades) sowie der HG Trades App.</p>
+            <div class="timeline-date">Schritt 04 • HG TRADES, Community & App</div>
+            <h3>Aufbau von HG TRADES, HG Gold Group, Discord & App</h3>
+            <p class="muted">Aufbau von HG TRADES, der kostenlosen HG Gold Group über <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a>, der Discord-Community (<a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">discord.gg/zQhuHC9g</a>) sowie der HG Trades App.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Angebote (#angebote) — Einzelne Karten für alle Programme & Kurse -->
     <section id="angebote">
       <div class="container">
-        <div class="kicker">Kurse, Zugang & App</div>
-        <h2>Angebote im Überblick</h2>
+        <div class="kicker">Programme, Kurse & App</div>
+        <h2>Angebote</h2>
+        <p class="lead">Klare Übersicht aller Zugänge – vom kostenlosen Signal-Start über strukturierte Kurse bis zum persönlichen 1:1 Mentoring und der HG Trades App.</p>
+
         <div class="grid-3">
+          <!-- Karte 1: HG Gold Group -->
           <div class="card">
-            <div>
-              <span class="tag">Kostenlos</span>
-              <h3>HG Gold Group</h3>
-              <p class="muted">Kostenlose Telegram-Signal-Gruppe für Gold-Signale und Markt-Updates.</p>
-              <ul class="clean">
-                <li>Zugang über <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a></li>
-                <li>Einfach <strong>„Start“</strong> schreiben</li>
-                <li>Begleitung über Discord möglich</li>
-              </ul>
-            </div>
-            <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" class="btn btn-primary">Auf Telegram „Start“ senden</a>
+            <span class="tag">Kostenlos</span>
+            <h3>HG Gold Group</h3>
+            <div class="price-label">0 € • Telegram & Discord</div>
+            <p class="muted">Kostenlose Signal-Gruppe und direkter Austausch in der Community.</p>
+            <ul class="clean">
+              <li>Zugang über <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a> (einfach <strong>„Start“</strong> senden)</li>
+              <li>Gold-Einordnungen & Markt-Updates</li>
+              <li>Inklusive Austausch in der <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">Discord-Community</a></li>
+            </ul>
+            <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Telegram öffnen („Start“)</a>
           </div>
 
+          <!-- Karte 2: Starter -->
           <div class="card">
-            <div>
-              <span class="tag">Einstieg</span>
-              <h3>Starter</h3>
-              <p class="muted">Sauberes Fundament für den strukturierten Start auf XAU/USD ohne Überforderung.</p>
-              <ul class="clean">
-                <li>Grundlagen Marktstruktur & Sessions</li>
-                <li>Risiko- & Positionsgrößen-Regeln</li>
-                <li>Klare Checkliste vor jedem Trade</li>
-              </ul>
-            </div>
-            <button type="button" class="btn" onclick="openInquiry('Starter')">Starter anfragen</button>
+            <span class="tag">Einstieg</span>
+            <h3>Starter</h3>
+            <div class="price-label">Basis-Kurs</div>
+            <p class="muted">Der saubere Einstieg in XAU/USD mit klaren Grundlagen ohne Überforderung.</p>
+            <ul class="clean">
+              <li>Strukturierter Einstieg in den Gold-Markt (XAU/USD)</li>
+              <li>Marktstruktur-Grundlagen & wichtige Session-Zeiten</li>
+              <li>Risiko- und Positionsgrößen-Basics für den Alltag</li>
+            </ul>
+            <button type="button" class="btn" style="width:100%;" onclick="openContactModal('Starter (Einstieg)')">Starter anfragen</button>
           </div>
 
+          <!-- Karte 3: Elite -->
           <div class="card">
-            <div>
-              <span class="tag">Aufbau</span>
-              <h3>Elite</h3>
-              <p class="muted">Vertiefung von Entry-Logik, Session-Disziplin und sauberer Fehleranalyse.</p>
-              <ul class="clean">
-                <li>Präzise Setups & Tagesstruktur</li>
-                <li>Drawdown-Schutz & Routine-Aufbau</li>
-                <li>Fokus auf Konstanz statt Impulsen</li>
-              </ul>
-            </div>
-            <button type="button" class="btn" onclick="openInquiry('Elite')">Elite anfragen</button>
+            <span class="tag">Aufbau</span>
+            <h3>Elite</h3>
+            <div class="price-label">Fortgeschritten</div>
+            <p class="muted">Für Trader, die ihre Ausführung verfeinern und konstante Abläufe aufbauen wollen.</p>
+            <ul class="clean">
+              <li>Vertiefte Session-Ausführung in London & New York</li>
+              <li>Klare Setup-Selektion & Einstiegs-Bestätigungen</li>
+              <li>Journal-Routinen, Fehleranalyse & Konstanz im Handel</li>
+            </ul>
+            <button type="button" class="btn" style="width:100%;" onclick="openContactModal('Elite (Aufbau)')">Elite anfragen</button>
           </div>
 
+          <!-- Karte 4: Master Class -->
           <div class="card">
-            <div>
-              <span class="tag">Komplettprogramm</span>
-              <h3>Master Class</h3>
-              <p class="muted">Umfassendes System für fortgeschrittenes XAU/USD-Trading und Kapitalaufbau.</p>
-              <ul class="clean">
-                <li>Vollständige Strategie & Regelwerk</li>
-                <li>Struktur für Funded & Eigenkapital</li>
-                <li><strong>HG Trades App inklusive</strong></li>
-              </ul>
-            </div>
-            <button type="button" class="btn" onclick="openInquiry('Master Class')">Master Class anfragen</button>
+            <span class="tag">Bald da • Inkl. App</span>
+            <h3>Master Class</h3>
+            <div class="price-label">Komplett-System</div>
+            <p class="muted">Das vollständige Regelwerk mit tiefgehenden Modulen – App bereits enthalten.</p>
+            <ul class="clean">
+              <li>Vollständiges Regelwerk & strukturierte Playbooks</li>
+              <li>Tiefgehende Strategie- & Risikomanagement-Module</li>
+              <li><strong>HG Trades App (10 € / Monat) inklusive</strong></li>
+            </ul>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="openContactModal('Master Class (Inkl. App)')">Master Class anfragen</button>
           </div>
 
+          <!-- Karte 5: 1:1 Mentoring -->
           <div class="card">
-            <div>
-              <span class="tag">Persönlich</span>
-              <h3>1:1 Mentoring</h3>
-              <p class="muted">Direkte Einzelbegleitung zugeschnitten auf deinen Stand, deine Zeit und deine Ziele.</p>
-              <ul class="clean">
-                <li>Individuelles Feedback & Chart-Review</li>
-                <li>Persönlicher Risiko- & Tagesplan</li>
-                <li><strong>HG Trades App inklusive</strong></li>
-              </ul>
-            </div>
-            <button type="button" class="btn" onclick="openInquiry('1:1 Mentoring')">1:1 Mentoring anfragen</button>
+            <span class="tag">Direkt • Inkl. App</span>
+            <h3>1:1 Mentoring</h3>
+            <div class="price-label">Persönliche Begleitung</div>
+            <p class="muted">Direkte Zusammenarbeit auf deinen aktuellen Stand und dein Trading zugeschnitten.</p>
+            <ul class="clean">
+              <li>Individuelle 1:1 Begleitung & persönlicher Fahrplan</li>
+              <li>Direktes Feedback zu deinen Trades und deinem Journal</li>
+              <li><strong>HG Trades App (10 € / Monat) inklusive</strong></li>
+            </ul>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="openContactModal('1:1 Mentoring (Inkl. App)')">1:1 Mentoring anfragen</button>
           </div>
 
+          <!-- Karte 6: HG Trades App -->
           <div class="card">
-            <div>
-              <span class="tag">10 € / Monat • 24h Test</span>
-              <h3>HG Trades App</h3>
-              <p class="muted">Deine Trading-Werkzeuge an einem Ort – regulär 10 € / Monat, mit 24h-Testzugang (in Master Class & 1:1 inklusive).</p>
-              <ul class="clean">
-                <li>News, Backtester (500+ Märkte) & Journal</li>
-                <li>Wall-Street-KI & direkter App-Start</li>
-                <li>Separater Zugang über <code>app.html</code></li>
-              </ul>
-            </div>
-            <a href="app.html" class="btn btn-primary">HG TRADES App öffnen</a>
+            <span class="tag">10 € / Monat • 24h Test</span>
+            <h3>HG Trades App</h3>
+            <div class="price-label">10 € / Monat</div>
+            <p class="muted">Alle wichtigen Trading-Werkzeuge an einem Ort – 24 Stunden vorab testbar.</p>
+            <ul class="clean">
+              <li>Wirtschafts-News & Live-Chart-Übersicht</li>
+              <li>Backtester für über 500 Märkte</li>
+              <li>Trading-Journal & Wall-Street-KI</li>
+            </ul>
+            <a href="app.html" class="btn btn-primary" style="width:100%;">HG TRADES App öffnen</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- XAU/USD Lot-Rechner (#rechner) -->
     <section id="rechner">
       <div class="container">
         <div class="kicker">Risikomanagement</div>
         <h2>XAU/USD Lot-Rechner</h2>
+        <p class="lead">Berechne deine empfohlene Lot-Größe für Gold (XAU/USD) direkt anhand deiner Kontogröße, deinem Risiko in Prozent und deinem Stop-Loss.</p>
         <div class="card">
           <div class="field-row">
             <div class="field">
@@ -551,17 +788,18 @@
               <input id="riskPct" type="number" value="1" min="0.1" max="15" step="0.1" oninput="calcLot()" />
             </div>
             <div class="field">
-              <label for="slPoints">Stop-Loss in $ Gold</label>
+              <label for="slPoints">Stop-Loss in $ Gold (z. B. 3.50)</label>
               <input id="slPoints" type="number" value="3.5" min="0.1" step="0.1" oninput="calcLot()" />
             </div>
           </div>
           <div class="result-box" id="lotResult">
-            Max. Verlust: <strong>$50.00</strong> • Positionsgröße: <strong>0.14 Lots</strong>
+            Max. Verlust: <strong>$50.00</strong> • Empfohlene Lot-Größe: <strong>0.14 Lots</strong>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ (#faq) -->
     <section id="faq">
       <div class="container">
         <div class="kicker">Fragen & Antworten</div>
@@ -569,19 +807,27 @@
         <div class="faq-list" id="faqList">
           <details class="faq-item" open>
             <summary>Wie komme ich in die kostenlose HG Gold Group?</summary>
-            <p>Öffne <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">https://t.me/HG_Trades</a> auf Telegram und schreib mir einfach <strong>„Start“</strong> – du bekommst dann die Infos für den Zugang zur kostenlosen HG Gold Group.</p>
+            <p>Öffne <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">https://t.me/HG_Trades</a> auf Telegram und schreib mir einfach <strong>„Start“</strong> – du erhältst dann alle Infos für den Zugang zur kostenlosen HG Gold Group.</p>
           </details>
+
           <details class="faq-item">
-            <summary>Was kostet die HG Trades App und gibt es einen Test?</summary>
-            <p>Die App kostet regulär <strong>10 € / Monat</strong> mit <strong>24h-Testzugang</strong> und ist in der Master Class sowie im 1:1 Mentoring bereits enthalten. Du kannst sie direkt über <strong>HG TRADES App öffnen</strong> starten.</p>
+            <summary>Gibt es auch eine Discord-Community?</summary>
+            <p>Ja – über <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">https://discord.gg/zQhuHC9g</a> kannst du direkt unserer Discord-Community beitreten.</p>
           </details>
+
+          <details class="faq-item">
+            <summary>Was kostet die HG Trades App und gibt es einen 24h-Test?</summary>
+            <p>Die HG Trades App kostet regulär <strong>10 € / Monat</strong> inklusive <strong>24h-Testzugang</strong> (News, Backtester für 500+ Märkte, Trading-Journal und Wall-Street-KI). In der Master Class und im 1:1 Mentoring ist die App bereits inklusive.</p>
+          </details>
+
           <details class="faq-item">
             <summary>Welche Broker & Funded-Anbieter werden genutzt?</summary>
-            <p>Gehandelt wird XAU/USD über <strong>VT Markets</strong> und Funded-Strukturen über <strong>Pinnex Capital</strong>.</p>
+            <p>Gehandelt wird XAU/USD über <strong>VT Markets</strong> (Broker) und Funded-Konten über <strong>Pinnex Capital</strong>.</p>
           </details>
+
           <details class="faq-item">
-            <summary>Gibt es auch einen Discord-Server?</summary>
-            <p>Ja – über <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">https://discord.gg/zQhuHC9g</a> kannst du direkt auf den Discord beitreten.</p>
+            <summary>Welche Kurse und Mentoring-Optionen gibt es?</summary>
+            <p>Es gibt den kostenlosen Einstieg über die <strong>HG Gold Group</strong> sowie die Programme <strong>Starter</strong>, <strong>Elite</strong>, die <strong>Master Class</strong> (inkl. App) und das persönliche <strong>1:1 Mentoring</strong> (inkl. App).</p>
           </details>
         </div>
 
@@ -590,7 +836,7 @@
           <form onsubmit="addCustomQuestion(event)">
             <div class="field">
               <label for="customQ">Deine Frage</label>
-              <input id="customQ" type="text" placeholder="Schreib hier deine Frage..." required />
+              <input id="customQ" type="text" placeholder="Schreib hier deine eigene Frage hinein..." required />
             </div>
             <button type="submit" class="btn btn-primary">Frage zur FAQ hinzufügen</button>
           </form>
@@ -599,86 +845,152 @@
     </section>
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="container footer-row">
       <div>© <span id="year"></span> HG TRADES — Henry Gensheimer</div>
-      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <div class="footer-links">
         <a href="https://t.me/HG_Trades" target="_blank" rel="noopener">Telegram (@HG_Trades)</a>
         <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener">Discord</a>
         <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener">Instagram (@hg.trades)</a>
         <a href="app.html">App öffnen</a>
+        <button type="button" class="link-btn" onclick="openLegalModal('imprint')">Impressum</button>
+        <button type="button" class="link-btn" onclick="openLegalModal('privacy')">Datenschutz</button>
       </div>
     </div>
   </footer>
 
-  <dialog id="inquiryModal">
-    <div class="modal-head">
-      <h3 id="modalTitle" style="margin:0;">Anfrage senden</h3>
-      <button type="button" class="close-btn" onclick="document.getElementById('inquiryModal').close()">×</button>
+  <!-- Modal für Kurs-Anfragen, Impressum & Datenschutz -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeOnBackdrop(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Info</h3>
+        <button type="button" class="close-btn" onclick="closeModal()">Schließen</button>
+      </div>
+      <div id="modalBody" class="muted"></div>
     </div>
-    <p class="muted" style="margin-bottom:12px;">
-      Du kannst direkt über Telegram (<a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a>) schreiben oder hier eine Nachricht vorbereiten.
-    </p>
-    <form onsubmit="sendInquiry(event)">
-      <div class="field">
-        <label for="inqName">Dein Name</label>
-        <input id="inqName" type="text" required placeholder="Vorname" />
-      </div>
-      <div class="field">
-        <label for="inqProgram">Bereich</label>
-        <input id="inqProgram" type="text" readonly />
-      </div>
-      <div class="field">
-        <label for="inqNote">Nachricht</label>
-        <textarea id="inqNote" rows="3" placeholder="Kurz dein Stand und was du dir wünschst..."></textarea>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Auf Telegram (@HG_Trades) öffnen</button>
-    </form>
-  </dialog>
+  </div>
 
   <script>
+    // Aktuelles Jahr im Footer setzen
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    function calcLot() {
-      const bal = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
-      const riskPct = Math.max(0, parseFloat(document.getElementById('riskPct').value) || 0);
-      const sl = Math.max(0.01, parseFloat(document.getElementById('slPoints').value) || 1);
-      const maxLoss = (bal * riskPct) / 100;
-      const lots = maxLoss / (sl * 100);
-      document.getElementById('lotResult').innerHTML =
-        `Max. Verlust: <strong>$${maxLoss.toFixed(2)}</strong> • Positionsgröße: <strong>${lots.toFixed(2)} Lots</strong>`;
+    // Fallback, falls das Bild im lokalen Vorschau-Pfad nicht direkt geladen werden kann
+    function handlePortraitFallback(img) {
+      if (!img.dataset.triedShortName) {
+        img.dataset.triedShortName = '1';
+        img.src = 'profil.jpg';
+        return;
+      }
+      img.onerror = null;
+      const frame = document.getElementById('portraitFrame');
+      if (frame) {
+        frame.innerHTML = `
+          <svg viewBox="0 0 300 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Henry Gensheimer — HG TRADES">
+            <defs>
+              <linearGradient id="hgBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#141820"/>
+                <stop offset="100%" stop-color="#090B0F"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="400" fill="url(#hgBg)"/>
+            <circle cx="150" cy="145" r="46" fill="#1D222D" stroke="#E5B84B" stroke-width="2.5"/>
+            <path d="M78 300C78 252 110 222 150 222C190 222 222 252 222 300" fill="#1D222D" stroke="#E5B84B" stroke-width="2.5"/>
+            <text x="150" y="346" text-anchor="middle" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-weight="700" font-size="15">Henry Gensheimer</text>
+            <text x="150" y="368" text-anchor="middle" fill="#E5B84B" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-weight="600" font-size="11" letter-spacing="1.4">HG TRADES • XAU/USD</text>
+          </svg>
+        `;
+      }
     }
 
-    function addCustomQuestion(e) {
-      e.preventDefault();
+    // XAU/USD Lot-Rechner
+    function calcLot() {
+      try {
+        const bal = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
+        const riskPct = Math.max(0, parseFloat(document.getElementById('riskPct').value) || 0);
+        const sl = Math.max(0.01, parseFloat(document.getElementById('slPoints').value) || 1);
+        const maxLoss = (bal * riskPct) / 100;
+        const lots = maxLoss / (sl * 100);
+        document.getElementById('lotResult').innerHTML =
+          `Max. Verlust: <strong>$${maxLoss.toFixed(2)}</strong> • Empfohlene Lot-Größe: <strong>${lots.toFixed(2)} Lots</strong>`;
+      } catch (err) {
+        document.getElementById('lotResult').textContent = 'Bitte gültige Zahlenwerte eingeben.';
+      }
+    }
+
+    // HTML-Maskierung für sichere Darstellung eigener Fragen
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Eigene Frage direkt in die FAQ-Liste aufnehmen
+    function addCustomQuestion(event) {
+      event.preventDefault();
       const input = document.getElementById('customQ');
-      const q = input.value.trim();
-      if (!q) return;
+      const question = input.value.trim();
+      if (!question) return;
+
       const item = document.createElement('details');
       item.className = 'faq-item';
       item.open = true;
       item.innerHTML = `
-        <summary>${q.replace(/</g, '&lt;')}</summary>
-        <p>Danke für deine Frage – für eine direkte Antwort schreib gern über <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a> oder komm auf den <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">Discord</a>.</p>
+        <summary>${escapeHtml(question)}</summary>
+        <p>Danke für deine Frage – für eine direkte Antwort schreib mir gern auf Telegram unter <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">https://t.me/HG_Trades</a> (mit „Start“ für die HG Gold Group), im <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" style="text-decoration:underline;">Discord</a> oder auf Instagram (<a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a>).</p>
       `;
       document.getElementById('faqList').appendChild(item);
       input.value = '';
     }
 
-    function openInquiry(programName) {
-      document.getElementById('modalTitle').textContent = programName + ' anfragen';
-      document.getElementById('inqProgram').value = programName;
-      document.getElementById('inquiryModal').showModal();
+    // Kontakt-Modal für Kurs-Anfragen
+    function openContactModal(courseName) {
+      document.getElementById('modalTitle').textContent = `Anfrage: ${courseName}`;
+      document.getElementById('modalBody').innerHTML = `
+        <p style="margin-bottom:14px;">Du interessierst dich für <strong>${escapeHtml(courseName)}</strong>. Schreib mir direkt über einen der folgenden Kanäle, damit wir deinen aktuellen Stand und den passenden Einstieg besprechen können:</p>
+        <div style="display:grid; gap:10px;">
+          <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" class="btn btn-primary">Telegram schreiben (t.me/HG_Trades)</a>
+          <a href="https://discord.gg/zQhuHC9g" target="_blank" rel="noopener" class="btn">Discord beitreten (discord.gg/zQhuHC9g)</a>
+          <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" class="btn">Instagram (@hg.trades)</a>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
     }
 
-    function sendInquiry(e) {
-      e.preventDefault();
-      const name = document.getElementById('inqName').value.trim();
-      const prog = document.getElementById('inqProgram').value.trim();
-      const note = document.getElementById('inqNote').value.trim();
-      const text = encodeURIComponent(`Hallo Henry, ich bin ${name} und interessiere mich für: ${prog}.${note ? ' ' + note : ''}`);
-      window.open(`https://t.me/HG_Trades?text=${text}`, '_blank', 'noopener');
-      document.getElementById('inquiryModal').close();
+    // Impressum & Datenschutz Modal
+    function openLegalModal(type) {
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+
+      if (type === 'imprint') {
+        title.textContent = 'Impressum';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;"><strong>Angaben gemäß § 5 DDG</strong><br/>Henry Gensheimer — HG TRADES<br/>Rheinland-Pfalz, Deutschland</p>
+          <p style="margin-bottom:10px;"><strong>Kontakt</strong><br/>Telegram: <a href="https://t.me/HG_Trades" target="_blank" rel="noopener" style="text-decoration:underline;">t.me/HG_Trades</a><br/>Instagram: <a href="https://www.instagram.com/hg.trades/" target="_blank" rel="noopener" style="text-decoration:underline;">@hg.trades</a></p>
+          <p>Risikohinweis: Der Handel mit Finanzinstrumenten und Differenzkontrakten (insbesondere XAU/USD) ist mit hohen Risiken verbunden und ersetzt keine Finanzberatung.</p>
+        `;
+      } else {
+        title.textContent = 'Datenschutz';
+        body.innerHTML = `
+          <p style="margin-bottom:10px;">Beim Aufruf dieser statischen Website über GitHub Pages werden technisch erforderliche Verbindungsdaten (wie IP-Adresse und Zeitpunkt des Abrufs) durch den Hosting-Anbieter verarbeitet, um die Seite sicher auszuliefern.</p>
+          <p>Es werden keine Werbe- oder Tracking-Cookies gesetzt. Beim Wechsel auf externe Dienste (Telegram, Discord, Instagram) gelten die jeweiligen Datenschutzbestimmungen der Anbieter.</p>
+        `;
+      }
+
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function closeOnBackdrop(event) {
+      if (event.target.id === 'modalBackdrop') {
+        closeModal();
+      }
     }
 
     calcLot();
