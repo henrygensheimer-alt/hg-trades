@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -56,25 +57,20 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
       font-size: 0.96rem;
     }
 
-    .hg-monogram {
-      width: 38px;
-      height: 38px;
+    /* Goldenes HG TRADES Logo wie in der Vorlage */
+    .hg-logo-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: block;
       border-radius: 10px;
-      border: 1.5px solid var(--accent);
-      background: linear-gradient(145deg, rgba(229, 184, 75, 0.16), rgba(14, 16, 20, 0.96));
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: -0.04em;
+      box-shadow: 0 0 16px rgba(229, 184, 75, 0.16);
     }
 
     .nav-links {
@@ -334,14 +330,24 @@
       font-size: 0.86rem;
       padding: 0;
     }
-    .footer-btn:hover { color: var(--text); }
+    .footer-btn:hover { color: var(--text); text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
       <a href="#top" class="brand" aria-label="HG TRADES Startseite">
-        <span class="hg-monogram" aria-hidden="true">HG</span>
+        <svg class="hg-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="4" width="92" height="92" rx="18" fill="#0D1016" stroke="#E5B84B" stroke-width="4"/>
+          <!-- H -->
+          <path d="M22 25C28 25 32 29 32 35V62C26 62 22 58 22 52V25Z" fill="#E5B84B"/>
+          <path d="M36 25C42 25 46 29 46 35V62C40 62 36 58 36 52V25Z" fill="#E5B84B"/>
+          <rect x="25" y="40" width="26" height="8" rx="2" fill="#E5B84B"/>
+          <!-- G -->
+          <path d="M62 25H70C76 25 80 29 80 35V38H63C59 38 57 40 57 43.5C57 47 59 49 63 49H80V53C80 58 76 62 70 62H61C53 62 48 57 48 49V38C48 30 53 25 62 25Z" fill="#E5B84B"/>
+          <!-- TRADES -->
+          <text x="50" y="79" text-anchor="middle" fill="#F5F7FA" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-weight="900" font-size="13.5" letter-spacing="1.6">TRADES</text>
+        </svg>
         <span>HG TRADES</span>
       </a>
 
@@ -380,7 +386,7 @@
 
           <div class="portrait-card">
             <div class="portrait-frame">
-              <img src="profil.jpg" alt="Henry Gensheimer — HG TRADES" />
+              <img src="profil.jpg" alt="Henry Gensheimer — HG TRADES" onerror="this.src='https://placehold.co/600x800/14171D/E5B84B?text=profil.jpg'" />
             </div>
           </div>
         </div>
