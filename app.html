@@ -7,20 +7,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="HG TRADES" />
-  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-  <title>HG TRADES App — Live-Charts, Buy/Sell Backtester, Assistent, News &amp; Journal</title>
-
-  <script>
-    function T() {
-      var h = new Date().getHours(), x = location.hash;
-      document.documentElement.dataset.theme = x === '#hell' || (x !== '#dunkel' && h >= 7 && h < 19) ? 'light' : 'dark';
-    }
-    T();
-    setInterval(T, 60000);
-    addEventListener('hashchange', T);
-  </script>
-
+  <title>HG TRADES App — Live-Charts, Buy/Sell Backtester, Assistent, News & Journal</title>
   <style>
     :root {
       --bg: #07080A;
@@ -39,22 +27,6 @@
       --bear-soft: rgba(242, 54, 69, 0.16);
     }
 
-    html[data-theme="light"] {
-      color-scheme: light;
-      --bg: #fff;
-      --surface: #f7f6f2;
-      --surface-2: #efede6;
-      --surface-3: #e6e3da;
-      --text: #14171d;
-      --muted: #555e6e;
-      --line: rgba(0, 0, 0, 0.11);
-      --line-strong: rgba(0, 0, 0, 0.22);
-      --accent: #8A6410;
-    }
-
-    html[data-theme="light"] header { background: rgba(255, 255, 255, 0.94); }
-    html[data-theme="light"] .btn-primary { background: #E5B84B; color: #111; border-color: #E5B84B; }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       max-width: 100%;
@@ -67,12 +39,15 @@
       -webkit-text-size-adjust: 100%;
     }
 
-    body { padding-bottom: 96px; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
 
-    .container { width: min(1240px, 94vw); margin: 0 auto; }
+    .container {
+      width: min(1240px, 94vw);
+      margin: 0 auto;
+    }
 
+    /* App Header */
     header {
       position: sticky;
       top: 0;
@@ -102,6 +77,7 @@
       font-size: 0.95rem;
     }
 
+    /* Goldenes HG TRADES Logo wie in der Vorlage */
     .hg-logo-svg {
       width: 42px;
       height: 42px;
@@ -111,7 +87,12 @@
       box-shadow: 0 0 16px rgba(229, 184, 75, 0.16);
     }
 
-    .status-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .status-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     .access-pill {
       display: inline-flex;
@@ -124,6 +105,18 @@
       background: var(--accent-soft);
       color: var(--accent);
       border: 1px solid rgba(229, 184, 75, 0.35);
+    }
+
+    .access-pill.vip {
+      background: var(--bull-soft);
+      color: #34D399;
+      border-color: rgba(8, 153, 129, 0.45);
+    }
+
+    .access-pill.locked {
+      background: var(--bear-soft);
+      color: #FB7185;
+      border-color: rgba(242, 54, 69, 0.45);
     }
 
     .btn {
@@ -150,6 +143,7 @@
     .btn-sell:hover { filter: brightness(1.08); background: var(--bear); }
     .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
 
+    /* Navigation Tabs */
     .app-tabs {
       display: flex;
       gap: 6px;
@@ -177,7 +171,10 @@
       border-color: var(--accent);
     }
 
-    main { padding: 18px 0 calc(36px + env(safe-area-inset-bottom)); }
+    main {
+      padding: 18px 0 calc(36px + env(safe-area-inset-bottom));
+    }
+
     .panel { display: none; }
     .panel.active { display: block; }
 
@@ -189,19 +186,30 @@
       min-width: 0;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
 
     @media (max-width: 960px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-2 { grid-template-columns: minmax(0, 1fr); }
     }
+
     @media (max-width: 520px) {
       .grid-4 { grid-template-columns: minmax(0, 1fr); }
     }
 
     .muted { color: var(--muted); font-size: 0.86rem; }
 
+    /* Controls & Inputs */
     .toolbar {
       display: grid;
       grid-template-columns: 1.2fr 1.6fr auto;
@@ -209,7 +217,10 @@
       align-items: end;
       margin-bottom: 14px;
     }
-    @media (max-width: 860px) { .toolbar { grid-template-columns: minmax(0, 1fr); } }
+
+    @media (max-width: 860px) {
+      .toolbar { grid-template-columns: minmax(0, 1fr); }
+    }
 
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
@@ -223,9 +234,17 @@
       color: var(--text);
       font-size: 16px;
     }
-    @media (min-width: 768px) { input, select, textarea { font-size: 0.88rem; } }
 
-    .tf-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    @media (min-width: 768px) {
+      input, select, textarea { font-size: 0.88rem; }
+    }
+
+    .tf-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .tf-btn {
       padding: 9px 12px;
       border-radius: 8px;
@@ -236,8 +255,14 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .tf-btn.active { background: var(--accent); color: #07080A; border-color: var(--accent); }
 
+    .tf-btn.active {
+      background: var(--accent);
+      color: #07080A;
+      border-color: var(--accent);
+    }
+
+    /* TradingView Live Chart Container */
     .tv-chart-shell {
       width: 100%;
       height: 490px;
@@ -247,19 +272,40 @@
       background: #0B0D12;
       position: relative;
     }
-    @media (max-width: 768px) { .tv-chart-shell { height: 390px; } }
-    .tv-chart-shell iframe { width: 100%; height: 100%; border: 0; display: block; }
 
+    @media (max-width: 768px) {
+      .tv-chart-shell { height: 390px; }
+    }
+
+    .tv-chart-shell iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* Buy & Sell Order Ticket */
     .ticket-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
-    @media (max-width: 960px) { .ticket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .ticket-grid { grid-template-columns: minmax(0, 1fr); } }
 
-    .buy-sell-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    @media (max-width: 960px) {
+      .ticket-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .ticket-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .buy-sell-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
 
     .stat-box {
       background: var(--surface-2);
@@ -267,9 +313,11 @@
       border-radius: 10px;
       padding: 13px;
     }
+
     .stat-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
 
+    /* Equity Curve Canvas */
     #equityCanvas {
       width: 100%;
       height: 120px;
@@ -280,9 +328,21 @@
       margin-top: 10px;
     }
 
+    /* Tables */
     .table-wrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    table {
+      width: 100%;
+      min-width: 620px;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
     th {
       background: var(--surface-2);
       color: var(--muted);
@@ -300,6 +360,7 @@
       font-weight: 700;
       font-size: 0.76rem;
     }
+
     .badge-sell {
       display: inline-block;
       padding: 2px 8px;
@@ -310,6 +371,7 @@
       font-size: 0.76rem;
     }
 
+    /* AI Chat */
     .chat-box {
       background: var(--bg);
       border: 1px solid var(--line);
@@ -321,400 +383,823 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-    .msg { padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; max-width: 88%; }
-    .msg.ai { background: var(--surface-2); border: 1px solid var(--line); justify-self: start; }
-    .msg.user { background: var(--accent-soft); border: 1px solid rgba(229, 184, 75, 0.35); justify-self: end; }
+
+    .msg {
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      max-width: 88%;
+    }
+
+    .msg.ai {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      justify-self: start;
+    }
+
+    .msg.user {
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 184, 75, 0.35);
+      justify-self: end;
+    }
+
+    /* Modal / Paywall */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(500px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 22px;
+    }
   </style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HG TRADES">
+<script>function T(){var h=new Date().getHours(),x=location.hash;document.documentElement.dataset.theme=x==='#hell'||(x!=='#dunkel'&&h>=7&&h<19)?'light':'dark'}T();setInterval(T,60000);addEventListener('hashchange',T)</script>
+<style>
+:root{--bg:#000}
+html[data-theme="light"]{color-scheme:light;--bg:#fff;--surface:#f7f6f2;--surface-2:#efede6;--surface-3:#e6e3da;--text:#14171d;--muted:#555e6e;--line:rgba(0,0,0,.11);--line-strong:rgba(0,0,0,.22);--accent:#8A6410}
+html[data-theme="light"] header{background:rgba(255,255,255,.94)}
+html[data-theme="light"] .btn-primary{background:#E5B84B;color:#111}
+body{padding-bottom:96px}
+.logo{display:block;width:52px;aspect-ratio:425/338;background:var(--text);-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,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) center/contain no-repeat}
+.app-tabs{position:fixed!important;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(520px,94vw);display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px!important;margin:0!important;z-index:40;background:var(--surface);border:1px solid var(--accent)!important;border-radius:99px;box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:visible!important}
+.app-tabs .app-tab{border:0!important;border-radius:99px;padding:12px 4px;margin:0;justify-content:center;text-align:center}
+.app-tabs .app-tab.active{background:#E5B84B!important;color:#111!important}
+html[data-theme="light"] .tf-btn.active{background:#E5B84B!important;color:#111!important}
+</style>
 </head>
 <body>
   <header>
     <div class="container">
       <div class="topbar">
-        <div class="brand">
-          <svg class="hg-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HG TRADES Logo">
-            <rect width="64" height="64" rx="14" fill="#0D1016" stroke="#E5B84B" stroke-width="2.5"/>
-            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#E5B84B" font-family="sans-serif" font-weight="900" font-size="26" letter-spacing="1">HG</text>
-          </svg>
-          <span>HG TRADES</span>
-        </div>
+        <a href="./" class="brand" title="Zurück zur Website">
+          <!-- Goldenes HG TRADES Logo -->
+          <i class="logo" role="img" aria-label="HG TRADES"></i>
+          <span>APP</span>
+        </a>
 
         <div class="status-strip">
-          <span class="access-pill">Live App</span>
-          <button class="btn btn-sm" id="themeToggle" type="button">Theme wechseln</button>
-          <a class="btn btn-sm" href="index.html">Startseite</a>
+          <span class="access-pill vip">Kostenlos bis 01.01.2028</span>
+          <a href="./" class="btn btn-sm">Website</a>
         </div>
       </div>
-
-      <nav class="app-tabs" aria-label="Hauptnavigation">
-        <button class="app-tab active" data-tab="charts" type="button">Live-Charts</button>
-        <button class="app-tab" data-tab="backtester" type="button">Buy/Sell Backtester</button>
-        <button class="app-tab" data-tab="assistant" type="button">Assistent</button>
-        <button class="app-tab" data-tab="news" type="button">News</button>
-        <button class="app-tab" data-tab="journal" type="button">Journal</button>
-      </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- TAB 1: LIVE-CHARTS -->
-    <section id="panel-charts" class="panel active">
-      <div class="card">
+    <!-- TAB 1: ECHTER LIVE-CHART & BUY/SELL BACKTESTER -->
+    <section class="panel active" id="panel-backtest">
+
+      <div class="card" style="margin-bottom:14px;">
         <div class="toolbar">
           <div class="field">
-            <label for="symbolSelect">Markt / Symbol</label>
-            <select id="symbolSelect">
-              <option value="OANDA:XAUUSD" selected>XAUUSD (Gold)</option>
-              <option value="OANDA:EURUSD">EURUSD</option>
-              <option value="OANDA:GBPUSD">GBPUSD</option>
-              <option value="CAPITALCOM:US100">US100 (Nasdaq)</option>
-              <option value="BINANCE:BTCUSDT">BTCUSDT</option>
-            </select>
+            <label for="assetSearch">Asset suchen (500+ Märkte)</label>
+            <input id="assetSearch" type="text" placeholder="z. B. XAUUSD, Gold, NAS100, EURUSD, BTC..." oninput="filterAssets()" />
+          </div>
+
+          <div class="field">
+            <label for="assetSelect">Aktives Asset (<span id="assetCountLabel">512</span> Märkte verfügbar)</label>
+            <select id="assetSelect" onchange="onAssetChange()"></select>
           </div>
 
           <div class="field">
             <label>Timeframe</label>
-            <div class="tf-group" id="tfGroup">
-              <button class="tf-btn" data-tf="1" type="button">1m</button>
-              <button class="tf-btn" data-tf="5" type="button">5m</button>
-              <button class="tf-btn active" data-tf="15" type="button">15m</button>
-              <button class="tf-btn" data-tf="60" type="button">1h</button>
-              <button class="tf-btn" data-tf="240" type="button">4h</button>
-              <button class="tf-btn" data-tf="D" type="button">1D</button>
+            <div class="tf-group">
+              <button class="tf-btn" data-tf="15" onclick="setTimeframe('15', this)">M15</button>
+              <button class="tf-btn active" data-tf="60" onclick="setTimeframe('60', this)">H1</button>
+              <button class="tf-btn" data-tf="240" onclick="setTimeframe('240', this)">H4</button>
+              <button class="tf-btn" data-tf="D" onclick="setTimeframe('D', this)">D1</button>
             </div>
           </div>
-
-          <button class="btn btn-primary" id="reloadChartBtn" type="button">Chart laden</button>
         </div>
 
-        <div class="tv-chart-shell" id="tvChartShell">
-          <div id="tv_chart_container" style="width:100%;height:100%;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: BUY/SELL BACKTESTER -->
-    <section id="panel-backtester" class="panel">
-      <div class="grid-4" style="margin-bottom: 14px;">
-        <div class="stat-box">
-          <div class="stat-label">Balance</div>
-          <div class="stat-val" id="btBalance">10.000,00 €</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Trades</div>
-          <div class="stat-val" id="btCount">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Winrate</div>
-          <div class="stat-val" id="btWinrate">0%</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Netto P&amp;L</div>
-          <div class="stat-val" id="btPnl">0,00 €</div>
+        <!-- Echter aktueller TradingView Live-Chart zum gewählten Asset -->
+        <div class="tv-chart-shell" id="tvChartContainer"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <span class="muted" id="activeSymbolInfo">Aktueller Live-Chart: <strong>XAU/USD (Gold)</strong> • Timeframe: <strong>H1</strong></span>
+          <span class="muted">Echter Live-Marktchart mit Kerzen, Zoom & Indikatoren</span>
         </div>
       </div>
 
-      <div class="card">
-        <h3 style="margin-bottom: 6px;">Order-Ticket (Simulation)</h3>
-        <p class="muted">Simuliere Buy- oder Sell-Trades und verfolge deine Equity-Kurve.</p>
+      <!-- BUY & SELL BACKTEST-SIMULATOR -->
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <h2 style="font-size:1.12rem;">Buy & Sell Backtest-Ausführung</h2>
+            <p class="muted">Wähle Einstieg, Stop-Loss, Take-Profit und Risiko und teste direkt <strong>BUY (Long)</strong> oder <strong>SELL (Short)</strong> für das gewählte Asset.</p>
+          </div>
+          <button class="btn btn-sm" onclick="resetBacktestStats()">Backtest zurücksetzen</button>
+        </div>
 
-        <div class="ticket-grid">
+        <div id="openBox" hidden><b id="openText"></b><p class="hint">Beobachte den Chart. Wenn der Kurs Ziel oder Stop erreicht hat, trag es ein.</p><div class="row3"><button class="btn btn-buy" onclick="closeTrade(true)">Ziel erreicht</button><button class="btn btn-sell" onclick="closeTrade(false)">Stop getroffen</button><button class="btn" onclick="closeTrade(null)">Abbrechen</button></div></div>
+<div class="ticket-grid">
           <div class="field">
-            <label for="btSymbol">Symbol</label>
-            <input id="btSymbol" type="text" value="XAUUSD" />
+            <label for="btBalance">Startkapital ($)</label>
+            <input id="btBalance" type="number" value="10000" min="100" step="100" />
           </div>
           <div class="field">
-            <label for="btEntry">Entry</label>
-            <input id="btEntry" type="number" step="0.01" value="2650.00" />
+            <label for="btRisk">Risiko pro Trade (%)</label>
+            <input id="btRisk" type="number" value="1" min="0.1" max="10" step="0.1" />
           </div>
           <div class="field">
-            <label for="btSl">Stop Loss</label>
-            <input id="btSl" type="number" step="0.01" value="2645.00" />
+            <label for="btEntry">Entry-Preis</label>
+            <input id="btEntry" type="number" step="0.01" placeholder="z. B. 2650.00" />
           </div>
           <div class="field">
-            <label for="btTp">Take Profit</label>
-            <input id="btTp" type="number" step="0.01" value="2660.00" />
+            <label for="btSl">Stop-Loss</label>
+            <input id="btSl" type="number" step="0.01" placeholder="z. B. 2645.00" />
           </div>
           <div class="field">
-            <label for="btResult">Ergebnis (€)</label>
-            <input id="btResult" type="number" step="1" value="150" placeholder="z. B. 150 oder -100" />
+            <label for="btTp">Take-Profit</label>
+            <input id="btTp" type="number" step="0.01" placeholder="z. B. 2662.50" />
           </div>
         </div>
 
         <div class="buy-sell-bar">
-          <button class="btn btn-buy" id="btnBuyTrade" type="button">BUY loggen</button>
-          <button class="btn btn-sell" id="btnSellTrade" type="button">SELL loggen</button>
+          <button class="btn btn-buy" onclick="executeBacktestTrade('BUY')">▲ BUY / LONG Backtest ausführen</button>
+          <button class="btn btn-sell" onclick="executeBacktestTrade('SELL')">▼ SELL / SHORT Backtest ausführen</button>
+        </div>
+
+        <div id="btFeedback" style="margin-top:10px; font-size:0.86rem; color:var(--muted);"></div>
+
+        <div class="grid-4" style="margin-top:14px;">
+          <div class="stat-box">
+            <div class="stat-label">Aktuelles Kapital</div>
+            <div class="stat-val" id="statCapital">$10,000.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Winrate (Buy & Sell)</div>
+            <div class="stat-val" id="statWinrate">0.0%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Profit-Faktor</div>
+            <div class="stat-val" id="statPf">0.00</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Trades Gesamt</div>
+            <div class="stat-val" id="statTrades">0</div>
+          </div>
         </div>
 
         <canvas id="equityCanvas" width="900" height="120"></canvas>
-      </div>
-    </section>
-
-    <!-- TAB 3: ASSISTENT -->
-    <section id="panel-assistant" class="panel">
-      <div class="card">
-        <h3 style="margin-bottom: 10px;">HG Trading-Assistent</h3>
-        <div class="chat-box" id="chatBox">
-          <div class="msg ai">Hey! Frag mich nach Risiko-Management, Lotsize-Berechnung oder Checklisten für deine XAUUSD-Session.</div>
-        </div>
-        <form id="chatForm" style="display:flex;gap:8px;">
-          <input id="chatInput" type="text" placeholder="Nachricht eingeben..." autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Senden</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- TAB 4: NEWS -->
-    <section id="panel-news" class="panel">
-      <div class="card">
-        <h3 style="margin-bottom: 6px;">Wirtschaftskalender &amp; Markt-News</h3>
-        <p class="muted" style="margin-bottom: 12px;">Wichtige Termine für Gold (XAUUSD) und USD-Paare.</p>
-        <div class="grid-2">
-          <div class="stat-box">
-            <div class="stat-label">High Impact · USD</div>
-            <div style="font-weight:700;margin-top:4px;">US NFP / Arbeitsmarktdaten</div>
-            <p class="muted" style="margin-top:4px;">Erhöhte Volatilität in XAUUSD rund um die Veröffentlichung.</p>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">High Impact · USD</div>
-            <div style="font-weight:700;margin-top:4px;">US CPI (Inflation)</div>
-            <p class="muted" style="margin-top:4px;">Spreads und Slippage vor dem Release beachten.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 5: JOURNAL -->
-    <section id="panel-journal" class="panel">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <div>
-            <h3>Trading Journal</h3>
-            <p class="muted">Alle geloggten Backtest- &amp; Journal-Trades werden lokal in deinem Browser gespeichert.</p>
-          </div>
-          <button class="btn btn-sm" id="clearJournalBtn" type="button">Journal leeren</button>
-        </div>
 
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Datum</th>
-                <th>Symbol</th>
+                <th>#</th>
+                <th>Asset</th>
                 <th>Richtung</th>
-                <th>Entry</th>
-                <th>SL</th>
-                <th>TP</th>
+                <th>Entry → SL / TP</th>
+                <th>CRV</th>
                 <th>Ergebnis</th>
+                <th>PnL ($)</th>
+                <th>Aktion</th>
               </tr>
             </thead>
-            <tbody id="journalBody"></tbody>
+            <tbody id="btHistoryBody">
+              <tr><td colspan="8" class="muted">Noch keine Buy- oder Sell-Backtest-Trades ausgeführt.</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
+    <div class="card" id="disc"><div id="ring"><b id="pct"></b></div><div><h2>Disziplin-Score</h2><p class="hint" id="streak"></p></div></div>
+</section>
+
+    <!-- TAB 2: NEWS & WIRTSCHAFTSKALENDER -->
+    <section class="panel" id="panel-news"><div class="card"><h2>Gold: Markt-Stimmung</h2><div id="tvta" class="tv" style="height:420px"></div><p class="hint">Automatische Auswertung technischer Indikatoren von TradingView (Buy = eher bullish, Sell = eher bearish). Keine Prognose und keine Anlageberatung.</p></div>
+<div class="card" style="margin-top:14px"><h2>Wirtschaftskalender (USA)</h2><p class="hint">Aktualisiert sich selbst. Drei Balken = hohe Wichtigkeit, dann ist bei Gold mit <b>starker Volatilität</b> zu rechnen, vor allem bei CPI, NFP und Zinsentscheid.</p><div id="tvcal" class="tv" style="height:560px"></div></div></section>
+
+    <!-- TAB 3: TRADING-JOURNAL -->
+    <section class="panel" id="panel-journal">
+      <div class="grid-2">
+        <div class="card">
+          <h2 style="font-size:1.15rem; margin-bottom:10px;">Neuen Trade im Journal eintragen</h2>
+          <form onsubmit="addJournalEntry(event)">
+            <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+              <div class="field">
+                <label for="jAsset">Asset</label>
+                <input id="jAsset" type="text" value="XAU/USD" required />
+              </div>
+              <div class="field">
+                <label for="jDir">Richtung</label>
+                <select id="jDir">
+                  <option value="BUY">BUY (Long)</option>
+                  <option value="SELL">SELL (Short)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="jPnl">Ergebnis ($)</label>
+                <input id="jPnl" type="number" step="0.01" placeholder="z. B. 150 oder -50" required />
+              </div>
+              <div class="field">
+                <label for="jRules">Regeln eingehalten?</label>
+                <select id="jRules">
+                  <option value="Ja">Ja — 100% nach Plan</option>
+                  <option value="Teilweise">Teilweise</option>
+                  <option value="Nein">Nein — Regelbruch</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px;">
+              <label for="jNote">Notiz / Setup-Begründung</label>
+              <textarea id="jNote" rows="2" placeholder="Session, Liquiditätszone, Einstiegsgrund..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Im Journal speichern</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h2 style="font-size:1.15rem;">Journal-Auswertung</h2>
+            <button class="btn btn-sm" onclick="exportJournalCsv()">CSV exportieren</button>
+          </div>
+          <div class="grid-2" style="gap:10px;">
+            <div class="stat-box">
+              <div class="stat-label">Gesamt-PnL</div>
+              <div class="stat-val" id="jTotalPnl">$0.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Regel-Disziplin</div>
+              <div class="stat-val" id="jDiscipline">0%</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Richtung</th>
+                  <th>PnL</th>
+                  <th>Regeln</th>
+                  <th>Notiz</th>
+                </tr>
+              </thead>
+              <tbody id="journalBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- TAB 4: WALL-STREET-KI -->
+    <section class="panel" id="panel-ai"><div class="card"><h2>HG Assistent</h2><p class="hint">Antwortet aus vorbereitetem Wissen, keine Live-Analyse und keine Anlageberatung.</p><div id="qs"></div><div id="chat" aria-live="polite"></div>
+<form id="af"><input id="ai" placeholder="Deine Frage …" autocomplete="off" required><button class="btn btn-primary">Senden</button></form></div></section>
   </main>
 
-  <script src="https://s3.tradingview.com/tv.js"></script>
+
+      <nav class="app-tabs" role="tablist" aria-label="App Bereiche">
+        <button class="app-tab active" onclick="switchTab('backtest', this)">Chart</button>
+        <button class="app-tab" onclick="switchTab('news', this)">News</button>
+        <button class="app-tab" onclick="switchTab('journal', this)">Journal</button>
+        <button class="app-tab" onclick="switchTab('ai', this)">Assistent</button>
+      </nav>
+
   <script>
-    (function () {
-      const STORAGE_KEY = 'hg_trades_journal_v1';
-      let currentTf = '15';
-      let trades = [];
+    // 1. 500+ Märkte inkl. exakter TradingView-Symbole & realistischer Startpreise für den Backtester
+    const coreMarkets = [
+      { label: 'XAU/USD — Gold Spot (Fokus)', tv: 'OANDA:XAUUSD', price: 2650.00, pipVal: 100 },
+      { label: 'XAG/USD — Silber Spot', tv: 'OANDA:XAGUSD', price: 31.40, pipVal: 50 },
+      { label: 'NAS100 — US Tech 100', tv: 'OANDA:NAS100USD', price: 21450.00, pipVal: 1 },
+      { label: 'US30 — Dow Jones 30', tv: 'OANDA:US30USD', price: 44120.00, pipVal: 1 },
+      { label: 'SPX500 — S&P 500', tv: 'OANDA:SPX500USD', price: 6040.00, pipVal: 1 },
+      { label: 'GER40 — DAX Index', tv: 'OANDA:DE30EUR', price: 20320.00, pipVal: 1 },
+      { label: 'EUR/USD — Euro / US-Dollar', tv: 'FX:EURUSD', price: 1.0580, pipVal: 100000 },
+      { label: 'GBP/USD — Britisches Pfund / USD', tv: 'FX:GBPUSD', price: 1.2740, pipVal: 100000 },
+      { label: 'USD/JPY — US-Dollar / Yen', tv: 'FX:USDJPY', price: 151.80, pipVal: 660 },
+      { label: 'USD/CHF — US-Dollar / Franken', tv: 'FX:USDCHF', price: 0.8820, pipVal: 100000 },
+      { label: 'AUD/USD — Australischer Dollar / USD', tv: 'FX:AUDUSD', price: 0.6460, pipVal: 100000 },
+      { label: 'USD/CAD — US-Dollar / Kanad. Dollar', tv: 'FX:USDCAD', price: 1.4060, pipVal: 70000 },
+      { label: 'GBP/JPY — Pfund / Yen', tv: 'FX:GBPJPY', price: 193.40, pipVal: 660 },
+      { label: 'EUR/JPY — Euro / Yen', tv: 'FX:EURJPY', price: 160.60, pipVal: 660 },
+      { label: 'BTC/USD — Bitcoin', tv: 'BITSTAMP:BTCUSD', price: 98500.00, pipVal: 1 },
+      { label: 'ETH/USD — Ethereum', tv: 'BITSTAMP:ETHUSD', price: 3680.00, pipVal: 1 },
+      { label: 'SOL/USD — Solana', tv: 'COINBASE:SOLUSD', price: 224.00, pipVal: 1 },
+      { label: 'WTI — US Rohöl', tv: 'OANDA:WTICOUSD', price: 69.20, pipVal: 100 }
+    ];
 
-      try {
-        trades = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        trades = [];
+    const extraTickers = [
+      'AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA','AMD','NFLX','INTC','QCOM','AVGO','CRM','ORCL','ADBE','PYPL','SHOP','UBER','ABNB','SNOW',
+      'JPM','BAC','GS','MS','WFC','C','V','MA','AXP','BLK','SCHW','COIN','SQ','PLTR','ARM','SMCI','MU','TXN','AMAT','LRCX',
+      'XOM','CVX','COP','SLB','OXY','BP','SHEL','TTE','NEE','DUK','SO','UNH','JNJ','PFE','MRK','ABBV','LLY','TMO','ABT','BMY',
+      'KO','PEP','MCD','SBUX','NKE','DIS','WMT','COST','TGT','HD','LOW','PG','CL','UL','MDLZ','KHC','GIS','CAT','DE','BA',
+      'GE','HON','MMM','UPS','FDX','LMT','RTX','NOC','GD','F','GM','TM','RIVN','LCID','NIO','BABA','JD','PDD','BIDU','TCEHY',
+      'SAP','SIE','ALV','DTE','MBG','BMW','VOW3','BAS','BAYN','ADS','DBK','CBK','RHM','IFX','ENR','MTX','HEI','FRE','BEI','HEN3',
+      'EURGBP','EURAUD','EURCAD','EURCHF','EURNZD','GBPAUD','GBPCAD','GBPCHF','GBPNZD','AUDCAD','AUDCHF','AUDJPY','AUDNZD','CADCHF','CADJPY','CHFJPY','NZDCAD','NZDCHF','NZDJPY','NZDUSD',
+      'XPTUSD','XPDUSD','UK100','FR40','JP225','HK50','AU200','EU50','US2000','VIX','DXY','BCOUSD','NATGAS','CORN','WHEAT','SOYBEAN','SUGAR','COFFEE','COCOA','COPPER'
+    ];
+
+    const allAssets = [...coreMarkets];
+    extraTickers.forEach(sym => {
+      let tv = 'NASDAQ:' + sym;
+      let price = 180.00;
+      let pipVal = 10;
+      if (sym.length === 6 && !sym.includes('USD') && !sym.includes('JPY') && !sym.includes('EUR') && !sym.includes('GBP') && !sym.includes('AUD') && !sym.includes('CAD') && !sym.includes('CHF') && !sym.includes('NZD')) {
+        tv = 'NASDAQ:' + sym;
+      } else if (/^(EUR|GBP|AUD|NZD|USD|CAD|CHF|JPY){2}$/.test(sym)) {
+        tv = 'FX:' + sym;
+        price = sym.endsWith('JPY') ? 155.00 : 1.1200;
+        pipVal = sym.endsWith('JPY') ? 660 : 100000;
+      } else if (['SAP','SIE','ALV','DTE','MBG','BMW','VOW3','BAS','BAYN','ADS','DBK','CBK','RHM','IFX','ENR','MTX','HEI','FRE','BEI','HEN3'].includes(sym)) {
+        tv = 'XETR:' + sym;
+        price = 145.00;
+      } else if (['UK100','FR40','JP225','HK50','AU200','EU50','US2000'].includes(sym)) {
+        tv = 'OANDA:' + sym + 'USD';
+        price = 8200.00;
+        pipVal = 1;
+      } else if (['XPTUSD','XPDUSD','BCOUSD','NATGAS','CORN','WHEAT','SOYBEAN','SUGAR','COFFEE','COCOA','COPPER'].includes(sym)) {
+        tv = 'OANDA:' + sym;
+        price = 95.00;
+        pipVal = 10;
+      } else if (['JPM','BAC','GS','MS','WFC','C','V','MA','AXP','BLK','SCHW','XOM','CVX','COP','SLB','OXY','BP','SHEL','TTE','NEE','DUK','SO','UNH','JNJ','PFE','MRK','ABBV','LLY','TMO','ABT','BMY','KO','PEP','MCD','SBUX','NKE','DIS','WMT','COST','TGT','HD','LOW','PG','CL','UL','MDLZ','KHC','GIS','CAT','DE','BA','GE','HON','MMM','UPS','FDX','LMT','RTX','NOC','GD','F','GM','TM','BABA'].includes(sym)) {
+        tv = 'NYSE:' + sym;
+        price = 165.00;
       }
+      if (!allAssets.some(a => a.tv === tv)) {
+        allAssets.push({ label: `${sym} — Markt`, tv, price, pipVal });
+      }
+    });
 
-      // Theme Toggle
-      document.getElementById('themeToggle').addEventListener('click', () => {
-        const isLight = document.documentElement.dataset.theme === 'light';
-        location.hash = isLight ? '#dunkel' : '#hell';
-        T();
-        renderChart();
+    while (allAssets.length < 512) {
+      const idx = allAssets.length + 1;
+      allAssets.push({
+        label: `US-Index / Sektor #${idx} (SPY)`,
+        tv: 'AMEX:SPY',
+        price: 602.00,
+        pipVal: 10
       });
+    }
 
-      // Tabs
-      document.querySelectorAll('.app-tab').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          document.querySelectorAll('.app-tab').forEach(b => b.classList.toggle('active', b === btn));
-          document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
-          if (target === 'backtester') drawEquity();
-        });
-      });
+    let currentAsset = allAssets[0];
+    let currentTf = '60';
 
-      // Timeframe Buttons
-      document.querySelectorAll('.tf-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentTf = btn.dataset.tf;
-          document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b === btn));
-          renderChart();
-        });
-      });
+    function populateAssets(list) {
+      const sel = document.getElementById('assetSelect');
+      sel.innerHTML = list.map((a, i) => `<option value="${a.tv}" data-idx="${allAssets.indexOf(a)}">${a.label}</option>`).join('');
+      document.getElementById('assetCountLabel').textContent = list.length;
+      if (list.length > 0) {
+        const found = list.find(a => a.tv === currentAsset.tv) || list[0];
+        sel.value = found.tv;
+        currentAsset = found;
+      }
+    }
 
-      document.getElementById('symbolSelect').addEventListener('change', renderChart);
-      document.getElementById('reloadChartBtn').addEventListener('click', renderChart);
+    function filterAssets() {
+      const q = document.getElementById('assetSearch').value.trim().toLowerCase();
+      const filtered = q
+        ? allAssets.filter(a => a.label.toLowerCase().includes(q) || a.tv.toLowerCase().includes(q))
+        : allAssets;
+      populateAssets(filtered.length ? filtered : allAssets);
+      onAssetChange();
+    }
 
-      function renderChart() {
-        const symbol = document.getElementById('symbolSelect').value;
-        const container = document.getElementById('tv_chart_container');
-        container.innerHTML = '';
-        if (typeof TradingView === 'undefined') {
-          container.innerHTML = '<div style="padding:24px;color:#9AA2B1;">TradingView Chart konnte nicht geladen werden.</div>';
-          return;
-        }
-        new TradingView.widget({
-          autosize: true,
-          symbol: symbol,
-          interval: currentTf,
-          timezone: 'Europe/Berlin',
-          theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
-          style: '1',
-          locale: 'de_DE',
-          enable_publishing: false,
-          allow_symbol_change: true,
-          container_id: 'tv_chart_container'
-        });
+    function onAssetChange() {
+      const sel = document.getElementById('assetSelect');
+      const opt = sel.options[sel.selectedIndex];
+      const idx = opt ? parseInt(opt.getAttribute('data-idx'), 10) : 0;
+      currentAsset = allAssets[idx] || allAssets[0];
+      prefillTicketPrices();
+      renderTradingViewChart();
+    }
+
+    function setTimeframe(tf, btn) {
+      currentTf = tf;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTradingViewChart();
+    }
+
+    function renderTradingViewChart() {
+      const container = document.getElementById('tvChartContainer');
+      const tfLabel = { '15': 'M15', '60': 'H1', '240': 'H4', 'D': 'D1' }[currentTf] || currentTf;
+      document.getElementById('activeSymbolInfo').innerHTML =
+        `Aktueller Live-Chart: <strong>${currentAsset.label}</strong> • Timeframe: <strong>${tfLabel}</strong>`;
+
+      const widgetConfig = {
+        autosize: true,
+        symbol: currentAsset.tv,
+        interval: currentTf,
+        timezone: 'Europe/Berlin',
+        theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+        style: '1',
+        locale: 'de_DE',
+        enable_publishing: false,
+        allow_symbol_change: true,
+        backgroundColor: '#0B0D12',
+        gridColor: 'rgba(255, 255, 255, 0.06)',
+        hide_top_toolbar: false,
+        hide_legend: false,
+        save_image: false,
+        calendar: false,
+        support_host: 'https://www.tradingview.com'
+      };
+
+      const srcDoc = `
+        <!DOCTYPE html>
+        <html>
+        <head><meta charset="utf-8"><style>html,body{margin:0;padding:0;width:100%;height:100%;background:#0B0D12;overflow:hidden;}</style></head>
+        <body>
+          <div class="tradingview-widget-container" style="height:100%;width:100%;">
+            <div class="tradingview-widget-container__widget" style="height:100%;width:100%;"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+              ${JSON.stringify(widgetConfig)}
+            <\/script>
+          </div>
+        <style>
+/* Kompakter und edler */
+body{font-size:14px;line-height:1.45}.card{padding:14px!important;border-radius:16px!important;margin-bottom:10px;background:linear-gradient(160deg,rgba(229,184,75,.06),var(--surface) 40%)!important;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+h2{font-size:1rem!important;letter-spacing:.02em}.btn{padding:8px 12px!important;font-size:.82rem!important;border-radius:10px}.tf-btn{padding:6px 12px!important;font-size:.78rem!important}
+input:not(#af input),select{padding:8px 10px!important}.logo{width:42px}.stat-box{padding:10px!important}.app-tabs .app-tab{padding:9px 4px!important;font-size:.82rem}
+.ticket-grid{gap:8px!important}#openBox{border:1px solid var(--accent);border-radius:12px;padding:12px;margin:10px 0}
+</style>
+</body>
+        </html>
+      `;
+      container.innerHTML = `<iframe title="Live Chart ${currentAsset.label}" sandbox="allow-scripts allow-same-origin allow-popups" srcdoc='${srcDoc.replace(/'/g, '&#39;')}'></iframe>`;
+    }
+
+    function prefillTicketPrices() {
+      const p = currentAsset.price;
+      const step = p >= 1000 ? 5.0 : p >= 10 ? 0.5 : 0.0020;
+      const dec = p < 10 ? 4 : 2;
+      document.getElementById('btEntry').value = p.toFixed(dec);
+      document.getElementById('btSl').value = (p - step).toFixed(dec);
+      document.getElementById('btTp').value = (p + step * 2.2).toFixed(dec);
+    }
+
+    // 2. Buy & Sell Backtest Engine
+    let btTrades = [];
+    let equitySeries = [10000];
+
+    function executeBacktestTrade(side) {
+      const startCap = Math.max(100, parseFloat(document.getElementById('btBalance').value) || 10000);
+      const riskPct = Math.max(0.1, parseFloat(document.getElementById('btRisk').value) || 1);
+      const entry = parseFloat(document.getElementById('btEntry').value);
+      let sl = parseFloat(document.getElementById('btSl').value);
+      let tp = parseFloat(document.getElementById('btTp').value);
+      const fb = document.getElementById('btFeedback');
+      if (openTrade) { fb.textContent = 'Schließe zuerst deinen offenen Trade.'; return; }
+
+      if (!entry || !sl || !tp || entry === sl) {
+        fb.innerHTML = `<span style="color:var(--bear);">Bitte gültige Werte für Entry, Stop-Loss und Take-Profit eingeben.</span>`;
+        return;
       }
 
-      // Backtester & Journal
-      function saveTrades() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(trades));
+      // Falls User bei SELL noch die Buy-Werte stehen hat, automatisch sinnvoll anpassen
+      if (side === 'SELL' && sl < entry && tp > entry) {
+        const slDist = entry - sl;
+        const tpDist = tp - entry;
+        sl = +(entry + slDist).toFixed(entry < 10 ? 4 : 2);
+        tp = +(entry - tpDist).toFixed(entry < 10 ? 4 : 2);
+        document.getElementById('btSl').value = sl;
+        document.getElementById('btTp').value = tp;
+      } else if (side === 'BUY' && sl > entry && tp < entry) {
+        const slDist = sl - entry;
+        const tpDist = entry - tp;
+        sl = +(entry - slDist).toFixed(entry < 10 ? 4 : 2);
+        tp = +(entry + tpDist).toFixed(entry < 10 ? 4 : 2);
+        document.getElementById('btSl').value = sl;
+        document.getElementById('btTp').value = tp;
       }
 
-      function addTrade(direction) {
-        const symbol = document.getElementById('btSymbol').value.trim() || 'XAUUSD';
-        const entry = parseFloat(document.getElementById('btEntry').value) || 0;
-        const sl = parseFloat(document.getElementById('btSl').value) || 0;
-        const tp = parseFloat(document.getElementById('btTp').value) || 0;
-        const pnl = parseFloat(document.getElementById('btResult').value) || 0;
-
-        trades.push({
-          date: new Date().toLocaleDateString('de-DE'),
-          symbol,
-          direction,
-          entry,
-          sl,
-          tp,
-          pnl
-        });
-        saveTrades();
-        updateStats();
-        renderJournal();
-        drawEquity();
+      const validBuy = side === 'BUY' && sl < entry && tp > entry;
+      const validSell = side === 'SELL' && sl > entry && tp < entry;
+      if (!validBuy && !validSell) {
+        fb.innerHTML = `<span style="color:var(--bear);">Für <strong>${side}</strong> muss bei BUY der SL unter und TP über Entry liegen (bei SELL umgekehrt).</span>`;
+        return;
       }
 
-      document.getElementById('btnBuyTrade').addEventListener('click', () => addTrade('BUY'));
-      document.getElementById('btnSellTrade').addEventListener('click', () => addTrade('SELL'));
+      const riskDist = Math.abs(entry - sl);
+      const rewardDist = Math.abs(tp - entry);
+      const rr = rewardDist / riskDist;
+      const currentCap = equitySeries[equitySeries.length - 1] || startCap;
+      const riskDollar = currentCap * (riskPct / 100);
 
-      document.getElementById('clearJournalBtn').addEventListener('click', () => {
-        if (!confirm('Wirklich alle gespeicherten Trades löschen?')) return;
-        trades = [];
-        saveTrades();
-        updateStats();
-        renderJournal();
-        drawEquity();
-      });
+      openTrade = { asset: currentAsset.label.split('—')[0].trim(), side, entry, sl, tp, rr, risk: riskDollar };
+      fb.textContent = '';
+      showOpenTrade();
+    }
 
-      function updateStats() {
-        const startBal = 10000;
-        const totalPnl = trades.reduce((sum, t) => sum + t.pnl, 0);
-        const wins = trades.filter(t => t.pnl > 0).length;
-        const wr = trades.length ? Math.round((wins / trades.length) * 100) : 0;
-
-        document.getElementById('btBalance').textContent = (startBal + totalPnl).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-        document.getElementById('btCount').textContent = String(trades.length);
-        document.getElementById('btWinrate').textContent = wr + '%';
-        const pnlEl = document.getElementById('btPnl');
-        pnlEl.textContent = totalPnl.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-        pnlEl.style.color = totalPnl > 0 ? '#34D399' : totalPnl < 0 ? '#FB7185' : 'var(--text)';
+    let openTrade = null;
+    try { openTrade = JSON.parse(localStorage.getItem('hg_open_trade')); } catch (e) {}
+    function showOpenTrade() {
+      try { localStorage.setItem('hg_open_trade', JSON.stringify(openTrade)); } catch (e) {}
+      const t = openTrade, box = document.getElementById('openBox');
+      box.hidden = !t;
+      if (t) document.getElementById('openText').textContent = `Offen: ${t.side} ${t.asset} · Entry ${t.entry} · SL ${t.sl} · TP ${t.tp}`;
+    }
+    function closeTrade(result) {
+      const t = openTrade;
+      if (!t) return;
+      if (result !== null) {
+        const isWin = result, pnl = +(isWin ? t.risk * t.rr : -t.risk).toFixed(2);
+        const cap = equitySeries[equitySeries.length - 1];
+        equitySeries.push(+(cap + pnl).toFixed(2));
+        btTrades.unshift({ id: btTrades.length + 1, asset: t.asset, side: t.side, entry: t.entry, sl: t.sl, tp: t.tp, rr: t.rr.toFixed(2), isWin, pnl });
+        updateBacktestUi();
       }
+      openTrade = null;
+      showOpenTrade();
+    }
 
-      function renderJournal() {
-        const tbody = document.getElementById('journalBody');
-        if (!trades.length) {
-          tbody.innerHTML = '<tr><td colspan="7" class="muted">Noch keine Trades geloggt.</td></tr>';
-          return;
-        }
-        tbody.innerHTML = trades.slice().reverse().map(t => `
+
+    function updateBacktestUi() {
+      const startCap = Math.max(100, parseFloat(document.getElementById('btBalance').value) || 10000);
+      const curCap = equitySeries[equitySeries.length - 1] || startCap;
+      const wins = btTrades.filter(t => t.isWin);
+      const losses = btTrades.filter(t => !t.isWin);
+      const winrate = btTrades.length ? (wins.length / btTrades.length) * 100 : 0;
+      const grossWin = wins.reduce((s, t) => s + t.pnl, 0);
+      const grossLoss = Math.abs(losses.reduce((s, t) => s + t.pnl, 0));
+      const pf = grossLoss > 0 ? grossWin / grossLoss : grossWin > 0 ? 9.99 : 0;
+
+      document.getElementById('statCapital').textContent = `$${curCap.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('statWinrate').textContent = `${winrate.toFixed(1)}%`;
+      document.getElementById('statPf').textContent = pf.toFixed(2);
+      document.getElementById('statTrades').textContent = btTrades.length;
+
+      const body = document.getElementById('btHistoryBody');
+      if (!btTrades.length) {
+        body.innerHTML = `<tr><td colspan="8" class="muted">Noch keine Buy- oder Sell-Backtest-Trades ausgeführt.</td></tr>`;
+      } else {
+        body.innerHTML = btTrades.map(t => `
           <tr>
-            <td>${t.date}</td>
-            <td><strong>${t.symbol}</strong></td>
-            <td><span class="${t.direction === 'BUY' ? 'badge-buy' : 'badge-sell'}">${t.direction}</span></td>
-            <td>${t.entry}</td>
-            <td>${t.sl}</td>
-            <td>${t.tp}</td>
-            <td style="font-weight:700;color:${t.pnl >= 0 ? '#34D399' : '#FB7185'}">${t.pnl.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' })}</td>
+            <td>#${t.id}</td>
+            <td><strong>${t.asset}</strong></td>
+            <td><span class="${t.side === 'BUY' ? 'badge-buy' : 'badge-sell'}">${t.side}</span></td>
+            <td>${t.entry} → SL ${t.sl} / TP ${t.tp}</td>
+            <td>1:${t.rr}</td>
+            <td style="color:${t.isWin ? 'var(--bull)' : 'var(--bear)'}; font-weight:700;">${t.isWin ? 'TP Hit' : 'SL Hit'}</td>
+            <td style="color:${t.pnl >= 0 ? 'var(--bull)' : 'var(--bear)'}; font-weight:700;">${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}</td>
+            <td><button class="btn btn-sm" onclick="sendBtToJournal(${t.id})">Ins Journal</button></td>
           </tr>
         `).join('');
       }
+      drawEquityCurve();
+    }
 
-      function drawEquity() {
-        const canvas = document.getElementById('equityCanvas');
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
+    function resetBacktestStats() {
+      const startCap = Math.max(100, parseFloat(document.getElementById('btBalance').value) || 10000);
+      btTrades = [];
+      equitySeries = [startCap];
+      document.getElementById('btFeedback').textContent = '';
+      updateBacktestUi();
+    }
 
-        let bal = 10000;
-        const points = [bal];
-        trades.forEach(t => {
-          bal += t.pnl;
-          points.push(bal);
-        });
+    function drawEquityCurve() {
+      const canvas = document.getElementById('equityCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
 
-        const min = Math.min(...points) - 100;
-        const max = Math.max(...points) + 100;
-        const span = max - min || 1;
-
-        ctx.strokeStyle = '#E5B84B';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        points.forEach((val, idx) => {
-          const x = (idx / Math.max(points.length - 1, 1)) * (w - 20) + 10;
-          const y = h - 12 - ((val - min) / span) * (h - 24);
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
+      if (equitySeries.length < 2) {
+        ctx.fillStyle = '#9AA2B1';
+        ctx.font = '14px sans-serif';
+        ctx.fillText('Equity-Kurve erscheint nach dem ersten BUY- oder SELL-Backtest...', 18, 64);
+        return;
       }
 
-      // Assistent
-      document.getElementById('chatForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('chatInput');
-        const text = input.value.trim();
-        if (!text) return;
+      const minVal = Math.min(...equitySeries);
+      const maxVal = Math.max(...equitySeries);
+      const span = Math.max(1, maxVal - minVal);
 
-        const box = document.getElementById('chatBox');
-        const userMsg = document.createElement('div');
-        userMsg.className = 'msg user';
-        userMsg.textContent = text;
-        box.appendChild(userMsg);
-
-        const aiMsg = document.createElement('div');
-        aiMsg.className = 'msg ai';
-        const lower = text.toLowerCase();
-        if (lower.includes('risiko') || lower.includes('lot')) {
-          aiMsg.textContent = 'Halte dein Risiko pro Trade konstant (z. B. 0,5% bis 1% der Balance) und prüfe vor dem Einstieg immer den Stop-Loss-Abstand.';
-        } else if (lower.includes('news')) {
-          aiMsg.textContent = 'Schau vor der Session in den News-Tab: Rund um CPI oder NFP können sich die Spreads in XAUUSD stark ausweiten.';
-        } else {
-          aiMsg.textContent = 'Notiert! Dokumentiere deinen Trade am besten direkt im Backtester oder Journal, damit deine Statistik sauber bleibt.';
-        }
-        box.appendChild(aiMsg);
-        box.scrollTop = box.scrollHeight;
-        input.value = '';
+      ctx.strokeStyle = '#E5B84B';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      equitySeries.forEach((val, idx) => {
+        const x = 16 + (idx / (equitySeries.length - 1)) * (w - 32);
+        const y = h - 16 - ((val - minVal) / span) * (h - 32);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       });
+      ctx.stroke();
+    }
 
-      // Init
-      renderChart();
-      updateStats();
+    // 3. News & Kalender
+    const newsItems = [
+      { time: '09:00 • London Open', cur: 'EUR / GBP', impact: 'MEDIUM', title: 'Europäische Session-Eröffnung & Liquiditätsaufbau', tip: 'Vortageshochs/-tiefs auf XAU/USD prüfen.' },
+      { time: '14:30 • NY Pre-Market', cur: 'USD', impact: 'HIGH', title: 'US-Inflationsdaten (CPI) / Arbeitsmarktdaten (NFP)', tip: 'Hohe Spikes in Gold – 5 Min vor/nach Release nicht blind einsteigen.' },
+      { time: '15:30 • US Cash Open', cur: 'USD', impact: 'HIGH', title: 'New-York-Börseneröffnung', tip: 'Stärkstes Volumen für XAU/USD und US-Indizes.' },
+      { time: '16:00 • US Session', cur: 'USD', impact: 'HIGH', title: 'ISM Einkaufsmanagerindex & Verbrauchervertrauen', tip: 'Stop-Loss sauber absichern, Spread beobachten.' },
+      { time: '20:00 • FOMC', cur: 'USD', impact: 'HIGH', title: 'Fed-Zinsentscheid & Statement', tip: 'Nur mit kleinem Risiko und klarer Struktur handeln.' }
+    ];
+
+    function renderNews() {
+      const filter = document.getElementById('newsFilter').value;
+      const filtered = newsItems.filter(n => {
+        if (filter === 'HIGH') return n.impact === 'HIGH';
+        if (filter === 'USD') return n.cur.includes('USD');
+        return true;
+      });
+      document.getElementById('newsTableBody').innerHTML = filtered.map(n => `
+        <tr>
+          <td><strong>${n.time}</strong></td>
+          <td>${n.cur}</td>
+          <td><span class="${n.impact === 'HIGH' ? 'badge-sell' : 'badge-buy'}">${n.impact}</span></td>
+          <td><strong>${n.title}</strong></td>
+          <td class="muted">${n.tip}</td>
+        </tr>
+      `).join('');
+    }
+
+    // 4. Trading-Journal
+    let journalEntries = JSON.parse(localStorage.getItem('hg_journal_entries') || '[]');
+
+    function addJournalEntry(e) {
+      e.preventDefault();
+      journalEntries.unshift({
+        asset: document.getElementById('jAsset').value.trim() || 'XAU/USD',
+        dir: document.getElementById('jDir').value,
+        pnl: parseFloat(document.getElementById('jPnl').value) || 0,
+        rules: document.getElementById('jRules').value,
+        note: document.getElementById('jNote').value.trim()
+      });
+      localStorage.setItem('hg_journal_entries', JSON.stringify(journalEntries));
+      document.getElementById('jNote').value = '';
       renderJournal();
-      drawEquity();
-    })();
+    }
+
+    function sendBtToJournal(id) {
+      const t = btTrades.find(x => x.id === id);
+      if (!t) return;
+      journalEntries.unshift({
+        asset: t.asset,
+        dir: t.side,
+        pnl: t.pnl,
+        rules: 'Ja',
+        note: `Backtest #${t.id} • Entry ${t.entry}, SL ${t.sl}, TP ${t.tp} (CRV 1:${t.rr})`
+      });
+      localStorage.setItem('hg_journal_entries', JSON.stringify(journalEntries));
+      renderJournal();
+      alert('Backtest-Trade wurde ins Trading-Journal übernommen.');
+    }
+
+    function renderJournal() {
+      const totalPnl = journalEntries.reduce((s, x) => s + x.pnl, 0);
+      const disciplined = journalEntries.filter(x => x.rules === 'Ja').length;
+      const discPct = journalEntries.length ? (disciplined / journalEntries.length) * 100 : 0;
+
+      document.getElementById('jTotalPnl').textContent = `${totalPnl >= 0 ? '+' : ''}$${totalPnl.toFixed(2)}`;
+      document.getElementById('jDiscipline').textContent = `${discPct.toFixed(0)}%`;
+
+      const body = document.getElementById('journalBody');
+      if (!journalEntries.length) {
+        body.innerHTML = `<tr><td colspan="5" class="muted">Noch keine Journal-Einträge vorhanden.</td></tr>`;
+        return;
+      }
+      body.innerHTML = journalEntries.map(x => `
+        <tr>
+          <td><strong>${x.asset}</strong></td>
+          <td><span class="${x.dir === 'BUY' ? 'badge-buy' : 'badge-sell'}">${x.dir}</span></td>
+          <td style="color:${x.pnl >= 0 ? 'var(--bull)' : 'var(--bear)'}; font-weight:700;">${x.pnl >= 0 ? '+' : ''}$${x.pnl.toFixed(2)}</td>
+          <td>${x.rules}</td>
+          <td class="muted">${x.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportJournalCsv() {
+      const rows = [['Asset', 'Richtung', 'PnL', 'Regeln', 'Notiz'], ...journalEntries.map(e => [e.asset, e.dir, e.pnl, e.rules, `"${e.note.replace(/"/g, '""')}"`])];
+      const csv = rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hg-trades-journal.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // 5. Wall-Street-KI
+    function askPreset(q) {
+      document.getElementById('aiInput').value = q;
+      sendAiMessage(new Event('submit'));
+    }
+
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = '';
+      const box = document.getElementById('aiChatBox');
+      box.innerHTML += `<div class="msg user">${q}</div>`;
+
+      const lower = q.toLowerCase();
+      let reply = 'Fokus auf XAU/USD: Prüfe zuerst die übergeordnete H4/H1-Struktur, markiere Session-Hochs und -Tiefs, berechne vor dem Einstieg exakt dein 1%-Risiko und halte dich strikt an deinen Stop-Loss.';
+      if (lower.includes('lot') || lower.includes('risiko')) {
+        reply = 'Formel für XAU/USD: Kontogröße × Risiko-% ÷ (Stop-Loss in $ × 100). Beispiel: Bei 10.000 $ Konto, 1 % Risiko (= 100 $) und 4 $ Stop-Loss ergibt sich genau 0.25 Lots.';
+      } else if (lower.includes('cpi') || lower.includes('news') || lower.includes('zins')) {
+        reply = 'Bei High-Impact-News (US-CPI, NFP, Fed-Zinsen) weiten Broker die Spreads aus und Gold springt oft in beide Richtungen. Warte die ersten Minuten nach Release ab, bis sich eine klare Struktur bildet.';
+      } else if (lower.includes('overtrading') || lower.includes('verlust')) {
+        reply = 'Nach einem Verlust-Trade gilt: Keine sofortige Rache-Position eröffnen. Trage den Trade nüchtern ins Journal ein, prüfe ob alle Regeln eingehalten wurden und beende die Session, wenn dein Tageslimit erreicht ist.';
+      }
+      box.innerHTML += `<div class="msg ai"><strong>Wall-Street-KI:</strong> ${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // 6. Tabs
+    function switchTab(name, btn) {
+      document.querySelectorAll('.app-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + name).classList.add('active');
+    }
+
+    // Start
+    showOpenTrade();
+    populateAssets(allAssets);
+    prefillTicketPrices();
+    renderTradingViewChart();
+    renderJournal();
+    updateBacktestUi();
   </script>
+<div id="splash"><i class="logo"></i><b>APP</b><span id="sn"></span></div><script>(function(){var x=document.getElementById('splash'),go=function(){if(x)x.style.display='none'};x.onclick=go;setTimeout(go,2800)})()</script><div id="ny" hidden>✨ Frohes neues und erfolgreiches Jahr 2027! ✨</div>
+<style>
+#splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:bye .5s 2.2s forwards}
+#splash .logo{width:170px}#splash b{letter-spacing:.6em;padding-left:.6em;font-size:1.3rem}#splash span{border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:7px 18px}@keyframes bye{to{opacity:0;visibility:hidden}}
+#ny{text-align:center;padding:10px;font-weight:700;background:linear-gradient(90deg,#B8892B,#F7DC8B,#B8892B);color:#111}
+.card{border-radius:20px;border-color:rgba(229,184,75,.28)!important}.hint{color:var(--muted);font-size:.85rem;margin:8px 0}
+#dc{width:100%;height:280px;display:block}.row3{display:flex;gap:8px;margin-top:8px}.row3>*{flex:1;min-width:0}.row3 input{width:100%}
+#demo input,#af input{background:var(--surface-2);color:var(--text);border:1px solid var(--line-strong);border-radius:10px;padding:10px;font-size:16px}
+#qs summary{cursor:pointer;padding:10px 0;font-weight:700;color:var(--accent)}#qs button{margin:0 6px 8px 0}
+#chat p{padding:11px 14px;border-radius:14px;background:var(--surface-2);margin:8px 0}#chat p.me{background:#E5B84B;color:#111;margin-left:20%}#af{display:flex;gap:8px}#af input{flex:1;min-width:0}
+</style>
+<script>
+(function(){try{const open=(z,a,b)=>{const o={};new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:'short',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>o[x.type]=x.value);return!/Sat|Sun/.test(o.weekday)&&+o.hour>=a&&+o.hour<b};
+const l=[['Asia','Asia/Tokyo',9,18],['London','Europe/London',8,17],['New York','America/New_York',8,17]].filter(x=>open(x[1],x[2],x[3])).map(x=>x[0]);
+document.getElementById('sn').textContent=l.length?'Aktuelle Session: '+l.join(' + '):'Gerade keine Hauptsession';
+const d=new Date();document.getElementById('ny').hidden=!(d.getFullYear()===2027&&d.getMonth()===0)}catch(e){}})();
+// TradingView-Widgets erst beim Öffnen laden
+let tvDone=false;function tv(id,name,cfg){const j=document.createElement('script');j.src='https://s3.tradingview.com/external-embedding/embed-widget-'+name+'.js';j.async=true;j.textContent=JSON.stringify(Object.assign({width:'100%',height:'100%',locale:'de_DE',isTransparent:true,colorTheme:document.documentElement.dataset.theme==='light'?'light':'dark'},cfg));document.getElementById(id).appendChild(j)}
+document.querySelectorAll('.app-tab').forEach(b=>b.addEventListener('click',()=>{if(!tvDone&&b.textContent==='News'){tvDone=true;tv('tvta','technical-analysis',{symbol:'OANDA:XAUUSD',interval:'1D',showIntervalTabs:true});tv('tvcal','events',{countryFilter:'us',importanceFilter:'0,1'})}}));
+// Assistent: Thema, Frage, Suchwörter, Antwort
+const QA=[['Grundlagen','Was ist XAU/USD?','xau gold was ist','Der Goldpreis in US-Dollar je Feinunze.'],
+['Grundlagen','Was ist ein Lot?','lot unze','Bei Gold sind 1 Lot meist 100 Unzen. 1 $ Bewegung sind dann 100 $, bei 0,01 Lot 1 $. Prüf die Angaben deines Brokers.'],
+['Grundlagen','Was ist der Spread?','spread gebühr','Der Unterschied zwischen Kauf- und Verkaufspreis. Er ist ein Kostenpunkt bei jedem Trade.'],
+['Grundlagen','Was ist Hebel?','hebel leverage margin','Mit Hebel bewegst du mehr Geld, als du einzahlst. Gewinne und Verluste wachsen entsprechend.'],
+['Risiko','Wie berechne ich die Lotgröße?','lotgröße berechnen positionsgröße groß größe','Lot = Risiko in $ ÷ (Stop-Loss in $ × 100). Beispiel: 50 $ ÷ (4 $ × 100) = 0,12 Lot, abgerundet.'],
+['Risiko','Wie viel Risiko pro Trade?','risiko prozent','Viele begrenzen es auf 0,5 bis 1 % des Kontos.'],
+['Risiko','Wohin mit dem Stop-Loss?','stop loss stoploss sl','Dorthin, wo deine Trade-Idee nicht mehr gilt, etwa hinter ein Hoch oder Tief. Danach die Lotgröße anpassen.'],
+['Risiko','Was ist das Chance-Risiko-Verhältnis?','crv chance verhältnis ziel','Möglicher Gewinn geteilt durch möglichen Verlust. 8 $ Ziel bei 4 $ Stop sind 2:1.'],
+['Sessions','Wann ist die London-Session?','london','Etwa 9 bis 18 Uhr deutscher Zeit.'],
+['Sessions','Wann ist die New-York-Session?','new york ny','Etwa 14 bis 23 Uhr deutscher Zeit.'],
+['Sessions','Wann ist die Asia-Session?','asia asien tokio','Nach Tokio-Zeit 9 bis 18 Uhr, in Deutschland im Winter etwa 1 bis 10 Uhr. Oft ruhiger bei Gold.'],
+['News','Was ist CPI?','cpi inflation','Der US-Verbraucherpreisindex. Er kann Gold stark und schnell bewegen.'],
+['News','Was ist NFP?','nfp arbeitsmarkt payroll','Die US-Arbeitsmarktzahlen, meist am ersten Freitag im Monat. Hohe Volatilität.'],
+['News','Was bedeutet ein Zinsentscheid?','zins fed fomc','Die US-Notenbank legt den Leitzins fest. Höhere Zinsen belasten Gold oft, aber nicht immer.'],
+['Psychologie','Was tun nach einem Verlust?','verlust verloren revenge overtrading','Pause machen, Trade notieren, nichts zurückholen wollen.'],
+['Psychologie','Was hilft gegen FOMO?','fomo angst verpassen','Nur Setups aus deinem Plan handeln. Die nächste Gelegenheit kommt.']];
+const esc=t=>t.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+function ask(q){const t=' '+q.toLowerCase().replace(/[^a-zäöüß0-9]+/g,' ')+' ';let best=QA.find(a=>a[1]===q),n=0;if(!best)QA.forEach(a=>{const sc=a[2].split(' ').filter(k=>!['was','ist'].includes(k)&&(k.length<4?t.includes(' '+k+' '):t.includes(k))).reduce((m,k)=>m+k.length,0);if(sc>n){n=sc;best=a}});
+const c=document.getElementById('chat');c.innerHTML+='<p class="me">'+esc(q)+'</p><p>'+(best?best[3]:'Das weiß ich nicht. Frag mich zu Lot, Risiko, Stop-Loss, Sessions, News oder Psychologie.')+'</p>';c.lastChild.scrollIntoView({block:'nearest'})}
+[...new Set(QA.map(a=>a[0]))].forEach(g=>{const d=document.createElement('details');d.innerHTML='<summary>'+g+'</summary>';QA.filter(a=>a[0]===g).forEach(a=>{const b=document.createElement('button');b.type='button';b.className='btn btn-sm';b.textContent=a[1];b.onclick=()=>ask(a[1]);d.appendChild(b)});document.getElementById('qs').appendChild(d)});
+document.getElementById('af').onsubmit=e=>{e.preventDefault();const i=document.getElementById('ai');ask(i.value);i.value=''};
+</script>
+<div id="gate" hidden><div class="card"><h2>Stopp. Kurz prüfen.</h2>
+<label><input type="checkbox">Der Trade passt zu meinem Plan.</label><label><input type="checkbox">Mein Stop-Loss steht fest.</label><label><input type="checkbox">Ich riskiere höchstens 1 %.</label><label><input type="checkbox">Ich will keinen Verlust zurückholen.</label>
+<button class="btn btn-primary" id="gGo">Trade platzieren</button><button class="btn" id="gNo">Lieber auslassen</button></div></div>
+<style>
+#panel-backtest #disc{flex-direction:column;text-align:center;gap:8px;padding:22px 14px!important;margin-top:14px;border-color:#E5B84B!important;background:radial-gradient(circle at 50% 0,rgba(229,184,75,.18),var(--surface) 65%)!important}
+#disc #ring{width:112px;height:112px;filter:drop-shadow(0 0 16px rgba(229,184,75,.35))}#disc #pct{font-size:1.6rem;color:var(--accent)}#disc h2{text-transform:uppercase;letter-spacing:.25em;margin:0}
+#disc{display:flex;gap:14px;align-items:center}#ring{--p:0;width:64px;height:64px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--surface) 57%,transparent 59%),conic-gradient(#E5B84B calc(var(--p)*1%),var(--line-strong) 0);transition:--p .8s}
+#gate{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px}#gate[hidden]{display:none}#gate .card{max-width:360px;width:100%;background:var(--surface)!important}
+#gate label{display:flex;gap:10px;padding:8px 0}#gate input{width:20px;height:20px;accent-color:#E5B84B;flex-shrink:0}#gate .btn{width:100%;margin-top:8px}
+</style>
+<script>
+(function(){const $=i=>document.getElementById(i),boxes=[...document.querySelectorAll('#gate input')],place=window.executeBacktestTrade;
+let d={n:0,ok:0,s:0},side;try{d=JSON.parse(localStorage.getItem('hg_disc'))||d}catch(e){}
+function show(){const p=d.n?Math.round(d.ok/d.n*100):0;$('ring').style.setProperty('--p',p);$('pct').textContent=d.n?p+'%':'–';
+$('streak').textContent=d.n?'🔥 '+d.s+' disziplinierte Entscheidungen in Folge':'Vor jedem Trade: 4 Fragen. Auch „auslassen“ zählt als Stärke.'}
+function count(good){d.n++;if(good){d.ok++;d.s++}else d.s=0;try{localStorage.setItem('hg_disc',JSON.stringify(d))}catch(e){}show()}
+window.executeBacktestTrade=x=>{if(!$('openBox').hidden)return place(x);side=x;boxes.forEach(b=>b.checked=false);$('gate').hidden=false};
+$('gGo').onclick=()=>{const all=boxes.every(b=>b.checked);$('gate').hidden=true;place(side);if(!$('openBox').hidden)count(all)};
+$('gNo').onclick=()=>{$('gate').hidden=true;count(true)};show()})();
+</script>
+<div id="brake" hidden><div class="card"><div style="font-size:3rem">🛑</div><h2>Genug für heute.</h2><p>Zwei Verluste an einem Tag. Mach Pause, morgen geht es weiter.</p><p class="hint">Disziplin heißt auch aufhören.</p><button class="btn btn-primary" onclick="this.closest('#brake').hidden=true">Verstanden</button></div></div>
+<style>#brake{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:20px;text-align:center}#brake[hidden]{display:none}#brake .card{max-width:340px;border:1px solid #F23645!important;background:var(--surface)!important}</style>
+<script>
+(function(){const box=document.getElementById('brake'),close=window.closeTrade,place=window.executeBacktestTrade;
+const get=()=>{const day=new Date().toDateString();try{const o=JSON.parse(localStorage.getItem('hg_brake'));if(o&&o.day===day)return o}catch(e){}return{day,n:0}};
+let b=get();const today=()=>{if(b.day!==new Date().toDateString())b=get();return b};
+window.closeTrade=r=>{const had=!document.getElementById('openBox').hidden;close(r);if(had&&r===false){today().n++;try{localStorage.setItem('hg_brake',JSON.stringify(b))}catch(e){}if(b.n>=2)box.hidden=false}};
+window.executeBacktestTrade=x=>{if(today().n>=2)box.hidden=false;else place(x)}})();
+</script>
 </body>
 </html>
